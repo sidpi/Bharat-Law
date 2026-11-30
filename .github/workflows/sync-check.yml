@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -54,6 +54,12 @@ jobs:
             echo "No tracked corpus changes detected."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Fetch Parquet inputs
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: cargo xtask fetch
 
       - name: Rebuild derived artifacts
         if: steps.changes.outputs.changed == 'true'
