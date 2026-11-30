@@ -1,4 +1,4 @@
-export const REPO_URL = "https://github.com/bharatlaw/bharatlaw";
+export const REPO_URL = "https://github.com/sidpi/Bharat-Law";
 
 export const CONSTITUTION_COVERAGE = [
   "PREAMBLE", "13", "15", "16", "19", "21", "31", "32", "39", "43", "45", "51",
