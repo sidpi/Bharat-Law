@@ -7,7 +7,11 @@ import { chromium } from "@playwright/test";
 const out = path.resolve(process.cwd(), "..", "tmp", "sync-cache");
 fs.mkdirSync(out, { recursive: true });
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  // These portals negotiate broken HTTP/2 streams; force HTTP/1.1.
+  args: ["--disable-http2"],
+});
 const context = await browser.newContext({
   locale: "en-US",
   ignoreHTTPSErrors: true,
@@ -16,7 +20,7 @@ const context = await browser.newContext({
 });
 async function capture(name, url) {
   // A fresh page per URL avoids one portal's redirect interrupting the next.
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
     const page = await context.newPage();
     try {
       const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45_000 });
@@ -29,7 +33,7 @@ async function capture(name, url) {
       return finalUrl;
     } catch (error) {
       await page.close();
-      if (attempt === 2) {
+      if (attempt === 3) {
         const target = path.join(out, name);
         if (!fs.existsSync(target)) {
           fs.writeFileSync(target, `<!-- capture failed: ${error.message} -->`);
@@ -37,7 +41,9 @@ async function capture(name, url) {
         console.error(`${name}: capture failed — ${error.message}`);
         return "";
       }
-      await new Promise((resolve) => setTimeout(resolve, 750));
+      // 1.5s–3s jitter so a WAF throttle or broken negotiated stream clears.
+      const backoff = 1500 + Math.floor(Math.random() * 1500);
+      await new Promise((resolve) => setTimeout(resolve, backoff));
     }
   }
   return "";

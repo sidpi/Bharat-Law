@@ -280,7 +280,7 @@ pub fn strip_tags(fragment: &str) -> String {
 
 /// A browser-like client: cookies survive the eGazette session redirect and
 /// realistic headers avoid the simplest datacenter bot filters.
-pub fn client(timeout: Duration) -> Result<reqwest::blocking::Client> {
+fn client_builder(timeout: Duration) -> reqwest::blocking::ClientBuilder {
     reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
         .cookie_store(true)
@@ -301,6 +301,17 @@ pub fn client(timeout: Duration) -> Result<reqwest::blocking::Client> {
             headers.insert("Upgrade-Insecure-Requests", "1".parse().expect("upgrade header"));
             headers
         })
+}
+
+/// Hugging Face Hub keeps the default HTTP/2 negotiation.
+pub fn client(timeout: Duration) -> Result<reqwest::blocking::Client> {
+    client_builder(timeout).build().context("building HTTP client")
+}
+
+/// India Code and eGazette drop negotiated HTTP/2 streams; pin HTTP/1.1.
+fn gov_client(timeout: Duration) -> Result<reqwest::blocking::Client> {
+    client_builder(timeout)
+        .http1_only()
         .build()
         .context("building HTTP client")
 }
@@ -343,7 +354,7 @@ pub fn fetch_page(ctx: &Context, url: &str, fixture: &str) -> Result<FetchPage> 
     }
     let mut last = None;
     for attempt in 1..=ctx.retries {
-        match client(ctx.timeout)?.get(url).send() {
+        match gov_client(ctx.timeout)?.get(url).send() {
             Ok(response) => {
                 let status = response.status().as_u16();
                 let final_url = response.url().to_string();
@@ -381,7 +392,7 @@ pub fn fetch_form(
     }
     let mut last = None;
     for attempt in 1..=ctx.retries {
-        match client(ctx.timeout)?.post(url).form(fields).send() {
+        match gov_client(ctx.timeout)?.post(url).form(fields).send() {
             Ok(response) => {
                 let status = response.status().as_u16();
                 let final_url = response.url().to_string();
