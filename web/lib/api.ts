@@ -1,4 +1,5 @@
 import type { ActDetailResponse } from "./types";
+import { browserLocale, withLang } from "./i18n";
 
 export const API_BASE = process.env.API_BASE_URL ?? "http://127.0.0.1:8181";
 export const PUBLIC_API_BASE =
@@ -19,7 +20,7 @@ export function serverGet<T>(path: string): Promise<T> {
 }
 
 export function clientGet<T>(path: string, signal?: AbortSignal): Promise<T> {
-  return getJson<T>(PUBLIC_API_BASE, path, signal);
+  return getJson<T>(PUBLIC_API_BASE, withLang(path, browserLocale()), signal);
 }
 
 export function errorMessage(err: unknown): string {

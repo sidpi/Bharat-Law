@@ -19,6 +19,12 @@ pub struct Act {
     pub source_url: String,
     pub amending_act: String,
     pub aliases: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_hi: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub short_title_hi: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hi_source: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -38,6 +44,10 @@ pub struct Section {
     pub heading: String,
     pub body_md: String,
     pub order_index: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub heading_hi: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub body_md_hi: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -52,6 +62,10 @@ pub struct Revision {
     pub message: String,
     pub parent_sha: String,
     pub commit_date: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amending_act_hi: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub summary_hi: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -67,6 +81,10 @@ pub struct DiffSection {
     pub status: String,
     pub from_body: String,
     pub to_body: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_body_hi: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_body_hi: Option<String>,
     pub words: Vec<WordChange>,
 }
 
@@ -89,6 +107,10 @@ pub struct SearchResponse {
     pub query: String,
     pub branch: String,
     pub results: Vec<SearchHit>,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -97,6 +119,10 @@ pub struct ActsResponse {
     pub limit: i64,
     pub offset: i64,
     pub total: i64,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -105,6 +131,10 @@ pub struct ActDetail {
     pub toc: Vec<TocItem>,
     pub sections: Vec<Section>,
     pub revisions: Vec<Revision>,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -113,6 +143,10 @@ pub struct RevisionDetail {
     pub revision: Revision,
     pub toc: Vec<TocItem>,
     pub sections: Vec<Section>,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -121,6 +155,10 @@ pub struct DiffResponse {
     pub from: Option<Revision>,
     pub to: Option<Revision>,
     pub sections: Vec<DiffSection>,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -130,6 +168,10 @@ pub struct AmendmentsResponse {
     pub limit: i64,
     pub offset: i64,
     pub total: i64,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -146,6 +188,10 @@ pub struct SectionHistoryEntry {
     pub heading: String,
     pub from_body: String,
     pub to_body: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_body_hi: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_body_hi: Option<String>,
     pub words: Vec<WordChange>,
 }
 
@@ -154,6 +200,10 @@ pub struct SectionHistoryResponse {
     pub act_id: String,
     pub section_num: String,
     pub revisions: Vec<SectionHistoryEntry>,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }
 
 /// One entry from data/crosswalks/ipc-bns.json (IDs and notes only).
@@ -183,4 +233,8 @@ pub struct CrosswalkMapping {
 pub struct CrosswalkResponse {
     pub mappings: Vec<CrosswalkMapping>,
     pub total: usize,
+    #[serde(default)]
+    pub lang: String,
+    #[serde(default)]
+    pub fallback_to_en: bool,
 }

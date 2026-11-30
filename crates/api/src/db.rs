@@ -34,6 +34,9 @@ fn row_to_act(r: &Row<'_>) -> rusqlite::Result<Act> {
         source_url: r.get("source_url")?,
         amending_act: r.get("amending_act")?,
         aliases: Vec::new(),
+        title_hi: None,
+        short_title_hi: None,
+        hi_source: None,
     })
 }
 
@@ -49,6 +52,8 @@ fn row_to_revision(r: &Row<'_>) -> rusqlite::Result<Revision> {
         message: r.get("message")?,
         parent_sha: r.get("parent_sha")?,
         commit_date: r.get("commit_date")?,
+        amending_act_hi: None,
+        summary_hi: None,
     })
 }
 
@@ -61,6 +66,8 @@ fn row_to_section(r: &Row<'_>) -> rusqlite::Result<Section> {
         heading: r.get("heading")?,
         body_md: r.get("body_md")?,
         order_index: r.get("order_index")?,
+        heading_hi: None,
+        body_md_hi: None,
     })
 }
 
@@ -123,9 +130,8 @@ pub fn load_acts(
         |r| r.get(0),
     )?;
 
-    let sql = format!(
-        "SELECT {ACT_COLS} FROM acts{where_sql} ORDER BY title, act_id LIMIT ? OFFSET ?"
-    );
+    let sql =
+        format!("SELECT {ACT_COLS} FROM acts{where_sql} ORDER BY title, act_id LIMIT ? OFFSET ?");
     params.push(Value::Integer(limit));
     params.push(Value::Integer(offset));
     let mut stmt = conn.prepare(&sql)?;
@@ -139,6 +145,8 @@ pub fn load_acts(
         limit,
         offset,
         total,
+        lang: String::new(),
+        fallback_to_en: false,
     })
 }
 
@@ -174,11 +182,7 @@ pub fn latest_commit_sha(conn: &Connection, act_id: &str) -> rusqlite::Result<Op
     .optional()
 }
 
-pub fn load_sections(
-    conn: &Connection,
-    act_id: &str,
-    sha: &str,
-) -> rusqlite::Result<Vec<Section>> {
+pub fn load_sections(conn: &Connection, act_id: &str, sha: &str) -> rusqlite::Result<Vec<Section>> {
     let mut stmt = conn.prepare(
         "SELECT id,act_id,commit_sha,section_num,heading,body_md,order_index \
          FROM sections WHERE act_id=? AND commit_sha=? ORDER BY order_index, id",
@@ -239,6 +243,8 @@ pub fn section_history(
             heading,
             from_body: from_body.clone(),
             to_body: to_body.clone(),
+            from_body_hi: None,
+            to_body_hi: None,
             words: word_diff(&from_body, &to_body),
         });
     }
@@ -246,6 +252,8 @@ pub fn section_history(
         act_id: act_id.to_string(),
         section_num: section_num.to_string(),
         revisions,
+        lang: String::new(),
+        fallback_to_en: false,
     })
 }
 
@@ -289,6 +297,8 @@ pub fn load_amendments(
         limit,
         offset,
         total,
+        lang: String::new(),
+        fallback_to_en: false,
     })
 }
 
@@ -313,18 +323,24 @@ fn source_label(act_id: &str) -> &'static str {
 
 fn crosswalk_act_id(conn: &Connection, code: &str, title_part: &str) -> rusqlite::Result<String> {
     // Prefer an exact alias, then a canonical act id, then the best title match.
-    if let Ok(Some(id)) = conn.query_row(
-        "SELECT act_id FROM aliases WHERE UPPER(alias)=UPPER(?) ORDER BY act_id LIMIT 1",
-        [code],
-        |r| r.get::<_, String>(0),
-    ).optional() {
+    if let Ok(Some(id)) = conn
+        .query_row(
+            "SELECT act_id FROM aliases WHERE UPPER(alias)=UPPER(?) ORDER BY act_id LIMIT 1",
+            [code],
+            |r| r.get::<_, String>(0),
+        )
+        .optional()
+    {
         return Ok(id);
     }
-    if let Ok(Some(id)) = conn.query_row(
-        "SELECT act_id FROM acts WHERE LOWER(act_id)=LOWER(?) LIMIT 1",
-        [code],
-        |r| r.get::<_, String>(0),
-    ).optional() {
+    if let Ok(Some(id)) = conn
+        .query_row(
+            "SELECT act_id FROM acts WHERE LOWER(act_id)=LOWER(?) LIMIT 1",
+            [code],
+            |r| r.get::<_, String>(0),
+        )
+        .optional()
+    {
         return Ok(id);
     }
     let title_pat = format!("%{title_part}%");
@@ -382,6 +398,8 @@ pub fn load_crosswalk(
     Ok(CrosswalkResponse {
         total: mappings.len(),
         mappings,
+        lang: String::new(),
+        fallback_to_en: false,
     })
 }
 
@@ -408,7 +426,8 @@ fn act_number_path(q: &str) -> Option<String> {
     let parsed = if let Some((num, year)) = q.split_once(" of ") {
         Some((num.trim(), year.trim()))
     } else {
-        q.split_once('/').map(|(year, num)| (num.trim(), year.trim()))
+        q.split_once('/')
+            .map(|(year, num)| (num.trim(), year.trim()))
     };
     parsed.and_then(|(num, year)| {
         if digits(num) && year.len() == 4 && digits(year) {
@@ -539,18 +558,15 @@ fn act_pointer(conn: &Connection, q: &str) -> Option<(String, Option<String>)> {
     let act_id = if prefix.eq_ignore_ascii_case("article") || prefix.eq_ignore_ascii_case("art") {
         "constitution-1950".to_string()
     } else {
-        resolve_alias(conn, &prefix)
-            .ok()
-            .flatten()
-            .or_else(|| {
-                conn.query_row(
-                    "SELECT act_id FROM acts WHERE LOWER(title)=LOWER(?1) \
+        resolve_alias(conn, &prefix).ok().flatten().or_else(|| {
+            conn.query_row(
+                "SELECT act_id FROM acts WHERE LOWER(title)=LOWER(?1) \
                      OR LOWER(short_title)=LOWER(?1) LIMIT 1",
-                    [&prefix],
-                    |r| r.get::<_, String>(0),
-                )
-                .ok()
-            })?
+                [&prefix],
+                |r| r.get::<_, String>(0),
+            )
+            .ok()
+        })?
     };
     Some((act_id, Some(section)))
 }
@@ -574,12 +590,7 @@ struct RankedHit {
     score: f64,
 }
 
-fn add_ranked(
-    hits: &mut Vec<RankedHit>,
-    seen: &mut HashSet<String>,
-    hit: SearchHit,
-    score: f64,
-) {
+fn add_ranked(hits: &mut Vec<RankedHit>, seen: &mut HashSet<String>, hit: SearchHit, score: f64) {
     let key = format!("{}|{}|{}", hit.act_id, hit.match_type, hit.section_num);
     if seen.insert(key) {
         hits.push(RankedHit { hit, score });
@@ -637,6 +648,8 @@ pub fn search_in(
             query: query.to_string(),
             branch: branch.unwrap_or("").to_string(),
             results: Vec::new(),
+            lang: String::new(),
+            fallback_to_en: false,
         });
     }
 
@@ -654,7 +667,9 @@ pub fn search_in(
         let mut params: Vec<String> = vec![pat.clone(), pat.clone()];
         apply_filters(&mut sql, &mut params, branch, jurisdiction);
         let mut stmt = conn.prepare(&sql)?;
-        let rows = stmt.query_map(params_from_iter(params.iter()), |r| map_basic_hit(r, "title"))?;
+        let rows = stmt.query_map(params_from_iter(params.iter()), |r| {
+            map_basic_hit(r, "title")
+        })?;
         for h in rows {
             add_ranked(&mut hits, &mut seen, h?, 0.0);
         }
@@ -669,7 +684,9 @@ pub fn search_in(
         let mut params: Vec<String> = vec![pat.clone()];
         apply_filters(&mut sql, &mut params, branch, jurisdiction);
         let mut stmt = conn.prepare(&sql)?;
-        let rows = stmt.query_map(params_from_iter(params.iter()), |r| map_basic_hit(r, "alias"))?;
+        let rows = stmt.query_map(params_from_iter(params.iter()), |r| {
+            map_basic_hit(r, "alias")
+        })?;
         for h in rows {
             add_ranked(&mut hits, &mut seen, h?, 0.0);
         }
@@ -685,7 +702,9 @@ pub fn search_in(
         let mut params: Vec<String> = vec![pat.clone(), pat.clone()];
         apply_filters(&mut sql, &mut params, branch, jurisdiction);
         let mut stmt = conn.prepare(&sql)?;
-        let rows = stmt.query_map(params_from_iter(params.iter()), |r| map_basic_hit(r, "number"))?;
+        let rows = stmt.query_map(params_from_iter(params.iter()), |r| {
+            map_basic_hit(r, "number")
+        })?;
         for h in rows {
             add_ranked(&mut hits, &mut seen, h?, 0.0);
         }
@@ -767,7 +786,7 @@ pub fn search_in(
             "SELECT sections_fts.title,sections_fts.aliases,sections_fts.section_num,\
              sections_fts.heading,sections_fts.body_md,\
              a.act_id,a.path,a.short_title,a.status,a.branch,\
-             bm25(sections_fts, 8.0, 5.0, 4.0, 3.0, 1.0),\
+             bm25(sections_fts, 8.0, 5.0, 4.0, 3.0, 1.0, 8.0, 3.0, 1.0),\
              snippet(sections_fts, 4, '<mark>', '</mark>', '…', 20) \
              FROM sections_fts JOIN acts a ON a.title=sections_fts.title \
              WHERE sections_fts MATCH ?",
@@ -825,6 +844,8 @@ pub fn search_in(
         query: query.to_string(),
         branch: branch.unwrap_or("").to_string(),
         results,
+        lang: String::new(),
+        fallback_to_en: false,
     })
 }
 
@@ -942,29 +963,37 @@ pub fn diff_act(
     let sections = numbers
         .into_iter()
         .map(|num| {
-            let (status, from_body, to_body, heading, words) = match (
-                from_map.get(&num),
-                to_map.get(&num),
-            ) {
-                (Some(f), Some(t)) => {
-                    let status = if f.1 == t.1 { "same" } else { "changed" };
-                    let words = if status == "changed" {
-                        word_diff(&f.1, &t.1)
-                    } else {
-                        Vec::new()
-                    };
-                    (status, f.1.clone(), t.1.clone(), t.0.clone(), words)
-                }
-                (None, Some(t)) => ("added", String::new(), t.1.clone(), t.0.clone(), Vec::new()),
-                (Some(f), None) => ("removed", f.1.clone(), String::new(), f.0.clone(), Vec::new()),
-                (None, None) => unreachable!(),
-            };
+            let (status, from_body, to_body, heading, words) =
+                match (from_map.get(&num), to_map.get(&num)) {
+                    (Some(f), Some(t)) => {
+                        let status = if f.1 == t.1 { "same" } else { "changed" };
+                        let words = if status == "changed" {
+                            word_diff(&f.1, &t.1)
+                        } else {
+                            Vec::new()
+                        };
+                        (status, f.1.clone(), t.1.clone(), t.0.clone(), words)
+                    }
+                    (None, Some(t)) => {
+                        ("added", String::new(), t.1.clone(), t.0.clone(), Vec::new())
+                    }
+                    (Some(f), None) => (
+                        "removed",
+                        f.1.clone(),
+                        String::new(),
+                        f.0.clone(),
+                        Vec::new(),
+                    ),
+                    (None, None) => unreachable!(),
+                };
             DiffSection {
                 section_num: num,
                 heading,
                 status: status.to_string(),
                 from_body,
                 to_body,
+                from_body_hi: None,
+                to_body_hi: None,
                 words,
             }
         })
@@ -975,6 +1004,8 @@ pub fn diff_act(
         from: from_rev,
         to: to_rev,
         sections,
+        lang: String::new(),
+        fallback_to_en: false,
     })
 }
 
@@ -986,10 +1017,19 @@ mod tests {
     fn fts_queries_sanitize_citation_punctuation() {
         assert_eq!(
             fts_queries("  right \"freedom\"  speech "),
-            vec!["\"right freedom speech\"", "\"right\" AND \"freedom\" AND \"speech\""]
+            vec![
+                "\"right freedom speech\"",
+                "\"right\" AND \"freedom\" AND \"speech\""
+            ]
         );
-        assert_eq!(fts_queries("Section 19(2)"), vec!["\"Section 19 2\"", "\"Section\" AND \"19\" AND \"2\""]);
-        assert_eq!(fts_queries("s. 66-A"), vec!["\"s 66 A\"", "\"s\" AND \"66\" AND \"A\"" ]);
+        assert_eq!(
+            fts_queries("Section 19(2)"),
+            vec!["\"Section 19 2\"", "\"Section\" AND \"19\" AND \"2\""]
+        );
+        assert_eq!(
+            fts_queries("s. 66-A"),
+            vec!["\"s 66 A\"", "\"s\" AND \"66\" AND \"A\""]
+        );
         assert!(fts_queries("  \"\"   ").is_empty());
     }
 
@@ -1003,7 +1043,11 @@ mod tests {
     #[test]
     fn snippet_is_bounded_and_collapses_whitespace() {
         let s = snippet(&format!("{} word", "x".repeat(300)));
-        assert!(s.chars().count() <= 280, "snippet length {}", s.chars().count());
+        assert!(
+            s.chars().count() <= 280,
+            "snippet length {}",
+            s.chars().count()
+        );
         assert!(s.ends_with('…'));
         assert_eq!(snippet("a\n\tb"), "a b");
     }
@@ -1051,7 +1095,11 @@ mod tests {
         }
         conn.execute("INSERT INTO aliases VALUES ('IPC','ipc')", [])
             .unwrap();
-        for (sha, date) in [("s1", "1950-01-26"), ("s2", "1951-06-18"), ("s3", "1960-01-01")] {
+        for (sha, date) in [
+            ("s1", "1950-01-26"),
+            ("s2", "1951-06-18"),
+            ("s3", "1960-01-01"),
+        ] {
             conn.execute(
                 "INSERT INTO revisions (commit_sha,act_id,branch,commit_date) VALUES (?1,'ipc','main',?2)",
                 params![sha, date],

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ActWorkspace from "@/components/ActWorkspace";
 import { errorMessage, serverGet, tryGetAct } from "@/lib/api";
+import { withLang } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n-server";
 import type { ActDetailResponse } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -20,11 +22,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ActPage({ params }: Params) {
   const { actId } = await params;
+  const locale = await getLocale();
   let detail: ActDetailResponse | null = null;
   let error = "";
   try {
     detail = await serverGet<ActDetailResponse>(
-      `/api/acts/${encodeURIComponent(actId)}`,
+      withLang(`/api/acts/${encodeURIComponent(actId)}`, locale),
     );
   } catch (err) {
     error = errorMessage(err);
@@ -44,5 +47,5 @@ export default async function ActPage({ params }: Params) {
     );
   }
 
-  return <ActWorkspace detail={detail} />;
+  return <ActWorkspace detail={detail} locale={locale} />;
 }

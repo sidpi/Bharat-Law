@@ -15,6 +15,10 @@ pub struct Article {
     pub number: String,
     pub heading: String,
     pub body_md: String,
+    #[serde(default)]
+    pub heading_hi: String,
+    #[serde(default)]
+    pub body_md_hi: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -33,6 +37,10 @@ pub struct BaseDocument {
     pub coverage_note: String,
     #[serde(default)]
     pub base_date: String,
+    #[serde(default)]
+    pub title_hi: String,
+    #[serde(default)]
+    pub short_title_hi: String,
     pub articles: Vec<Article>,
 }
 
@@ -68,6 +76,8 @@ pub struct Commencement {
     #[serde(default)]
     pub summary: String,
     #[serde(default)]
+    pub summary_hi: String,
+    #[serde(default)]
     pub operations: Vec<Operation>,
 }
 
@@ -75,6 +85,10 @@ pub struct Commencement {
 pub struct Amendment {
     pub amendment_number: u32,
     pub amending_act: String,
+    #[serde(default)]
+    pub amending_act_hi: String,
+    #[serde(default)]
+    pub summary_hi: String,
     pub enacted: String,
     pub enforced: String,
     #[serde(default)]
@@ -120,7 +134,10 @@ fn find_article(articles: &[Article], number: &str) -> Option<usize> {
 }
 
 /// Apply typed operations strictly; any mismatch fails the whole build.
-pub fn apply_operations(articles: &mut Vec<Article>, operations: &[Operation]) -> Result<BTreeSet<String>> {
+pub fn apply_operations(
+    articles: &mut Vec<Article>,
+    operations: &[Operation],
+) -> Result<BTreeSet<String>> {
     let mut touched = BTreeSet::new();
     for operation in operations {
         match operation {
@@ -149,14 +166,17 @@ pub fn apply_operations(articles: &mut Vec<Article>, operations: &[Operation]) -
                 if find_article(articles, article_num).is_some() {
                     bail!("insert_article: '{article_num}' already exists");
                 }
-                let index = find_article(articles, after_article)
-                    .with_context(|| format!("insert_article anchor '{after_article}' not found"))?;
+                let index = find_article(articles, after_article).with_context(|| {
+                    format!("insert_article anchor '{after_article}' not found")
+                })?;
                 articles.insert(
                     index + 1,
                     Article {
                         number: article_num.clone(),
                         heading: heading.clone(),
                         body_md: body_md.clone(),
+                        heading_hi: String::new(),
+                        body_md_hi: String::new(),
                     },
                 );
                 touched.insert(article_num.clone());
@@ -170,6 +190,8 @@ pub fn apply_operations(articles: &mut Vec<Article>, operations: &[Operation]) -
                     .with_context(|| format!("replace_article '{article_num}' not found"))?;
                 articles[index].heading = heading.clone();
                 articles[index].body_md = body_md.clone();
+                articles[index].heading_hi.clear();
+                articles[index].body_md_hi.clear();
                 touched.insert(article_num.clone());
             }
             Operation::OmitArticle { article_num } => {
@@ -184,9 +206,8 @@ pub fn apply_operations(articles: &mut Vec<Article>, operations: &[Operation]) -
 }
 
 pub fn chronological(mut amendments: Vec<Amendment>) -> Vec<Amendment> {
-    amendments.sort_by(|a, b| {
-        (&a.enforced, a.amendment_number).cmp(&(&b.enforced, b.amendment_number))
-    });
+    amendments
+        .sort_by(|a, b| (&a.enforced, a.amendment_number).cmp(&(&b.enforced, b.amendment_number)));
     amendments
 }
 
@@ -200,6 +221,8 @@ fn snapshot(
     gazette_ref: String,
     bill_url: String,
     branch: String,
+    amending_act_hi: String,
+    summary_hi: String,
 ) -> RevisionSeed {
     let mut sorted: Vec<Article> = articles.to_vec();
     sorted.sort_by(|a, b| article_key(&a.number).cmp(&article_key(&b.number)));
@@ -211,6 +234,8 @@ fn snapshot(
             heading: article.heading,
             body: article.body_md,
             footnotes: Vec::new(),
+            heading_hi: article.heading_hi,
+            body_hi: article.body_md_hi,
         })
         .collect();
     RevisionSeed {
@@ -224,6 +249,8 @@ fn snapshot(
         branch,
         status: "in_force".to_string(),
         delete_path: false,
+        amending_act_hi,
+        summary_hi,
         chapters: vec![Chapter {
             title: "RECONSTRUCTED CONSTITUTIONAL TEXT — COVERED ARTICLES".to_string(),
             sections,
@@ -248,8 +275,8 @@ pub fn replay(
 ) -> Result<Seed> {
     let text = fs::read_to_string(base_path)
         .with_context(|| format!("reading {}", base_path.display()))?;
-    let base: BaseDocument = serde_json::from_str(&text)
-        .with_context(|| format!("parsing {}", base_path.display()))?;
+    let base: BaseDocument =
+        serde_json::from_str(&text).with_context(|| format!("parsing {}", base_path.display()))?;
 
     let mut amendments = Vec::new();
     for entry in fs::read_dir(amendments_dir)
@@ -281,6 +308,8 @@ pub fn replay(
         base.gazette_ref.clone(),
         String::new(),
         "main".to_string(),
+        String::new(),
+        String::new(),
     )];
     let mut touched_articles = apply_operations(&mut articles, &[])?;
     let mut omitted_articles: BTreeSet<String> = BTreeSet::new();
@@ -291,10 +320,11 @@ pub fn replay(
         } else {
             amendment.branch.clone()
         };
-        let mut groups: Vec<(&str, &str, &str, &[Operation])> = vec![(
+        let mut groups: Vec<(&str, &str, &str, &str, &[Operation])> = vec![(
             &amendment.enforced,
             &amendment.gazette_ref,
             &amendment.summary,
+            &amendment.summary_hi,
             &amendment.operations,
         )];
         for commencement in &amendment.commencements {
@@ -302,11 +332,14 @@ pub fn replay(
                 &commencement.enforced,
                 &commencement.gazette_ref,
                 &commencement.summary,
+                &commencement.summary_hi,
                 &commencement.operations,
             ));
         }
         groups.sort_by(|a, b| a.0.cmp(b.0));
-        for (index, (enforced, gazette, summary, operations)) in groups.into_iter().enumerate() {
+        for (index, (enforced, gazette, summary, summary_hi, operations)) in
+            groups.into_iter().enumerate()
+        {
             for operation in operations {
                 if let Operation::OmitArticle { article_num } = operation {
                     omitted_articles.insert(article_num.clone());
@@ -330,7 +363,10 @@ pub fn replay(
             let message = if summary.is_empty() {
                 amendment.amending_act.clone()
             } else {
-                format!("{} (assented {}) — {}", amendment.amending_act, amendment.enacted, summary)
+                format!(
+                    "{} (assented {}) — {}",
+                    amendment.amending_act, amendment.enacted, summary
+                )
             };
             revisions.push(snapshot(
                 &articles,
@@ -342,6 +378,8 @@ pub fn replay(
                 gazette.to_string(),
                 amendment.bill_url.clone(),
                 branch.clone(),
+                amendment.amending_act_hi.clone(),
+                summary_hi.to_string(),
             ));
         }
     }
@@ -411,6 +449,13 @@ pub fn replay(
         path: base.path.clone(),
         title: base.title.clone(),
         short_title: base.short_title.clone(),
+        title_hi: base.title_hi.clone(),
+        short_title_hi: base.short_title_hi.clone(),
+        hi_source: if base.title_hi.is_empty() {
+            "none".to_string()
+        } else {
+            "official".to_string()
+        },
         aliases: vec![
             "Constitution of India".to_string(),
             "Constitution".to_string(),
@@ -441,6 +486,8 @@ mod tests {
             number: number.to_string(),
             heading: format!("Heading {number}"),
             body_md: body.to_string(),
+            heading_hi: String::new(),
+            body_md_hi: String::new(),
         }
     }
 
@@ -483,6 +530,8 @@ mod tests {
                 bill_url: String::new(),
                 branch: "main".into(),
                 summary: String::new(),
+                summary_hi: String::new(),
+                amending_act_hi: String::new(),
                 operations: Vec::new(),
                 commencements: Vec::new(),
             },
@@ -495,6 +544,8 @@ mod tests {
                 bill_url: String::new(),
                 branch: "main".into(),
                 summary: String::new(),
+                summary_hi: String::new(),
+                amending_act_hi: String::new(),
                 operations: Vec::new(),
                 commencements: Vec::new(),
             },

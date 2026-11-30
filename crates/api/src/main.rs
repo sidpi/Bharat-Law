@@ -12,12 +12,12 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use axum::{Json, Router};
-use rusqlite::{Connection, OpenFlags};
+use rusqlite::{Connection, OpenFlags, OptionalExtension};
 use serde::Deserialize;
 use serde_json::{json, Value};
 use tower_http::cors::CorsLayer;
 
-use api::{db, models};
+use api::{db, i18n, models};
 use models::ActDetail;
 
 #[derive(Debug)]
@@ -83,6 +83,16 @@ struct SearchQuery {
     q: Option<String>,
     branch: Option<String>,
     jurisdiction: Option<String>,
+    lang: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct LangQuery {
+    lang: Option<String>,
+}
+
+fn locale(lang: &Option<String>) -> &str {
+    lang.as_deref().unwrap_or("en")
 }
 
 #[derive(Debug, Deserialize)]
@@ -91,12 +101,14 @@ struct ActsQuery {
     branch: Option<String>,
     limit: Option<i64>,
     offset: Option<i64>,
+    lang: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
 struct DiffQuery {
     from: Option<String>,
     to: Option<String>,
+    lang: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -104,6 +116,7 @@ struct BranchQuery {
     branch: Option<String>,
     limit: Option<i64>,
     offset: Option<i64>,
+    lang: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -123,7 +136,13 @@ async fn search_handler(
     let q = query.q.unwrap_or_default();
     let branch = query.branch.as_deref();
     let jurisdiction = query.jurisdiction.as_deref().unwrap_or("all");
-    Ok(Json(db::search_in(&conn, &q, branch, jurisdiction)?))
+    let lang = locale(&query.lang);
+    let mut response = db::search_in(&conn, &q, branch, jurisdiction)?;
+    response.lang = lang.to_string();
+    if i18n::is_hi(lang) {
+        response.fallback_to_en = !i18n::localize_search(&conn, &mut response);
+    }
+    Ok(Json(response))
 }
 
 async fn acts_handler(
@@ -131,50 +150,75 @@ async fn acts_handler(
     Query(query): Query<ActsQuery>,
 ) -> Result<Json<models::ActsResponse>, ApiError> {
     let conn = state.open()?;
-    Ok(Json(db::load_acts(
+    let lang = locale(&query.lang);
+    let mut response = db::load_acts(
         &conn,
         query.status.as_deref(),
         query.branch.as_deref(),
         query.limit.unwrap_or(200).clamp(1, 500),
         query.offset.unwrap_or(0).max(0),
-    )?))
+    )?;
+    response.lang = lang.to_string();
+    if i18n::is_hi(lang) {
+        response.fallback_to_en = !i18n::localize_acts(&conn, &mut response.acts);
+    }
+    Ok(Json(response))
 }
 
 async fn act_handler(
     Path(act_id): Path<String>,
     State(state): State<AppState>,
+    Query(query): Query<LangQuery>,
 ) -> Result<Json<ActDetail>, ApiError> {
     let conn = state.open()?;
-    let act = db::load_act(&conn, &act_id)?
+    let lang = locale(&query.lang);
+    let mut act = db::load_act(&conn, &act_id)?
         .ok_or_else(|| ApiError::not_found(format!("Act '{act_id}' not found")))?;
-    let sha = db::latest_commit_sha(&conn, &act_id)?
-        .unwrap_or_else(|| act.latest_commit.clone());
-    let sections = db::load_sections(&conn, &act_id, &sha)?;
-    let revisions = db::load_revisions(&conn, &act_id)?;
+    let sha = db::latest_commit_sha(&conn, &act_id)?.unwrap_or_else(|| act.latest_commit.clone());
+    let mut sections = db::load_sections(&conn, &act_id, &sha)?;
+    let mut revisions = db::load_revisions(&conn, &act_id)?;
+    let mut fallback = false;
+    if i18n::is_hi(lang) {
+        fallback = !i18n::localize_act(&conn, &mut act);
+        fallback |= !i18n::localize_sections(&conn, &act_id, &mut sections);
+        fallback |= !i18n::localize_revisions(&conn, &mut revisions);
+    }
     Ok(Json(ActDetail {
         act,
         toc: db::toc(&sections),
         sections,
         revisions,
+        lang: lang.to_string(),
+        fallback_to_en: fallback,
     }))
 }
 
 async fn revision_handler(
     Path((act_id, sha)): Path<(String, String)>,
     State(state): State<AppState>,
+    Query(query): Query<LangQuery>,
 ) -> Result<Json<models::RevisionDetail>, ApiError> {
     let conn = state.open()?;
-    let act = db::load_act(&conn, &act_id)?
+    let lang = locale(&query.lang);
+    let mut act = db::load_act(&conn, &act_id)?
         .ok_or_else(|| ApiError::not_found(format!("Act '{act_id}' not found")))?;
-    let revision = db::load_revision(&conn, &act_id, &sha)?.ok_or_else(|| {
+    let mut revision = db::load_revision(&conn, &act_id, &sha)?.ok_or_else(|| {
         ApiError::not_found(format!("Revision '{sha}' not found for act '{act_id}'"))
     })?;
-    let sections = db::load_sections(&conn, &act_id, &sha)?;
+    let mut sections = db::load_sections(&conn, &act_id, &sha)?;
+    let mut fallback = false;
+    if i18n::is_hi(lang) {
+        fallback = !i18n::localize_act(&conn, &mut act);
+        fallback |= !i18n::localize_revisions(&conn, std::slice::from_mut(&mut revision));
+        fallback |= !i18n::localize_sections(&conn, &act_id, &mut sections);
+    }
     Ok(Json(models::RevisionDetail {
         act,
         revision,
         toc: db::toc(&sections),
         sections,
+        lang: lang.to_string(),
+        fallback_to_en: fallback,
     }))
 }
 
@@ -189,15 +233,45 @@ async fn diff_handler(
         return Err(ApiError::bad_request("Both 'from' and 'to' are required"));
     }
     let conn = state.open()?;
-    Ok(Json(db::diff_act(&conn, &act_id, &from, &to)?))
+    let lang = locale(&query.lang);
+    let mut response = db::diff_act(&conn, &act_id, &from, &to)?;
+    response.lang = lang.to_string();
+    if i18n::is_hi(lang) {
+        response.fallback_to_en = !i18n::localize_diff(&conn, &mut response, &from, &to);
+    }
+    Ok(Json(response))
 }
 
 async fn section_history_handler(
     Path((act_id, section_num)): Path<(String, String)>,
     State(state): State<AppState>,
+    Query(query): Query<LangQuery>,
 ) -> Result<Json<models::SectionHistoryResponse>, ApiError> {
     let conn = state.open()?;
-    Ok(Json(db::section_history(&conn, &act_id, &section_num)?))
+    let lang = locale(&query.lang);
+    let mut response = db::section_history(&conn, &act_id, &section_num)?;
+    response.lang = lang.to_string();
+    if i18n::is_hi(lang) {
+        for entry in &mut response.revisions {
+            let hi = conn
+                .query_row(
+                    "SELECT body_md_hi FROM sections WHERE act_id=?1 AND section_num=?2 \
+                     AND commit_sha=?3 AND body_md_hi IS NOT NULL AND body_md_hi != '' LIMIT 1",
+                    rusqlite::params![act_id, section_num, entry.commit_sha],
+                    |row| row.get::<_, String>(0),
+                )
+                .optional()
+                .unwrap_or(None);
+            if let Some(body) = hi {
+                entry.to_body_hi = Some(body.clone());
+                entry.to_body = body;
+                entry.words = i18n::words(&entry.from_body, &entry.to_body);
+            } else {
+                response.fallback_to_en = true;
+            }
+        }
+    }
+    Ok(Json(response))
 }
 
 async fn amendments_handler(
@@ -208,20 +282,62 @@ async fn amendments_handler(
     let limit = query.limit.unwrap_or(200).clamp(1, 500);
     let offset = query.offset.unwrap_or(0).max(0);
     let conn = state.open()?;
-    Ok(Json(db::load_amendments(&conn, &branch, limit, offset)?))
+    let lang = locale(&query.lang);
+    let mut response = db::load_amendments(&conn, &branch, limit, offset)?;
+    response.lang = lang.to_string();
+    if i18n::is_hi(lang) {
+        response.fallback_to_en = !i18n::localize_revisions(&conn, &mut response.amendments);
+    }
+    Ok(Json(response))
 }
 
 async fn crosswalk_handler(
     State(state): State<AppState>,
+    Query(query): Query<LangQuery>,
 ) -> Result<Json<models::CrosswalkResponse>, ApiError> {
     let dir = std::env::var("CROSSWALKS_DIR").unwrap_or_else(|_| "data/crosswalks".to_string());
     let path = FsPath::new(&dir).join("ipc-bns.json");
-    let text = fs::read_to_string(&path)
-        .map_err(|e| ApiError::not_found(format!("Crosswalk not available at {}: {e}", path.display())))?;
+    let text = fs::read_to_string(&path).map_err(|e| {
+        ApiError::not_found(format!(
+            "Crosswalk not available at {}: {e}",
+            path.display()
+        ))
+    })?;
     let source: Vec<models::CrosswalkSource> = serde_json::from_str(&text)
         .map_err(|e| ApiError::internal(format!("Invalid crosswalk JSON: {e}")))?;
     let conn = state.open()?;
-    Ok(Json(db::load_crosswalk(&conn, &source)?))
+    let lang = locale(&query.lang);
+    let mut response = db::load_crosswalk(&conn, &source)?;
+    response.lang = lang.to_string();
+    if i18n::is_hi(lang) {
+        for mapping in &mut response.mappings {
+            let pairs = [
+                (mapping.ipc_act_id.clone(), mapping.ipc_section.clone()),
+                (mapping.bns_act_id.clone(), mapping.bns_section.clone()),
+            ];
+            for (index, (act_id, section)) in pairs.into_iter().enumerate() {
+                let hi = conn
+                    .query_row(
+                        "SELECT body_md_hi FROM sections WHERE act_id=?1 AND section_num=?2 \
+                         AND body_md_hi IS NOT NULL AND body_md_hi != '' ORDER BY rowid DESC LIMIT 1",
+                        rusqlite::params![act_id, section],
+                        |row| row.get::<_, String>(0),
+                    )
+                    .optional()
+                    .unwrap_or(None);
+                if let Some(hi) = hi {
+                    if index == 0 {
+                        mapping.ipc_text = hi;
+                    } else {
+                        mapping.bns_text = hi;
+                    }
+                } else {
+                    response.fallback_to_en = true;
+                }
+            }
+        }
+    }
+    Ok(Json(response))
 }
 
 fn resolve_redirect(alias: &str) -> Option<String> {
@@ -299,7 +415,8 @@ fn tool_definitions() -> Value {
                 "properties": {
                     "query": { "type": "string", "description": "Search text" },
                     "branch": { "type": "string", "enum": ["main", "upcoming"], "description": "Branch filter" },
-                    "jurisdiction": { "type": "string", "enum": ["all", "central", "constitution", "br"], "description": "Jurisdiction filter (default all)" }
+                    "jurisdiction": { "type": "string", "enum": ["all", "central", "constitution", "br"], "description": "Jurisdiction filter (default all)" },
+                    "lang": { "type": "string", "enum": ["en", "hi"], "description": "Response language (default en)" }
                 },
                 "required": ["query"]
             }
@@ -312,7 +429,8 @@ fn tool_definitions() -> Value {
                 "properties": {
                     "act_id": { "type": "string" },
                     "section_num": { "type": "string" },
-                    "revision": { "type": "string", "description": "Commit SHA; defaults to the latest revision" }
+                    "revision": { "type": "string", "description": "Commit SHA; defaults to the latest revision" },
+                    "lang": { "type": "string", "enum": ["en", "hi"], "description": "Response language (default en)" }
                 },
                 "required": ["act_id", "section_num"]
             }
@@ -360,8 +478,17 @@ fn call_tool(conn: &Connection, name: &str, args: &Value) -> Result<Value, Strin
                 .get("jurisdiction")
                 .and_then(Value::as_str)
                 .unwrap_or("all");
-            let response = db::search_in(conn, query, branch, jurisdiction)
-                .map_err(|e| e.to_string())?;
+            let lang = args
+                .get("lang")
+                .and_then(Value::as_str)
+                .unwrap_or("en")
+                .to_string();
+            let mut response =
+                db::search_in(conn, query, branch, jurisdiction).map_err(|e| e.to_string())?;
+            response.lang = lang.clone();
+            if i18n::is_hi(&lang) {
+                response.fallback_to_en = !i18n::localize_search(conn, &mut response);
+            }
             serde_json::to_value(response).map_err(|e| e.to_string())
         }
         "get_act_section" => {
@@ -373,18 +500,26 @@ fn call_tool(conn: &Connection, name: &str, args: &Value) -> Result<Value, Strin
                 .map(str::to_string)
                 .or_else(|| db::latest_commit_sha(conn, act_id).ok().flatten())
                 .ok_or_else(|| format!("Act '{act_id}' has no revisions"))?;
-            let section = db::load_sections(conn, act_id, &sha)
+            let mut section = db::load_sections(conn, act_id, &sha)
                 .map_err(|e| e.to_string())?
                 .into_iter()
                 .find(|s| s.section_num == section_num);
-            Ok(json!({ "act_id": act_id, "revision": sha, "section": section }))
+            let lang = args
+                .get("lang")
+                .and_then(Value::as_str)
+                .unwrap_or("en")
+                .to_string();
+            let mut fallback_to_en = false;
+            if i18n::is_hi(&lang) {
+                if let Some(section) = section.as_mut() {
+                    fallback_to_en = !i18n::localize_sections(conn, act_id, std::slice::from_mut(section));
+                }
+            }
+            Ok(json!({ "act_id": act_id, "revision": sha, "section": section, "lang": lang, "fallback_to_en": fallback_to_en }))
         }
         "get_amendment_history" => {
             let act_id = required_str(args, "act_id")?;
-            let branch = args
-                .get("branch")
-                .and_then(Value::as_str)
-                .unwrap_or("main");
+            let branch = args.get("branch").and_then(Value::as_str).unwrap_or("main");
             let amendments: Vec<_> = db::load_revisions(conn, act_id)
                 .map_err(|e| e.to_string())?
                 .into_iter()
@@ -435,19 +570,19 @@ async fn mcp_post(State(state): State<AppState>, body: Bytes) -> Response {
         "tools/list" => rpc_ok(id, json!({ "tools": tool_definitions() })),
         "tools/call" => {
             let name = params.get("name").and_then(Value::as_str).unwrap_or("");
-            let args = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
+            let args = params
+                .get("arguments")
+                .cloned()
+                .unwrap_or_else(|| json!({}));
             let conn = match state.open() {
                 Ok(c) => c,
                 Err(e) => return rpc_error(id, -32603, &e.message),
             };
             match call_tool(&conn, name, &args) {
                 Ok(value) => {
-                    let text = serde_json::to_string_pretty(&value)
-                        .unwrap_or_else(|_| value.to_string());
-                    rpc_ok(
-                        id,
-                        json!({ "content": [{ "type": "text", "text": text }] }),
-                    )
+                    let text =
+                        serde_json::to_string_pretty(&value).unwrap_or_else(|_| value.to_string());
+                    rpc_ok(id, json!({ "content": [{ "type": "text", "text": text }] }))
                 }
                 Err(msg) => rpc_ok(
                     id,
@@ -510,7 +645,5 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(addr)
         .await
         .expect("failed to bind TCP listener");
-    axum::serve(listener, app)
-        .await
-        .expect("server failed");
+    axum::serve(listener, app).await.expect("server failed");
 }

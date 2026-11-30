@@ -13,11 +13,20 @@ pub struct Frontmatter {
     pub gazette_ref: String,
     pub source_url: String,
     pub date: String,
+    pub title_hi: String,
+    pub short_title_hi: String,
+    pub amending_act_hi: String,
+    pub summary_hi: String,
+    pub hi_source: String,
+    pub revision_id: String,
 }
 
 impl Frontmatter {
     fn with_defaults() -> Self {
-        Self { status: "in_force".to_string(), ..Self::default() }
+        Self {
+            status: "in_force".to_string(),
+            ..Self::default()
+        }
     }
 }
 
@@ -28,6 +37,8 @@ pub struct Section {
     pub heading: String,
     pub body_md: String,
     pub order_index: i64,
+    pub heading_hi: String,
+    pub body_md_hi: String,
 }
 
 #[derive(Clone, Default)]
@@ -65,7 +76,9 @@ pub fn parse_frontmatter(text: &str) -> Frontmatter {
             }
             continue;
         }
-        let Some((key, value)) = line.split_once(':') else { continue };
+        let Some((key, value)) = line.split_once(':') else {
+            continue;
+        };
         let key = key.trim().to_lowercase();
         let value = unquote(value);
         match key.as_str() {
@@ -79,6 +92,12 @@ pub fn parse_frontmatter(text: &str) -> Frontmatter {
             "gazette_ref" => fm.gazette_ref = value,
             "source_url" => fm.source_url = value,
             "date" => fm.date = value,
+            "title_hi" => fm.title_hi = value,
+            "short_title_hi" => fm.short_title_hi = value,
+            "amending_act_hi" => fm.amending_act_hi = value,
+            "summary_hi" => fm.summary_hi = value,
+            "hi_source" => fm.hi_source = value,
+            "revision_id" => fm.revision_id = value,
             "aliases" => {
                 fm.aliases.clear();
                 if !value.is_empty() {
@@ -153,6 +172,8 @@ pub fn parse_markdown(text: &str) -> (Frontmatter, Vec<Section>) {
                 heading,
                 body_md: String::new(),
                 order_index: sections.len() as i64,
+                heading_hi: String::new(),
+                body_md_hi: String::new(),
             });
             continue;
         }

@@ -1,5 +1,6 @@
 mod history;
 mod parquet;
+mod translations;
 mod types;
 
 use anyhow::{anyhow, Context, Result};
@@ -11,7 +12,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use types::{Seed, RevisionSeed};
+use types::{RevisionSeed, Seed};
 
 struct Event<'a> {
     seed: &'a Seed,
@@ -27,6 +28,7 @@ struct Options {
     aliases: PathBuf,
     registry: PathBuf,
     history: PathBuf,
+    translations: PathBuf,
     write_expected: bool,
     verify_only: bool,
     merge_overlays: bool,
@@ -43,6 +45,7 @@ fn parse_options() -> Result<Options> {
         aliases: PathBuf::from("data/aliases.json"),
         registry: PathBuf::from("data/act-id-registry.json"),
         history: PathBuf::from("data/history/constitution"),
+        translations: PathBuf::from("data/translations/hi"),
         write_expected: false,
         verify_only: false,
         merge_overlays: false,
@@ -61,17 +64,23 @@ fn parse_options() -> Result<Options> {
             "--input" => {
                 let raw = value()?;
                 let text = raw.to_string_lossy();
-                let (jurisdiction, path) = text.split_once('=').context("--input needs '<jurisdiction>=<path>'")?;
+                let (jurisdiction, path) = text
+                    .split_once('=')
+                    .context("--input needs '<jurisdiction>=<path>'")?;
                 if jurisdiction != "central" && jurisdiction != "br" {
-                    return Err(anyhow!("unknown jurisdiction '{jurisdiction}' (use central|br)"));
+                    return Err(anyhow!(
+                        "unknown jurisdiction '{jurisdiction}' (use central|br)"
+                    ));
                 }
-                opts.inputs.push((jurisdiction.to_string(), PathBuf::from(path)));
+                opts.inputs
+                    .push((jurisdiction.to_string(), PathBuf::from(path)));
             }
             "--out" => opts.out = value()?,
             "--report" => opts.report = value()?,
             "--aliases" => opts.aliases = value()?,
             "--registry" => opts.registry = value()?,
             "--history" => opts.history = value()?,
+            "--translations" => opts.translations = value()?,
             "--write-expected" => opts.write_expected = true,
             "--verify-only" => opts.verify_only = true,
             "--merge-overlays" => opts.merge_overlays = true,
@@ -129,6 +138,9 @@ fn render_markdown(seed: &Seed, rev: &RevisionSeed) -> String {
     out.push_str(&format!("act_id: {}\n", yaml(&seed.act_id)));
     out.push_str(&format!("title: {}\n", yaml(&seed.title)));
     out.push_str(&format!("short_title: {}\n", yaml(&seed.short_title)));
+    out.push_str(&format!("title_hi: {}\n", yaml(&seed.title_hi)));
+    out.push_str(&format!("short_title_hi: {}\n", yaml(&seed.short_title_hi)));
+    out.push_str(&format!("hi_source: {}\n", yaml(&seed.hi_source)));
     out.push_str("aliases:\n");
     for alias in &seed.aliases {
         out.push_str(&format!("  - {}\n", yaml(alias)));
@@ -137,6 +149,11 @@ fn render_markdown(seed: &Seed, rev: &RevisionSeed) -> String {
     out.push_str(&format!("enforced: {}\n", yaml(&rev.enforced)));
     out.push_str(&format!("status: {}\n", yaml(&rev.status)));
     out.push_str(&format!("amending_act: {}\n", yaml(&rev.amending_act)));
+    out.push_str(&format!(
+        "amending_act_hi: {}\n",
+        yaml(&rev.amending_act_hi)
+    ));
+    out.push_str(&format!("summary_hi: {}\n", yaml(&rev.summary_hi)));
     let gazette = if rev.gazette_ref.is_empty() {
         &seed.gazette_ref
     } else {
@@ -144,9 +161,15 @@ fn render_markdown(seed: &Seed, rev: &RevisionSeed) -> String {
     };
     out.push_str(&format!("gazette_ref: {}\n", yaml(gazette)));
     out.push_str(&format!("source_url: {}\n", yaml(&seed.source_url)));
-    out.push_str(&format!("source_publisher: {}\n", yaml(&seed.source_publisher)));
+    out.push_str(&format!(
+        "source_publisher: {}\n",
+        yaml(&seed.source_publisher)
+    ));
     out.push_str(&format!("jurisdiction: {}\n", yaml(&seed.jurisdiction)));
-    out.push_str(&format!("jurisdiction_label: {}\n", yaml(&seed.jurisdiction_label)));
+    out.push_str(&format!(
+        "jurisdiction_label: {}\n",
+        yaml(&seed.jurisdiction_label)
+    ));
     out.push_str(&format!("has_text: {}\n", seed.has_text));
     if !seed.coverage_scope.is_empty() {
         out.push_str("coverage_scope:\n");
@@ -169,7 +192,10 @@ fn render_markdown(seed: &Seed, rev: &RevisionSeed) -> String {
     for chapter in &rev.chapters {
         out.push_str(&format!("## {}\n\n", chapter.title));
         for section in &chapter.sections {
-            out.push_str(&format!("<a id=\"s-{}\"></a>\n", section.number.to_lowercase()));
+            out.push_str(&format!(
+                "<a id=\"s-{}\"></a>\n",
+                section.number.to_lowercase()
+            ));
             out.push_str(&format!(
                 "### {} {}. {}\n\n",
                 section.kind, section.number, section.heading
@@ -213,7 +239,9 @@ fn git_time(date: &str) -> Result<i64> {
 
 fn load_seeds(dir: &Path) -> Result<Vec<Seed>> {
     let mut files = Vec::new();
-    for entry in fs::read_dir(dir).with_context(|| format!("cannot read seeds dir {}", dir.display()))? {
+    for entry in
+        fs::read_dir(dir).with_context(|| format!("cannot read seeds dir {}", dir.display()))?
+    {
         let path = entry?.path();
         if path.extension().and_then(|x| x.to_str()) == Some("json") {
             files.push(path);
@@ -308,7 +336,10 @@ fn main() -> Result<()> {
     if opts.verify_only {
         let history_base = opts.history.join("base-1950.json");
         if !history_base.exists() {
-            return Err(anyhow!("history corpus missing at {}", history_base.display()));
+            return Err(anyhow!(
+                "history corpus missing at {}",
+                history_base.display()
+            ));
         }
         history::replay(
             &history_base,
@@ -329,7 +360,8 @@ fn main() -> Result<()> {
     if !opts.parquet.is_empty() || !opts.inputs.is_empty() {
         // The corpus has full IPC 1860 and BNS 2023 text; their tiny curated
         // seed stubs only exist for the fast CI path and must not shadow them.
-        const CROSSWALK_STUBS: [&str; 2] = ["indian-penal-code-1860", "bharatiya-nyaya-sanhita-2023"];
+        const CROSSWALK_STUBS: [&str; 2] =
+            ["indian-penal-code-1860", "bharatiya-nyaya-sanhita-2023"];
         let history_base = opts.history.join("base-1950.json");
         let use_history = history_base.exists();
         let overlay_seeds: Vec<Seed> = if opts.merge_overlays {
@@ -364,10 +396,16 @@ fn main() -> Result<()> {
                 jurisdiction,
                 &mut used_ids,
             )?;
-            reports.push((jurisdiction.clone(), path.clone(), serde_json::to_value(ingest_report)?));
+            reports.push((
+                jurisdiction.clone(),
+                path.clone(),
+                serde_json::to_value(ingest_report)?,
+            ));
             seeds.extend(ingested);
         }
-        let num = |value: &serde_json::Value, key: &str| value.get(key).and_then(|v| v.as_u64()).unwrap_or(0);
+        let num = |value: &serde_json::Value, key: &str| {
+            value.get(key).and_then(|v| v.as_u64()).unwrap_or(0)
+        };
         let sources: Vec<serde_json::Value> = reports
             .iter()
             .map(|(jurisdiction, path, value)| {
@@ -420,17 +458,15 @@ fn main() -> Result<()> {
         seeds.extend(load_seeds(opts.seeds.as_ref().unwrap_or(&default_seeds))?);
     }
     inject_aliases(&mut seeds, &aliases);
+    let hi = translations::load(&opts.translations)?;
+    translations::apply(&mut seeds, &hi);
 
     // Overlay seeds and ingested Acts can claim the same canonical path (for
     // example CrPC 1973 and another "2 of 1973"). Keep both with a stable slug.
     let mut used_seed_paths: std::collections::HashSet<String> = std::collections::HashSet::new();
     for seed in &mut seeds {
         if !used_seed_paths.insert(seed.path.clone()) {
-            let alternative = format!(
-                "{}-{}.md",
-                seed.path.trim_end_matches(".md"),
-                seed.act_id
-            );
+            let alternative = format!("{}-{}.md", seed.path.trim_end_matches(".md"), seed.act_id);
             eprintln!(
                 "path collision for {} -> {} ({})",
                 seed.path, alternative, seed.act_id
@@ -514,8 +550,11 @@ fn main() -> Result<()> {
         }
     }
     events.sort_by(|a, b| {
-        (&a.revision.date, &a.seed.path, &a.revision.id)
-            .cmp(&(&b.revision.date, &b.seed.path, &b.revision.id))
+        (&a.revision.date, &a.seed.path, &a.revision.id).cmp(&(
+            &b.revision.date,
+            &b.seed.path,
+            &b.revision.id,
+        ))
     });
 
     // Build into a sibling staging directory so the live repository is never
@@ -575,7 +614,12 @@ fn main() -> Result<()> {
         } else {
             let content = render_markdown(event.seed, rev);
             stream.extend_from_slice(
-                format!("M 100644 inline {}\ndata {}\n", event.seed.path, content.len()).as_bytes(),
+                format!(
+                    "M 100644 inline {}\ndata {}\n",
+                    event.seed.path,
+                    content.len()
+                )
+                .as_bytes(),
             );
             stream.extend_from_slice(content.as_bytes());
             stream.push(b'\n');
@@ -587,7 +631,10 @@ fn main() -> Result<()> {
         fs::write("data/fast-import.stream", &stream)?;
     }
 
-    let mut stdin = child.stdin.take().context("fast-import stdin unavailable")?;
+    let mut stdin = child
+        .stdin
+        .take()
+        .context("fast-import stdin unavailable")?;
     stdin.write_all(&stream)?;
     drop(stdin);
     let result = child.wait()?;

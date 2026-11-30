@@ -8,6 +8,7 @@ import SectionBody from "@/components/SectionBody";
 import WordDiff from "@/components/WordDiff";
 import { clientGet, errorMessage } from "@/lib/api";
 import { CONSTITUTION_COVERAGE, formatDate, shortSha } from "@/lib/site";
+import { dictionary, type Locale } from "@/lib/i18n";
 import type {
   ActDetailResponse,
   DiffResponse,
@@ -19,17 +20,24 @@ import type {
 
 type View = { toc: TocItem[]; sections: Section[] };
 
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status, label }: { status: string; label: string }) {
   const tone =
     status === "in_force"
       ? "bg-good"
       : status === "upcoming"
         ? "bg-subtle text-accent"
         : "bg-bad";
-  return <span className={`badge ${tone}`}>{status.replaceAll("_", " ")}</span>;
+  return <span className={`badge ${tone}`}>{label}</span>;
 }
 
-export default function ActWorkspace({ detail }: { detail: ActDetailResponse }) {
+export default function ActWorkspace({
+  detail,
+  locale = "en",
+}: {
+  detail: ActDetailResponse;
+  locale?: Locale;
+}) {
+  const t = dictionary(locale).act;
   const { act, revisions } = detail;
   const sortedRevisions = [...revisions].sort((a, b) =>
     b.commit_date.localeCompare(a.commit_date),
@@ -118,12 +126,34 @@ export default function ActWorkspace({ detail }: { detail: ActDetailResponse }) 
         <span>{act.short_title || act.title}</span>
       </nav>
 
+      {locale === "hi" && detail.fallback_to_en && (
+        <div
+          className="mt-5 rounded-md border border-line bg-subtle px-4 py-3 text-sm text-muted"
+          data-testid="hi-fallback-banner"
+        >
+          {t.fallback}{" "}
+          <Link className="link" href={`/acts/${act.act_id}?lang=en`} onClick={() => {
+            document.cookie = "bharatlaw-lang=en; path=/; max-age=31536000; samesite=lax";
+          }}>
+            {t.switchEn}
+          </Link>
+        </div>
+      )}
+
       <div className="mt-5 border-b border-line pb-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="font-serif text-3xl leading-tight sm:text-4xl">{act.title}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
-              <StatusBadge status={act.status} />
+              <StatusBadge status={act.status} label={dictionary(locale).status[act.status as keyof ReturnType<typeof dictionary>["status"]] ?? act.status.replaceAll("_", " ")} />
+              {locale === "hi" && (
+                <span
+                  className="badge border border-line bg-subtle"
+                  data-provenance={act.hi_source ?? "none"}
+                >
+                  {act.hi_source === "official" ? t.official : t.translated}
+                </span>
+              )}
               <span>Enacted <span className="font-mono">{act.enacted || "—"}</span></span>
               <span>Enforced <span className="font-mono">{act.enforced || "—"}</span></span>
               <span className="font-mono">{shortSha(act.latest_commit)}</span>

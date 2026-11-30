@@ -39,8 +39,16 @@ pub fn source_key(raw_id: &str, source_url: &str) -> String {
     if let Some(pos) = source_url.find("/handle/") {
         let tail = &source_url[pos + "/handle/".len()..];
         // India Code handles are /handle/123456789/<act-id>?view_type=browse
-        let clean = tail.split(['?', '#']).next().unwrap_or(tail).trim_end_matches('/');
-        let handle = clean.split('/').filter(|part| !part.is_empty()).last().unwrap_or("");
+        let clean = tail
+            .split(['?', '#'])
+            .next()
+            .unwrap_or(tail)
+            .trim_end_matches('/');
+        let handle = clean
+            .split('/')
+            .filter(|part| !part.is_empty())
+            .last()
+            .unwrap_or("");
         if !handle.is_empty() && handle != "123456789" {
             return format!("indiacode:{handle}");
         }
@@ -164,7 +172,12 @@ fn normalize_title(title: &str) -> Vec<String> {
 
 /// An overlay (curated seed act) replaces the baseline row of the same Act.
 pub fn matches_overlay(seed_title: &str, seed_enacted: &str, title: &str, year: i64) -> bool {
-    let seed_year = seed_enacted.chars().take(4).collect::<String>().parse::<i64>().unwrap_or(0);
+    let seed_year = seed_enacted
+        .chars()
+        .take(4)
+        .collect::<String>()
+        .parse::<i64>()
+        .unwrap_or(0);
     if seed_year != year {
         return false;
     }
@@ -239,7 +252,11 @@ fn heading_from_text(text: &str, num: &str, section_title: &str, act_title: &str
 /// Returns the header's canonical year and number; the caller falls back to a
 /// slug only when no plausible pair exists.
 fn act_number(text: &str, title: &str, metadata_year: i64) -> Option<(i64, String)> {
-    let haystack = format!("{} {}", text.lines().take(2).collect::<Vec<_>>().join(" "), title);
+    let haystack = format!(
+        "{} {}",
+        text.lines().take(2).collect::<Vec<_>>().join(" "),
+        title
+    );
     let tokens: Vec<String> = haystack
         .split(|c: char| !c.is_ascii_alphanumeric())
         .filter(|token| !token.is_empty())
@@ -325,7 +342,10 @@ pub fn load(
                     row.get("alias").and_then(|v| v.as_str()),
                     row.get("act_id").and_then(|v| v.as_str()),
                 ) {
-                    aliases.entry(act_id.to_string()).or_default().push(alias.to_string());
+                    aliases
+                        .entry(act_id.to_string())
+                        .or_default()
+                        .push(alias.to_string());
                 }
             }
         }
@@ -340,7 +360,11 @@ pub fn load(
         let title = row.get_string(title_i)?.clone();
         let section_num = row.get_string(section_i)?.trim().to_string();
         let year = row.get_double(year_i).unwrap_or(0.0) as i64;
-        let year = if (1000..=2100).contains(&year) { year } else { 2000 };
+        let year = if (1000..=2100).contains(&year) {
+            year
+        } else {
+            2000
+        };
         let entry = acts.entry(raw_id.clone()).or_insert_with(|| RawAct {
             raw_id: raw_id.clone(),
             title: title.clone(),
@@ -494,6 +518,8 @@ pub fn load(
                 heading,
                 body,
                 footnotes: Vec::new(),
+                heading_hi: String::new(),
+                body_hi: String::new(),
             });
         }
         let chapter_list: Vec<Chapter> = chapters
@@ -523,6 +549,9 @@ pub fn load(
             jurisdiction: jurisdiction.to_string(),
             jurisdiction_label: jurisdiction_label(jurisdiction).to_string(),
             has_text: !chapter_list.is_empty(),
+            title_hi: String::new(),
+            short_title_hi: String::new(),
+            hi_source: "none".to_string(),
             revisions: vec![RevisionSeed {
                 id: format!("import-{}", act.raw_id),
                 date: format!("{}-01-02", year),
@@ -534,6 +563,8 @@ pub fn load(
                 branch: "main".to_string(),
                 status: act.status.clone(),
                 delete_path: false,
+                amending_act_hi: String::new(),
+                summary_hi: String::new(),
                 chapters: chapter_list,
             }],
         });

@@ -24,6 +24,12 @@ pub struct Seed {
     pub jurisdiction_label: String,
     #[serde(default = "default_has_text")]
     pub has_text: bool,
+    #[serde(default)]
+    pub title_hi: String,
+    #[serde(default)]
+    pub short_title_hi: String,
+    #[serde(default = "default_hi_source")]
+    pub hi_source: String,
     pub revisions: Vec<RevisionSeed>,
 }
 
@@ -35,6 +41,9 @@ fn default_jurisdiction_label() -> String {
 }
 fn default_has_text() -> bool {
     true
+}
+fn default_hi_source() -> String {
+    "none".to_string()
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -50,6 +59,10 @@ pub struct RevisionSeed {
     pub status: String,
     #[serde(default)]
     pub delete_path: bool,
+    #[serde(default)]
+    pub amending_act_hi: String,
+    #[serde(default)]
+    pub summary_hi: String,
     pub chapters: Vec<Chapter>,
 }
 
@@ -67,4 +80,8 @@ pub struct SectionSeed {
     pub body: String,
     #[serde(default)]
     pub footnotes: Vec<String>,
+    #[serde(default)]
+    pub heading_hi: String,
+    #[serde(default)]
+    pub body_hi: String,
 }

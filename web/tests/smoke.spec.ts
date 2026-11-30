@@ -88,6 +88,25 @@ test("Bihar aliases and the permanent redirect map resolve", async ({ page }) =>
   expect(resolved.act_id).toBe("constitution-1950");
 });
 
+test("Hindi locale switcher localizes chrome and renders translated statutes", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "हिंदी" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.getByRole("link", { name: "संशोधन", exact: true })).toBeVisible();
+  await expect(page.getByRole("searchbox", { name: "भारतीय विधियाँ खोजें" })).toBeVisible();
+
+  await page.goto("/acts/constitution-1950", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("भारत का संविधान");
+  await expect(page.locator('[data-provenance="official"]')).toBeVisible();
+
+  await page.getByRole("button", { name: "Show Amendment Diff" }).click();
+  await expect(page.locator("main")).toContainText("स्वतंत्रता");
+
+  await page.goto("/acts/br-2016-20", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("बिहार मद्यनिषेध");
+  await shot(page, "hindi-bihar-act");
+});
+
 test("constitution revision selector and reconstructed coverage note", async ({ page }) => {
   await page.goto("/acts/constitution-1950", { waitUntil: "networkidle" });
   const note = page.getByTestId("coverage-note");

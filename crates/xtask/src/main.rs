@@ -327,6 +327,146 @@ fn verify_corpus() -> Result<()> {
     Ok(())
 }
 
+/// Offline-resumable batch translation to Hindi via an OpenAI-compatible API.
+/// Existing `official` or cached translations are never overwritten.
+fn translate_hi(args: &[String]) -> Result<()> {
+    let mut jurisdiction = "all".to_string();
+    let mut limit: usize = 20;
+    let mut model = std::env::var("TRANSLATE_MODEL")
+        .unwrap_or_else(|_| "gpt-4o-mini".to_string());
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--jurisdiction" => {
+                jurisdiction = args
+                    .get(i + 1)
+                    .with_context(|| "--jurisdiction needs a value")?
+                    .clone();
+                i += 2;
+            }
+            "--limit" => {
+                limit = args
+                    .get(i + 1)
+                    .with_context(|| "--limit needs a value")?
+                    .parse()?;
+                i += 2;
+            }
+            "--model" => {
+                model = args
+                    .get(i + 1)
+                    .with_context(|| "--model needs a value")?
+                    .clone();
+                i += 2;
+            }
+            other => bail!("unknown translate-hi argument: {other}"),
+        }
+    }
+    if !matches!(jurisdiction.as_str(), "all" | "central" | "br") {
+        bail!("--jurisdiction must be central, br or all");
+    }
+    let url = std::env::var("TRANSLATE_API_URL")?;
+    let key = std::env::var("TRANSLATE_API_KEY")?;
+    let dir = Path::new("data/translations/hi");
+    fs::create_dir_all(dir)?;
+    let conn = Connection::open_with_flags("data/laws.db", OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    let sql = if jurisdiction == "all" {
+        "SELECT act_id,title,short_title FROM acts ORDER BY act_id".to_string()
+    } else {
+        format!(
+            "SELECT act_id,title,short_title FROM acts WHERE act_id LIKE '{}%' ORDER BY act_id",
+            if jurisdiction == "br" { "br-" } else { "ind-" }
+        )
+    };
+    let mut stmt = conn.prepare(&sql)?;
+    let rows = stmt
+        .query_map([], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+            ))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let client = reqwest::blocking::Client::builder()
+        .timeout(Duration::from_secs(180))
+        .build()?;
+    let mut done = 0;
+    for (act_id, title, short_title) in rows {
+        if done >= limit {
+            break;
+        }
+        let path = dir.join(format!("{act_id}.json"));
+        if let Ok(text) = fs::read_to_string(&path) {
+            if let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) {
+                if value.get("hi_source").and_then(|v| v.as_str()) == Some("official") {
+                    continue;
+                }
+                if value.get("title_hi").and_then(|v| v.as_str()).is_some() {
+                    continue;
+                }
+            }
+        }
+        let sections: Vec<(String, String, String)> = {
+            let mut stmt = conn.prepare(
+                "SELECT section_num,heading,body_md FROM sections WHERE act_id=?1 \
+                 ORDER BY order_index LIMIT 200",
+            )?;
+            let found = stmt.query_map(rusqlite::params![act_id], |r| {
+                Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+            })?;
+            found.collect::<rusqlite::Result<Vec<_>>>()?
+        };
+        let source = serde_json::json!({
+            "title": title,
+            "short_title": short_title,
+            "sections": sections.iter().map(|(num, heading, body)| serde_json::json!({
+                "number": num, "heading": heading, "body_md": body
+            })).collect::<Vec<_>>()
+        });
+        let payload = serde_json::json!({
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "Translate Indian statutes into formal legal Hindi (Devanagari). Preserve section numbers, Markdown and HTML tables verbatim. Reply with JSON only: {\"title_hi\",\"short_title_hi\",\"sections\":{\"<number>\":{\"heading_hi\",\"body_md_hi\"}}}."},
+                {"role": "user", "content": source.to_string()}
+            ],
+            "temperature": 0
+        });
+        let response = client
+            .post(&url)
+            .bearer_auth(&key)
+            .json(&payload)
+            .send()
+            .with_context(|| format!("translation request failed for {act_id}"))?
+            .error_for_status()?;
+        let body: serde_json::Value = response.json()?;
+        let content = body
+            .get("choices")
+            .and_then(|v| v.get(0))
+            .and_then(|v| v.get("message"))
+            .and_then(|v| v.get("content"))
+            .and_then(|v| v.as_str())
+            .context("translation response has no content")?;
+        let cleaned = content
+            .trim()
+            .trim_start_matches("```json")
+            .trim_start_matches("```")
+            .trim_end_matches("```")
+            .trim();
+        let mut translated: serde_json::Value = serde_json::from_str(cleaned)
+            .with_context(|| format!("translation response is not JSON for {act_id}"))?;
+        translated["act_id"] = serde_json::Value::String(act_id.clone());
+        translated["hi_source"] = serde_json::Value::String("translated".to_string());
+        fs::write(
+            &path,
+            format!("{}\n", serde_json::to_string_pretty(&translated)?),
+        )?;
+        println!("translate-hi: wrote {}", path.display());
+        done += 1;
+    }
+    println!("translate-hi: {done} Act(s) written, {limit} limit");
+    Ok(())
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
@@ -335,9 +475,10 @@ fn main() {
         Some("dev") => dev(),
         Some("test") => test(),
         Some("sync") => sync(&args[1..]),
+        Some("translate-hi") => translate_hi(&args[1..]),
         Some("verify-corpus") | Some("publish-check") => verify_corpus(),
         _ => {
-            eprintln!("Usage: cargo xtask <fetch|build|dev|test|sync|verify-corpus|publish-check>");
+            eprintln!("Usage: cargo xtask <fetch|build|dev|test|sync|translate-hi|verify-corpus|publish-check>");
             std::process::exit(2);
         }
     };

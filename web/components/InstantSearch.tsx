@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { clientGet, errorMessage } from "@/lib/api";
+import { browserLocale, dictionary, type Locale } from "@/lib/i18n";
 import type { SearchResponse } from "@/lib/types";
 
 const MATCH_LABEL: Record<string, string> = {
@@ -36,7 +37,9 @@ function MarkedSnippet({ text }: { text: string }) {
   return <>{nodes}</>;
 }
 
-export default function InstantSearch() {
+export default function InstantSearch({ locale: initialLocale }: { locale?: Locale }) {
+  const locale = initialLocale ?? browserLocale();
+  const t = dictionary(locale).search;
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -86,26 +89,26 @@ export default function InstantSearch() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search BNS, RTI, DPDP, act numbers or a clause…"
-          aria-label="Search Indian statutes"
+          placeholder={t.placeholder}
+          aria-label={t.label}
           className="field rounded-lg py-4 pl-12 pr-24 font-serif text-lg shadow-sm"
         />
         <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-muted">
-          {loading ? "searching…" : "↵"}
+          {loading ? t.searching : "↵"}
         </span>
       </div>
 
       <div aria-live="polite" className="mt-3">
         {error && (
           <p className="rounded-md border border-line bg-bad px-4 py-3 text-sm">
-            Search is unavailable ({error}). The API may not be running yet.
+            {t.unavailable.replace("{error}", error)}
           </p>
         )}
         {results && !error && (
           <div className="overflow-hidden rounded-lg border border-line bg-paper shadow-sm">
             {results.results.length === 0 ? (
               <p className="px-4 py-5 text-sm text-muted">
-                No matches for “{results.query}”. Try an act title, alias (BNS, RTI, DPDP), act number or a phrase from a section.
+                {t.empty.replace("{query}", results.query)}
               </p>
             ) : (
               <ul className="divide-y divide-line">

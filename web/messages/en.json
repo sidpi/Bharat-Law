@@ -1,0 +1,54 @@
+{
+  "nav": { "amendments": "Amendments", "compare": "Compare", "saved": "Saved", "api": "API", "language": "Language" },
+  "hero": {
+    "eyebrow": "Indian statutes · amendment history",
+    "title": "Read Indian statutes,",
+    "accent": "trace every amendment.",
+    "subtitle": "Clean statutory text, revision-by-revision diffs, and citations you can deep-link — from the Gazette and India Code."
+  },
+  "search": {
+    "placeholder": "Search BNS, RTI, DPDP, act numbers or a clause…",
+    "label": "Search Indian statutes",
+    "empty": "No matches for “{query}”. Try an act title, alias, act number or a phrase from a section.",
+    "searching": "searching…",
+    "unavailable": "Search is unavailable ({error}). The API may not be running yet."
+  },
+  "home": {
+    "start": "Start reading",
+    "quick": "Quick access",
+    "browse": "Browse amendments →",
+    "offline": "The catalog API is not reachable right now. Links below use default identifiers and may not resolve until the API is running.",
+    "timeline": "Amendment timeline",
+    "timelineBody": "Enforced and upcoming changes, newest first.",
+    "compare": "Compare revisions",
+    "compareBody": "Word-level diffs, inline or side by side.",
+    "api": "REST & MCP",
+    "apiBody": "Query the corpus from your own tools."
+  },
+  "jurisdiction": { "all": "All", "central": "Central", "br": "Bihar" },
+  "status": { "in_force": "In force", "upcoming": "Upcoming", "repealed": "Repealed" },
+  "act": {
+    "toc": "Contents",
+    "revisions": "Revisions",
+    "revision": "Revision",
+    "current": "Current text",
+    "history": "History for section",
+    "source": "Official source",
+    "official": "आधिकारिक हिंदी पाठ (Official Hindi Text)",
+    "translated": "संदर्भ हिंदी अनुवाद (Reference Hindi Translation)",
+    "fallback": "Hindi text is not available for this Act. Showing English text instead.",
+    "switchEn": "Switch to English"
+  },
+  "compare": { "title": "Compare revisions", "from": "From", "to": "To", "sideBySide": "Side by side", "inline": "Inline" },
+  "saved": { "title": "Saved Acts", "empty": "No saved Acts yet.", "remove": "Remove" },
+  "amendments": { "title": "Amendment timeline", "subtitle": "Enforced and upcoming changes, newest first." },
+  "apiDocs": { "title": "API & MCP reference", "subtitle": "Query the BharatLaw corpus from your own tools." },
+  "footer": {
+    "sources": "Sources",
+    "textFrom": "Text and metadata sourced from",
+    "corpus": "Statutory corpus:",
+    "repository": "View the Git repository ↗",
+    "disclaimer": "Disclaimer",
+    "legal": "The Gazette is authoritative. This is an unofficial research aid for reference only — it is not legal advice. Verify the current text against the official Gazette before relying on it."
+  }
+}

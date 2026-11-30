@@ -8,7 +8,7 @@ use parse::{parse_markdown, parse_message, Section};
 use rusqlite::{params, Connection, OpenFlags};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
@@ -45,7 +45,7 @@ CREATE TABLE acts (
   short_title TEXT NOT NULL, enacted TEXT NOT NULL, enforced TEXT NOT NULL,
   status TEXT NOT NULL, branch TEXT NOT NULL, latest_commit TEXT NOT NULL,
   gazette_ref TEXT NOT NULL DEFAULT '', source_url TEXT NOT NULL DEFAULT '',
-  amending_act TEXT NOT NULL DEFAULT ''
+  amending_act TEXT NOT NULL DEFAULT '', title_hi TEXT, short_title_hi TEXT, hi_source TEXT
 );
 CREATE TABLE aliases (alias TEXT NOT NULL, act_id TEXT NOT NULL, PRIMARY KEY (alias, act_id));
 CREATE TABLE revisions (
@@ -53,15 +53,16 @@ CREATE TABLE revisions (
   enforced_date TEXT NOT NULL DEFAULT '', amending_act TEXT NOT NULL DEFAULT '',
   gazette_ref TEXT NOT NULL DEFAULT '', bill_url TEXT NOT NULL DEFAULT '',
   message TEXT NOT NULL, parent_sha TEXT NOT NULL DEFAULT '',
-  commit_date TEXT NOT NULL DEFAULT ''
+  commit_date TEXT NOT NULL DEFAULT '', amending_act_hi TEXT, summary_hi TEXT
 );
 CREATE TABLE sections (
   id TEXT NOT NULL, act_id TEXT NOT NULL, commit_sha TEXT NOT NULL,
   section_num TEXT NOT NULL, heading TEXT NOT NULL, body_md TEXT NOT NULL,
-  order_index INTEGER NOT NULL, PRIMARY KEY (commit_sha, id)
+  order_index INTEGER NOT NULL, heading_hi TEXT, body_md_hi TEXT, PRIMARY KEY (commit_sha, id)
 );
 CREATE VIRTUAL TABLE sections_fts USING fts5(
-  title, aliases, section_num, heading, body_md, tokenize='porter unicode61'
+  title, aliases, section_num, heading, body_md, title_hi, heading_hi, body_md_hi,
+  tokenize='porter unicode61'
 );
 CREATE TABLE section_revisions (
   act_id TEXT NOT NULL, section_num TEXT NOT NULL, commit_sha TEXT NOT NULL,
@@ -99,6 +100,9 @@ struct ActState {
     aliases: Vec<String>,
     latest_commit: String,
     sections: Vec<Section>,
+    title_hi: String,
+    short_title_hi: String,
+    hi_source: String,
 }
 
 fn parse_args() -> Result<(PathBuf, PathBuf)> {
@@ -202,6 +206,29 @@ fn section_hash(heading: &str, body_md: &str) -> String {
     format!("{:x}", Sha256::digest(normalized.as_bytes()))
 }
 
+/// Hindi overlays are read from the same committed directory the builder uses.
+fn load_hi_translations(dir: &Path) -> Result<HashMap<String, serde_json::Value>> {
+    let mut out = HashMap::new();
+    if !dir.is_dir() {
+        return Ok(out);
+    }
+    for entry in fs::read_dir(dir)? {
+        let path = entry?.path();
+        if path.extension().and_then(|v| v.to_str()) != Some("json") {
+            continue;
+        }
+        let act_id = path
+            .file_stem()
+            .and_then(|v| v.to_str())
+            .unwrap_or_default()
+            .to_string();
+        let value: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(&path)?).context("parsing Hindi overlay")?;
+        out.insert(act_id, value);
+    }
+    Ok(out)
+}
+
 fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
     let mut conn = Connection::open(db_path)?;
     // WAL + synchronous OFF make the single bulk transaction cheap; restore below.
@@ -210,28 +237,30 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
     let tx = conn.transaction()?;
     let mut ins_act = tx.prepare(
         "INSERT INTO acts (act_id, path, title, short_title, enacted, enforced, status, \
-         branch, latest_commit, gazette_ref, source_url, amending_act) \
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+         branch, latest_commit, gazette_ref, source_url, amending_act, title_hi, short_title_hi, hi_source) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)",
     )?;
-    let mut ins_alias = tx.prepare("INSERT OR IGNORE INTO aliases (alias, act_id) VALUES (?1, ?2)")?;
+    let mut ins_alias =
+        tx.prepare("INSERT OR IGNORE INTO aliases (alias, act_id) VALUES (?1, ?2)")?;
     let mut ins_rev = tx.prepare(
         "INSERT OR IGNORE INTO revisions (commit_sha, act_id, branch, enforced_date, \
-         amending_act, gazette_ref, bill_url, message, parent_sha, commit_date) \
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+         amending_act, gazette_ref, bill_url, message, parent_sha, commit_date, amending_act_hi, summary_hi) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
     )?;
     let mut ins_sec = tx.prepare(
         "INSERT OR REPLACE INTO sections (id, act_id, commit_sha, section_num, heading, \
-         body_md, order_index) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+         body_md, order_index, heading_hi, body_md_hi) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
     )?;
     let mut ins_section_rev = tx.prepare(
         "INSERT OR IGNORE INTO section_revisions (act_id, section_num, commit_sha, \
          prev_commit_sha, change_type, content_hash) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
     )?;
     let mut ins_fts = tx.prepare(
-        "INSERT INTO sections_fts (title, aliases, section_num, heading, body_md) \
-         VALUES (?1, ?2, ?3, ?4, ?5)",
+        "INSERT INTO sections_fts (title, aliases, section_num, heading, body_md, title_hi, heading_hi, body_md_hi) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
     )?;
 
+    let hi_translations = load_hi_translations(Path::new("data/translations/hi"))?;
     let main_commits = branch_commits(repo, "refs/heads/main")?;
     let upcoming_commits = branch_commits(repo, "refs/heads/upcoming")?;
     let main_set: HashSet<_> = main_commits.iter().copied().collect();
@@ -259,7 +288,9 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
     let mut summary = Summary::default();
 
     for oid in &order {
-        let Ok(commit) = repo.find_commit(*oid) else { continue };
+        let Ok(commit) = repo.find_commit(*oid) else {
+            continue;
+        };
         let mut branches = Vec::new();
         if main_set.contains(oid) {
             branches.push("main");
@@ -272,7 +303,10 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
         }
 
         let sha = commit.id().to_string();
-        let parent_sha = commit.parent_id(0).map(|id| id.to_string()).unwrap_or_default();
+        let parent_sha = commit
+            .parent_id(0)
+            .map(|id| id.to_string())
+            .unwrap_or_default();
         let (message, trailers) = parse_message(commit.message().unwrap_or(""));
         let tree = match commit.tree() {
             Ok(tree) => tree,
@@ -307,7 +341,7 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                 Some(text) => text,
                 None => continue,
             };
-            let (fm, sections) = parse_markdown(&text);
+            let (fm, mut sections) = parse_markdown(&text);
             let act_id = if fm.act_id.is_empty() {
                 Path::new(&path_str)
                     .file_stem()
@@ -346,13 +380,43 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                     message,
                     parent_sha,
                     date,
+                    if fm.amending_act_hi.is_empty() {
+                        trailers.amending_act.clone()
+                    } else {
+                        fm.amending_act_hi.clone()
+                    },
+                    fm.summary_hi.clone(),
                 ])?;
                 summary.revisions += 1;
                 revision_written = true;
             }
 
             if !deleted {
-                for section in &sections {
+                for section in &mut sections {
+                    let hi_section = hi_translations
+                        .get(&act_id)
+                        .and_then(|doc| {
+                            doc.get("revisions")
+                                .and_then(|r| r.get(&fm.revision_id))
+                                .and_then(|r| r.get("sections"))
+                                .and_then(|s| s.get(&section.section_num))
+                        })
+                        .or_else(|| {
+                            hi_translations
+                                .get(&act_id)
+                                .and_then(|doc| doc.get("sections"))
+                                .and_then(|s| s.get(&section.section_num))
+                        });
+                    let heading_hi = hi_section
+                        .and_then(|s| s.get("heading_hi"))
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    let body_md_hi = hi_section
+                        .and_then(|s| s.get("body_md_hi"))
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    section.heading_hi = heading_hi.to_string();
+                    section.body_md_hi = body_md_hi.to_string();
                     ins_sec.execute(params![
                         section.id,
                         act_id,
@@ -361,6 +425,8 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                         section.heading,
                         section.body_md,
                         section.order_index,
+                        heading_hi,
+                        body_md_hi,
                     ])?;
                     summary.sections += 1;
                 }
@@ -402,13 +468,23 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                         match tracked.get(&section.section_num) {
                             None => {
                                 summary.section_revisions += ins_section_rev.execute(params![
-                                    act_id, section.section_num, sha, "", "added", hash,
+                                    act_id,
+                                    section.section_num,
+                                    sha,
+                                    "",
+                                    "added",
+                                    hash,
                                 ])?;
                                 tracked.insert(section.section_num.clone(), (hash, sha.clone()));
                             }
                             Some((old_hash, prev_sha)) if old_hash != &hash => {
                                 summary.section_revisions += ins_section_rev.execute(params![
-                                    act_id, section.section_num, sha, prev_sha, "modified", hash,
+                                    act_id,
+                                    section.section_num,
+                                    sha,
+                                    prev_sha,
+                                    "modified",
+                                    hash,
                                 ])?;
                                 tracked.insert(section.section_num.clone(), (hash, sha.clone()));
                             }
@@ -424,7 +500,12 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                 for num in removed {
                     if let Some((_, prev_sha)) = tracked.remove(&num) {
                         summary.section_revisions += ins_section_rev.execute(params![
-                            act_id, num, sha, prev_sha, "deleted", section_hash("", ""),
+                            act_id,
+                            num,
+                            sha,
+                            prev_sha,
+                            "deleted",
+                            section_hash("", ""),
                         ])?;
                     }
                 }
@@ -447,7 +528,26 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                             fm.aliases.clone()
                         },
                         latest_commit: sha.clone(),
-                        sections: if deleted { Vec::new() } else { sections.clone() },
+                        sections: if deleted {
+                            Vec::new()
+                        } else {
+                            sections.clone()
+                        },
+                        title_hi: if fm.title_hi.is_empty() {
+                            old.title_hi.clone()
+                        } else {
+                            fm.title_hi.clone()
+                        },
+                        short_title_hi: if fm.short_title_hi.is_empty() {
+                            old.short_title_hi.clone()
+                        } else {
+                            fm.short_title_hi.clone()
+                        },
+                        hi_source: if fm.hi_source.is_empty() {
+                            old.hi_source.clone()
+                        } else {
+                            fm.hi_source.clone()
+                        },
                     },
                 );
             }
@@ -470,6 +570,21 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                 state.gazette_ref,
                 state.source_url,
                 state.amending_act,
+                if state.title_hi.is_empty() {
+                    None
+                } else {
+                    Some(state.title_hi.clone())
+                },
+                if state.short_title_hi.is_empty() {
+                    None
+                } else {
+                    Some(state.short_title_hi.clone())
+                },
+                if state.hi_source.is_empty() {
+                    None
+                } else {
+                    Some(state.hi_source.clone())
+                },
             ])?;
             summary.acts += 1;
         }
@@ -481,6 +596,9 @@ fn index(repo: &Repository, db_path: &Path) -> Result<Summary> {
                     section.section_num,
                     section.heading,
                     section.body_md,
+                    &state.title_hi,
+                    &section.heading_hi,
+                    &section.body_md_hi,
                 ])?;
                 summary.fts += 1;
             }

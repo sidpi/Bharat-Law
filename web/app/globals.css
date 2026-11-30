@@ -28,6 +28,23 @@
   html {
     scroll-behavior: smooth;
   }
+  .lang-hi body {
+    font-family: var(--font-devanagari), var(--font-inter), sans-serif;
+    line-height: 1.8;
+  }
+  .lang-hi .font-serif,
+  .lang-hi h1,
+  .lang-hi h2,
+  .lang-hi h3 {
+    font-family: var(--font-devanagari-serif), var(--font-newsreader), serif;
+    line-height: 1.8;
+  }
+  mark {
+    background-color: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
   body {
     background: var(--paper);
     color: var(--ink);

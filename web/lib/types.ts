@@ -14,6 +14,9 @@ export type Act = {
   source_url: string;
   amending_act: string;
   aliases: string[];
+  title_hi?: string;
+  short_title_hi?: string;
+  hi_source?: "official" | "translated" | "none";
 };
 
 export type TocItem = {
@@ -21,6 +24,8 @@ export type TocItem = {
   section_num: string;
   heading: string;
   order_index: number;
+  heading_hi?: string;
+  body_md_hi?: string;
 };
 
 export type Section = {
@@ -31,6 +36,8 @@ export type Section = {
   heading: string;
   body_md: string;
   order_index: number;
+  heading_hi?: string;
+  body_md_hi?: string;
 };
 
 export type Revision = {
@@ -44,6 +51,8 @@ export type Revision = {
   message: string;
   parent_sha: string;
   commit_date: string;
+  amending_act_hi?: string;
+  summary_hi?: string;
 };
 
 export type WordChange = {
@@ -57,6 +66,8 @@ export type DiffSection = {
   status: "same" | "added" | "removed" | "changed";
   from_body: string;
   to_body: string;
+  from_body_hi?: string;
+  to_body_hi?: string;
   words: WordChange[];
 };
 
@@ -74,12 +85,16 @@ export type SearchHit = {
 };
 
 export type SearchResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   query: string;
   branch: string;
   results: SearchHit[];
 };
 
 export type ActsResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   acts: Act[];
   total: number;
   limit: number;
@@ -87,6 +102,8 @@ export type ActsResponse = {
 };
 
 export type ActDetailResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   act: Act;
   toc: TocItem[];
   sections: Section[];
@@ -94,6 +111,8 @@ export type ActDetailResponse = {
 };
 
 export type RevisionResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   act: Act;
   revision: Revision;
   toc: TocItem[];
@@ -101,6 +120,8 @@ export type RevisionResponse = {
 };
 
 export type DiffResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   act_id: string;
   from: Revision | null;
   to: Revision | null;
@@ -108,6 +129,8 @@ export type DiffResponse = {
 };
 
 export type AmendmentsResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   branch: string;
   amendments: Revision[];
   total: number;
@@ -128,10 +151,14 @@ export type SectionHistoryEntry = {
   heading: string;
   from_body: string;
   to_body: string;
+  from_body_hi?: string;
+  to_body_hi?: string;
   words: WordChange[];
 };
 
 export type SectionHistoryResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   act_id: string;
   section_num: string;
   revisions: SectionHistoryEntry[];
@@ -151,6 +178,8 @@ export type CrosswalkPair = {
 };
 
 export type CrosswalkResponse = {
+  lang?: string;
+  fallback_to_en?: boolean;
   mappings: CrosswalkPair[];
   total: number;
 };

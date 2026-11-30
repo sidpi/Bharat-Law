@@ -1,5 +1,5 @@
 {
-  "average_fts_query_ms": 0.23768499999999998,
+  "average_fts_query_ms": 0.187595,
   "baseline_slug_acts": 841,
   "bihar_stats": {
     "acts": 297,
@@ -9,7 +9,7 @@
     "sections": 4014
   },
   "canonical_path_acts": 1301,
-  "db_size_bytes": 173907968,
+  "db_size_bytes": 175685632,
   "malformed_rows": [
     {
       "act_id": "IND_REP_292_1848",
