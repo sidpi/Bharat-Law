@@ -69,7 +69,7 @@ jobs:
         run: cargo xtask verify-corpus
 
       - name: Prepare PR metadata
-        id: pr
+        id: pr_meta
         if: steps.changes.outputs.changed == 'true' && env.HF_TOKEN != ''
         run: |
           set -euo pipefail
@@ -83,19 +83,23 @@ jobs:
           else
             echo "body=Automated legislation sync. See the commit diff for details." >> "$GITHUB_OUTPUT"
           fi
+          {
+            echo "add_paths<<ADD_PATHS_EOF"
+            for p in data/sync-state.json data/sync-inbox data/act-id-registry.json data/aliases.json data/ingestion-report.json; do
+              if [ -e "$p" ]; then
+                echo "$p"
+              fi
+            done
+            echo "ADD_PATHS_EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Open or update sync PR
         if: steps.changes.outputs.changed == 'true' && env.HF_TOKEN != ''
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          title: "chore(sync): legislation update ${{ steps.pr.outputs.date }}"
-          body: ${{ steps.pr.outputs.body }}
+          title: "chore(sync): legislation update ${{ steps.pr_meta.outputs.date }}"
+          body: ${{ steps.pr_meta.outputs.body }}
           branch: automation/legislation-sync
-          commit-message: "chore(sync): legislation update ${{ steps.pr.outputs.date }}"
-          add-paths: |
-            data/sync-state.json
-            data/sync-inbox/
-            data/act-id-registry.json
-            data/aliases.json
-          update-existing: true
+          commit-message: "chore(sync): legislation update ${{ steps.pr_meta.outputs.date }}"
+          add-paths: ${{ steps.pr_meta.outputs.add_paths }}

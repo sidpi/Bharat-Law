@@ -484,6 +484,13 @@ pub fn run(ctx: &Context, sources: Sources) -> SyncReport {
         record(&mut report, ctx, "egazette", result);
     }
 
+    // Non-dry runs persist state even when every source failed.
+    if !ctx.dry_run {
+        if let Err(error) = update_state(ctx, |_| {}) {
+            eprintln!("sync: could not write state: {error:#}");
+        }
+    }
+
     if let Err(error) = write_json(&ctx.paths.report, &report) {
         eprintln!("sync: could not write report: {error:#}");
     }
