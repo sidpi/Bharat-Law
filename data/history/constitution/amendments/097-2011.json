@@ -1,0 +1,27 @@
+{
+  "amendment_number": 97,
+  "amending_act": "The Constitution (Ninety-seventh Amendment) Act, 2011",
+  "enacted": "2011-12-06",
+  "enforced": "2012-02-15",
+  "gazette_ref": "Gazette of India, 15 February 2012",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Added 'or co-operative societies' to Article 19(1)(c) and inserted Article 43B.",
+  "operations": [
+    {
+      "replace_text": {
+        "target_article": "19",
+        "find": "to form associations or unions;",
+        "replace": "to form associations or unions or co-operative societies;"
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "43",
+        "article_num": "43B",
+        "heading": "Promotion of co-operative societies",
+        "body_md": "The State shall promote, with special effort, the co-operative societies and shall take steps to develop the co-operative movement on the basis of voluntary association, mutual aid, self-help and democratic functioning."
+      }
+    }
+  ]
+}

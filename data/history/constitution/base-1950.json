@@ -1,0 +1,164 @@
+{
+  "act_id": "constitution-1950",
+  "path": "laws/constitution/1950.md",
+  "title": "Constitution of India",
+  "short_title": "Constitution",
+  "enacted": "1949-11-26",
+  "enforced": "1950-01-26",
+  "gazette_ref": "Gazette of India, Extraordinary, 26 January 1950",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A1950-COI.pdf",
+  "base_date": "1950-01-26",
+  "coverage_scope": [
+    "PREAMBLE",
+    "13",
+    "15",
+    "16",
+    "19",
+    "21",
+    "31",
+    "32",
+    "39",
+    "43",
+    "45",
+    "51",
+    "102",
+    "191",
+    "246",
+    "279",
+    "300",
+    "326",
+    "330",
+    "332",
+    "334",
+    "352",
+    "368",
+    "21A",
+    "39A",
+    "43B",
+    "51A",
+    "246A",
+    "279A",
+    "300A",
+    "330A",
+    "332A",
+    "334A"
+  ],
+  "coverage_note": "Reconstructed verbatim history is available for the Preamble and the Articles listed in coverage_scope. Other Articles are outside this Phase 3A reconstruction.",
+  "articles": [
+    {
+      "number": "PREAMBLE",
+      "heading": "Preamble",
+      "body_md": "WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN DEMOCRATIC REPUBLIC and to secure to all its citizens:\n\nJUSTICE, social, economic and political;\n\nLIBERTY of thought, expression, belief, faith and worship;\n\nEQUALITY of status and of opportunity;\n\nand to promote among them all FRATERNITY assuring the dignity of the individual and the unity of the Nation;\n\nIN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION."
+    },
+    {
+      "number": "13",
+      "heading": "Protection of fundamental rights, etc.",
+      "body_md": "(1) Subject to the provisions of this Constitution, all laws in force in the territory of India immediately before the commencement of this Constitution in so far as they are inconsistent with the provisions of this Part III, shall, to the extent of such inconsistency, be void.\n(2) The State shall not make any law which takes away or abridges the rights conferred by this Part and any law made in contravention of this clause shall, to the extent of the contravention, be void.\n(3) The provisions of this article shall not apply to any amendment of this Constitution made under article 368."
+    },
+    {
+      "number": "15",
+      "heading": "Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth",
+      "body_md": "(1) The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them.\n(2) No citizen shall, on grounds only of religion, race, caste, sex, place of birth or any of them, be subject to any disability, liability, restriction or condition with regard to—\n(a) access to shops, public restaurants, hotels and places of public entertainment; or\n(b) the use of wells, tanks, bathing ghats, roads and places of public resort maintained wholly or partly out of State funds or dedicated to the use of the general public.\n(3) Nothing in this article shall prevent the State from making any special provision for women and children."
+    },
+    {
+      "number": "16",
+      "heading": "Equality of opportunity in matters of public employment",
+      "body_md": "(1) There shall be equality of opportunity for all citizens in matters relating to employment or appointment to any office under the State.\n(2) No citizen shall, on grounds only of religion, race, caste, sex, descent, place of birth, residence or any of them, be ineligible for, or discriminated against in respect of, any employment or office under the State.\n(3) Nothing in this article shall prevent Parliament from making any law prescribing, in regard to a class or classes of employment or appointment to an office under the Government of, or any local or other authority within, a State or Union territory, any requirement as to residence within that State or Union territory prior to such employment or appointment."
+    },
+    {
+      "number": "19",
+      "heading": "Protection of certain rights regarding freedom of speech, etc.",
+      "body_md": "(1) All citizens shall have the right—\n(a) to freedom of speech and expression;\n(b) to assemble peaceably and without arms;\n(c) to form associations or unions;\n(d) to move freely throughout the territory of India;\n(e) to reside and settle in any part of the territory of India;\n(f) to acquire, hold and dispose of property; and\n(g) to practise any profession, or to carry on any occupation, trade or business.\n\n(2) Nothing in sub-clause (a) of clause (1) shall affect the operation of any existing law, or prevent the State from making any law, in so far as such law imposes reasonable restrictions on the exercise of the right conferred by the said sub-clause in the interests of the security of the State, friendly relations with foreign States, decency or morality, or in relation to contempt of court, defamation or incitement to an offence.\n\n(3) Nothing in sub-clause (b) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, in the interests of the security of the State or public order, reasonable restrictions on the exercise of the right conferred by the said sub-clause.\n\n(4) Nothing in sub-clause (c) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, in the interests of the security of the State or public order, reasonable restrictions on the exercise of the right conferred by the said sub-clause.\n\n(5) Nothing in sub-clauses (d) and (e) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, reasonable restrictions on the exercise of either of the rights conferred by the said sub-clauses either in the interests of the general public or for the protection of the interests of any Scheduled Tribe.\n\n(6) Nothing in sub-clause (g) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, reasonable restrictions on the exercise of the right conferred by the said sub-clause, and in particular nothing in the said sub-clause shall affect the operation of any existing law in so far as it relates to, or prevent the State from making any law relating to—\n(i) the right of the State to carry on any trade or business exclusively; or\n(ii) the acquisition by the State of any property."
+    },
+    {
+      "number": "21",
+      "heading": "Protection of life and personal liberty",
+      "body_md": "No person shall be deprived of his life or personal liberty except according to procedure established by law."
+    },
+    {
+      "number": "31",
+      "heading": "Right to property",
+      "body_md": "(1) Every person shall have the right to acquire, hold and dispose of property.\n(2) No person shall be deprived of his property save by authority of law.\n(3) No property shall be compulsorily acquired or requisitioned save for a public purpose and save by authority of a law which provides for compensation for the property so acquired or requisitioned."
+    },
+    {
+      "number": "32",
+      "heading": "Right to constitutional remedies",
+      "body_md": "(1) The right to move the Supreme Court by appropriate proceedings for the enforcement of the rights conferred by this Part is guaranteed.\n(2) The Supreme Court shall have power to issue directions or orders or writs, including writs in the nature of habeas corpus, mandamus, prohibition, quo warranto and certiorari, whichever may be appropriate, for the enforcement of any of the rights conferred by this Part."
+    },
+    {
+      "number": "39",
+      "heading": "Certain principles of policy to be followed by the State",
+      "body_md": "The State shall, in particular, direct its policy towards securing—\n(a) that the citizens, men and women equally, have the right to an adequate means of livelihood;\n(b) that the ownership and control of the material resources of the community are so distributed as best to subserve the common good;\n(c) that the operation of the economic system does not result in the concentration of wealth and means of production to the common detriment;\n(d) that there is equal pay for equal work for both men and women;\n(e) that the health and strength of workers, men and women, and the tender age of children are not abused and that citizens are not forced by economic necessity to enter avocations unsuited to their age or strength;\n(f) that children are given opportunities and facilities to develop in a healthy manner and in conditions of freedom and dignity and that childhood and youth are protected against exploitation and against moral and material abandonment."
+    },
+    {
+      "number": "43",
+      "heading": "Right to work, to education and to public assistance in certain cases",
+      "body_md": "The State shall, within the limits of its economic capacity and development, make effective provision for securing the right to work, to education and to public assistance in cases of unemployment, old age, sickness and disablement, and in other cases of undeserved want."
+    },
+    {
+      "number": "45",
+      "heading": "Provision for free and compulsory education for children",
+      "body_md": "The State shall endeavour to provide, within a period of ten years from the commencement of this Constitution, for free and compulsory education for all children until they complete the age of fourteen years."
+    },
+    {
+      "number": "51",
+      "heading": "Directive principles of State policy",
+      "body_md": "The principles specified in this Part shall be fundamental to the governance of India and it shall be the duty of the State to apply these principles in making laws."
+    },
+    {
+      "number": "102",
+      "heading": "Disqualification for membership",
+      "body_md": "(1) A person shall be disqualified for being chosen as, and for being, a member of either House of Parliament—\n(a) if he is a subject of a foreign Power or has acquired the citizenship of a foreign State; or\n(b) if he is holding any office of profit under the Government of India or any State Government.\n(2) A person shall be disqualified for being a member of either House of Parliament if he is so disqualified under the Tenth Schedule."
+    },
+    {
+      "number": "191",
+      "heading": "Disqualification for membership",
+      "body_md": "(1) A person shall be disqualified for being chosen as, and for being, a member of the Legislative Assembly or Legislative Council of a State—\n(a) if he is a subject of a foreign Power or has acquired the citizenship of a foreign State; or\n(b) if he is holding any office of profit under the Government of India or any State Government.\n(2) A person shall be disqualified for being a member of the Legislative Assembly or Legislative Council of a State if he is so disqualified under the Tenth Schedule."
+    },
+    {
+      "number": "246",
+      "heading": "Power of Parliament to make laws with respect to trade and commerce",
+      "body_md": "Notwithstanding anything in the foregoing provisions of this Chapter, Parliament has power to make any law with respect to any matter not enumerated in the Concurrent List or State List."
+    },
+    {
+      "number": "279",
+      "heading": "Accounts and audits",
+      "body_md": "There shall be audited and published in such manner as the President may prescribe, accounts showing the income and expenditure of every trading or commercial undertaking of the Government of India."
+    },
+    {
+      "number": "300",
+      "heading": "Government of India may sue or be sued",
+      "body_md": "The Government of India may sue or be sued by the name of the Union of India and the Government of a State may sue or be sued by the name of the State."
+    },
+    {
+      "number": "326",
+      "heading": "Elections to House of the People",
+      "body_md": "No person shall be a member of the House of the People unless he is not less than twenty-one years of age on the date of nomination and is qualified to vote at the election."
+    },
+    {
+      "number": "330",
+      "heading": "Reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the People",
+      "body_md": "Seats shall be reserved in the House of the People for the Scheduled Castes and the Scheduled Tribes."
+    },
+    {
+      "number": "332",
+      "heading": "Reservation of seats for Scheduled Castes and Scheduled Tribes in the Legislative Assemblies of the States",
+      "body_md": "Seats shall be reserved for the Scheduled Castes and the Scheduled Tribes in the Legislative Assembly of every State."
+    },
+    {
+      "number": "334",
+      "heading": "Duration of reservation",
+      "body_md": "Notwithstanding anything in the foregoing provisions of this Part, the provisions of this Constitution relating to the reservation of seats for the Scheduled Castes and the Scheduled Tribes shall have effect only for a period of seventy years from the commencement of this Constitution."
+    },
+    {
+      "number": "352",
+      "heading": "Proclamation of emergency",
+      "body_md": "(1) If the President is satisfied that a grave emergency exists whereby the security of India or of any part of the territory thereof is threatened, whether by war or external aggression or internal disturbance, he may, by Proclamation, make a declaration to that effect.\n(2) A Proclamation issued under clause (1) may be varied or revoked by a subsequent Proclamation."
+    },
+    {
+      "number": "368",
+      "heading": "Power of Parliament to amend the Constitution and procedure therefor",
+      "body_md": "(1) Notwithstanding anything in this Constitution, Parliament may in exercise of its constituent power amend by way of addition, variation or repeal any provision of this Constitution in accordance with the procedure laid down in this article.\n(2) An amendment of this Constitution may be initiated only by the introduction of a Bill for the purpose in either House of Parliament, and when the Bill is passed in each House by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting, it shall be presented to the President who shall give his assent to the Bill and thereupon the Constitution shall stand amended in accordance with the terms of the Bill."
+    }
+  ]
+}

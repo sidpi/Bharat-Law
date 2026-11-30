@@ -1,0 +1,26 @@
+{
+  "amendment_number": 24,
+  "amending_act": "The Constitution (Twenty-fourth Amendment) Act, 1971",
+  "enacted": "1971-11-02",
+  "enforced": "1971-11-05",
+  "gazette_ref": "Gazette of India, 5 November 1971",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Affirmed Parliament's constituent power: Article 13(4) and Article 368(3)-(4).",
+  "operations": [
+    {
+      "replace_article": {
+        "article_num": "13",
+        "heading": "Protection of fundamental rights, etc.",
+        "body_md": "(1) Subject to the provisions of this Constitution, all laws in force in the territory of India immediately before the commencement of this Constitution in so far as they are inconsistent with the provisions of this Part III, shall, to the extent of such inconsistency, be void.\n(2) The State shall not make any law which takes away or abridges the rights conferred by this Part and any law made in contravention of this clause shall, to the extent of the contravention, be void.\n(3) The provisions of this article shall not apply to any amendment of this Constitution made under article 368.\n(4) Nothing in article 13 shall apply to any amendment made under this article."
+      }
+    },
+    {
+      "replace_article": {
+        "article_num": "368",
+        "heading": "Power of Parliament to amend the Constitution and procedure therefor",
+        "body_md": "(1) Notwithstanding anything in this Constitution, Parliament may in exercise of its constituent power amend by way of addition, variation or repeal any provision of this Constitution in accordance with the procedure laid down in this article.\n(2) An amendment of this Constitution may be initiated only by the introduction of a Bill for the purpose in either House of Parliament, and when the Bill is passed in each House by a majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting, it shall be presented to the President who shall give his assent to the Bill and thereupon the Constitution shall stand amended in accordance with the terms of the Bill.\n(3) Notwithstanding anything in the foregoing provisions of this article, the provisions of clause (2) shall not apply to any amendment of this Constitution made under article 368.\n(4) Nothing in this article shall affect the operation of article 13."
+      }
+    }
+  ]
+}

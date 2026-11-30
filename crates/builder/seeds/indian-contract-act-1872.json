@@ -1,0 +1,62 @@
+{
+  "act_id": "indian-contract-act-1872",
+  "path": "laws/central/1872/9.md",
+  "title": "Indian Contract Act, 1872",
+  "short_title": "Contract Act",
+  "aliases": [
+    "ICA",
+    "Indian Contract Act"
+  ],
+  "enacted": "1872-04-25",
+  "gazette_ref": "Gazette of India, 25 April 1872",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A1872-9.pdf",
+  "revisions": [
+    {
+      "id": "1872-04-25",
+      "date": "1872-04-25",
+      "message": "Enactment of the Indian Contract Act, 1872",
+      "amending_act": "",
+      "enforced": "1872-04-25",
+      "gazette_ref": "Gazette of India, 25 April 1872",
+      "bill_url": "",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title, commencement and extent",
+              "body": "This Act may be called the Indian Contract Act, 1872, and it extends to the whole of India except the State of Jammu and Kashmir."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Interpretation of terms",
+              "body": "'Contract' means an agreement enforceable by law; 'offer' and 'acceptance' have the meanings assigned to them in section 2A."
+            }
+          ]
+        },
+        {
+          "title": "OF CONTRACTS IN GENERAL",
+          "sections": [
+            {
+              "number": "23",
+              "kind": "Section",
+              "heading": "What contracts are lawful",
+              "body": "Every agreement of which the object or consideration is unlawful is void."
+            },
+            {
+              "number": "73",
+              "kind": "Section",
+              "heading": "Compensation for loss or damage caused by breach of contract",
+              "body": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

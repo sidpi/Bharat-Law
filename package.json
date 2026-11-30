@@ -1,0 +1,9 @@
+{
+  "name": "bharatlaw-workspace",
+  "private": true,
+  "workspaces": ["web"],
+  "scripts": {
+    "dev": "npm --workspace web run dev",
+    "build": "npm --workspace web run build"
+  }
+}

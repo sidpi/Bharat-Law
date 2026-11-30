@@ -1,0 +1,54 @@
+//! Canonical intermediate representation shared by seed, Parquet and overlay ingestion.
+
+use serde::Deserialize;
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Seed {
+    pub act_id: String,
+    pub path: String,
+    pub title: String,
+    pub short_title: String,
+    pub aliases: Vec<String>,
+    pub enacted: String,
+    pub gazette_ref: String,
+    pub source_url: String,
+    #[serde(default)]
+    pub source_publisher: String,
+    #[serde(default)]
+    pub coverage_scope: Vec<String>,
+    #[serde(default)]
+    pub coverage_note: String,
+    pub revisions: Vec<RevisionSeed>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct RevisionSeed {
+    pub id: String,
+    pub date: String,
+    pub message: String,
+    pub amending_act: String,
+    pub enforced: String,
+    pub gazette_ref: String,
+    pub bill_url: String,
+    pub branch: String,
+    pub status: String,
+    #[serde(default)]
+    pub delete_path: bool,
+    pub chapters: Vec<Chapter>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct Chapter {
+    pub title: String,
+    pub sections: Vec<SectionSeed>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct SectionSeed {
+    pub number: String,
+    pub kind: String,
+    pub heading: String,
+    pub body: String,
+    #[serde(default)]
+    pub footnotes: Vec<String>,
+}

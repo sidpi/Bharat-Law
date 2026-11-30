@@ -1,0 +1,5 @@
+[
+  { "path": "in_central_legislation.parquet", "oid": "oid-central-2", "size": 26515484, "type": "file" },
+  { "path": "in_bihar_legislation.parquet", "oid": "oid-bihar-1", "size": 1200000, "type": "file" },
+  { "path": "README.md", "oid": "oid-readme", "size": 42, "type": "file" }
+]

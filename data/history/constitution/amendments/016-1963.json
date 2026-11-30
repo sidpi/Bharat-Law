@@ -1,0 +1,19 @@
+{
+  "amendment_number": 16,
+  "amending_act": "The Constitution (Sixteenth Amendment) Act, 1963",
+  "enacted": "1963-10-01",
+  "enforced": "1963-10-05",
+  "gazette_ref": "Gazette of India, 5 October 1963",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Inserted 'sovereignty and integrity of India' into Article 19(2).",
+  "operations": [
+    {
+      "replace_text": {
+        "target_article": "19",
+        "find": "the right conferred by the said sub-clause in the interests of the security of the State",
+        "replace": "the right conferred by the said sub-clause in the interests of the sovereignty and integrity of India, the security of the State"
+      }
+    }
+  ]
+}

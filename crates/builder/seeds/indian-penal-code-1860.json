@@ -1,0 +1,65 @@
+{
+  "act_id": "indian-penal-code-1860",
+  "path": "laws/central/1860/45.md",
+  "title": "Indian Penal Code, 1860",
+  "short_title": "IPC",
+  "aliases": [
+    "IPC",
+    "Indian Penal Code"
+  ],
+  "enacted": "1860-10-06",
+  "gazette_ref": "Gazette of India, 1860",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A1860-45.pdf",
+  "revisions": [
+    {
+      "id": "1860-10-06",
+      "date": "1860-10-06",
+      "message": "Enactment of the Indian Penal Code, 1860",
+      "amending_act": "",
+      "enforced": "1860-10-06",
+      "gazette_ref": "Gazette of India, 6 October 1860",
+      "bill_url": "",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER VII — OFFENCES AFFECTING THE HUMAN BODY",
+          "sections": [
+            {
+              "number": "302",
+              "kind": "Section",
+              "heading": "Punishment for murder",
+              "body": "Whoever commits murder shall be punished with death, or imprisonment for life, and shall also be liable to fine.",
+              "footnotes": [
+                "Repealed by the Bharatiya Nyaya Sanhita, 2023 with effect from 1 July 2024."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER XXI — DEFAMATION",
+          "sections": [
+            {
+              "number": "499",
+              "kind": "Section",
+              "heading": "Defamation",
+              "body": "Whoever, by words either spoken or intended to be read, or by signs or by visible representations, makes or publishes any imputation concerning any person intending to harm, or knowing or having reason to believe that such imputation will harm, the reputation of such person, is said, except in the cases hereinafter expected, to defame that person."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-07-01",
+      "date": "2024-07-01",
+      "message": "Repeal of the Indian Penal Code, 1860 by the Bharatiya Nyaya Sanhita, 2023",
+      "amending_act": "Bharatiya Nyaya Sanhita, 2023",
+      "enforced": "2024-07-01",
+      "gazette_ref": "Gazette of India, Extraordinary, 25 December 2023",
+      "bill_url": "",
+      "branch": "main",
+      "status": "repealed",
+      "chapters": []
+    }
+  ]
+}

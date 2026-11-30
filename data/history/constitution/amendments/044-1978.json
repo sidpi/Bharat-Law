@@ -1,0 +1,46 @@
+{
+  "amendment_number": 44,
+  "amending_act": "The Constitution (Forty-fourth Amendment) Act, 1978",
+  "enacted": "1978-08-30",
+  "enforced": "1979-06-20",
+  "gazette_ref": "Gazette of India, 20 June 1979",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Omitted Article 19(1)(f) and Article 31, inserted Article 300A, and replaced 'internal disturbance' with 'armed rebellion' in Article 352.",
+  "operations": [
+    {
+      "replace_text": {
+        "target_article": "19",
+        "find": "(f) to acquire, hold and dispose of property; and\n(g) to practise any profession, or to carry on any occupation, trade or business.",
+        "replace": "(f) to practise any profession, or to carry on any occupation, trade or business."
+      }
+    },
+    {
+      "replace_text": {
+        "target_article": "19",
+        "find": "(6) Nothing in sub-clause (g)",
+        "replace": "(6) Nothing in sub-clause (f)"
+      }
+    },
+    {
+      "omit_article": {
+        "article_num": "31"
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "300",
+        "article_num": "300A",
+        "heading": "Persons not to be deprived of property save by authority of law",
+        "body_md": "No person shall be deprived of his property save by authority of law."
+      }
+    },
+    {
+      "replace_text": {
+        "target_article": "352",
+        "find": "internal disturbance",
+        "replace": "armed rebellion"
+      }
+    }
+  ]
+}

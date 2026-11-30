@@ -1,0 +1,8 @@
+[
+  { "from": "/acts/constitution-of-india", "to": "/acts/constitution-1950" },
+  { "from": "/acts/bns", "to": "/acts/ind-central-20062" },
+  { "from": "/acts/2023-45", "to": "/acts/ind-central-20062" },
+  { "from": "/acts/ipc", "to": "/acts/ind-rep-659-1860" },
+  { "from": "/acts/1860-45", "to": "/acts/ind-rep-659-1860" },
+  { "from": "/acts/mva", "to": "/acts/ind-central-1798" }
+]

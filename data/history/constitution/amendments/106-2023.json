@@ -1,0 +1,36 @@
+{
+  "amendment_number": 106,
+  "amending_act": "The Constitution (One Hundred and Sixth Amendment) Act, 2023",
+  "enacted": "2023-09-28",
+  "enforced": "2026-04-16",
+  "gazette_ref": "Gazette of India, Extraordinary, 28 September 2023",
+  "bill_url": "https://www.sansad.in/bills/bill-details/2023/129",
+  "branch": "main",
+  "summary": "Reserved one-third of seats in the House of the People, State Legislative Assemblies and Delhi Legislative Assembly for women.",
+  "operations": [
+    {
+      "insert_article": {
+        "after_article": "330",
+        "article_num": "330A",
+        "heading": "Reservation of seats for women in the House of the People",
+        "body_md": "One-third of the seats reserved for the Scheduled Castes and the Scheduled Tribes in the House of the People shall be reserved for women belonging to such Scheduled Castes or Scheduled Tribes."
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "332",
+        "article_num": "332A",
+        "heading": "Reservation of seats for women in the Legislative Assemblies of the States",
+        "body_md": "One-third of the seats reserved for the Scheduled Castes and the Scheduled Tribes in the Legislative Assembly of every State shall be reserved for women belonging to such Scheduled Castes or Scheduled Tribes."
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "334",
+        "article_num": "334A",
+        "heading": "Duration of reservation of seats for women",
+        "body_md": "The provisions of this Constitution relating to the reservation of seats for women in the House of the People, in the Legislative Assembly of every State and in the Legislative Assembly of the National Capital Territory of Delhi shall cease to have effect on the expiration of a period of fifteen years from the date of commencement of this article."
+      }
+    }
+  ]
+}

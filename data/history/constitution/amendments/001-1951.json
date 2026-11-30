@@ -1,0 +1,33 @@
+{
+  "amendment_number": 1,
+  "amending_act": "The Constitution (First Amendment) Act, 1951",
+  "enacted": "1951-05-27",
+  "enforced": "1951-06-18",
+  "gazette_ref": "Gazette of India, 18 June 1951",
+  "bill_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A1951-1.pdf",
+  "branch": "main",
+  "summary": "Added public order to Article 19(2), inserted Article 15(4) and curtailed Article 19(6).",
+  "operations": [
+    {
+      "replace_text": {
+        "target_article": "19",
+        "find": "friendly relations with foreign States, decency or morality",
+        "replace": "friendly relations with foreign States, public order, decency or morality"
+      }
+    },
+    {
+      "replace_article": {
+        "article_num": "15",
+        "heading": "Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth",
+        "body_md": "(1) The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them.\n(2) No citizen shall, on grounds only of religion, race, caste, sex, place of birth or any of them, be subject to any disability, liability, restriction or condition with regard to—\n(a) access to shops, public restaurants, hotels and places of public entertainment; or\n(b) the use of wells, tanks, bathing ghats, roads and places of public resort maintained wholly or partly out of State funds or dedicated to the use of the general public.\n(3) Nothing in this article shall prevent the State from making any special provision for women and children.\n(4) Nothing in this article shall prevent the State from making any special provision for the advancement of any socially and educationally backward classes of citizens or for the Scheduled Castes and the Scheduled Tribes."
+      }
+    },
+    {
+      "replace_article": {
+        "article_num": "19",
+        "heading": "Protection of certain rights regarding freedom of speech, etc.",
+        "body_md": "(1) All citizens shall have the right—\n(a) to freedom of speech and expression;\n(b) to assemble peaceably and without arms;\n(c) to form associations or unions;\n(d) to move freely throughout the territory of India;\n(e) to reside and settle in any part of the territory of India;\n(f) to acquire, hold and dispose of property; and\n(g) to practise any profession, or to carry on any occupation, trade or business.\n\n(2) Nothing in sub-clause (a) of clause (1) shall affect the operation of any existing law, or prevent the State from making any law, in so far as such law imposes reasonable restrictions on the exercise of the right conferred by the said sub-clause in the interests of the security of the State, friendly relations with foreign States, public order, decency or morality, or in relation to contempt of court, defamation or incitement to an offence.\n\n(3) Nothing in sub-clause (b) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, in the interests of the security of the State or public order, reasonable restrictions on the exercise of the right conferred by the said sub-clause.\n\n(4) Nothing in sub-clause (c) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, in the interests of the security of the State or public order, reasonable restrictions on the exercise of the right conferred by the said sub-clause.\n\n(5) Nothing in sub-clauses (d) and (e) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, reasonable restrictions on the exercise of either of the rights conferred by the said sub-clauses either in the interests of the general public or for the protection of the interests of any Scheduled Tribe.\n\n(6) Nothing in sub-clause (g) of the said clause shall affect the operation of any existing law in so far as it imposes, or prevent the State from making any law imposing, reasonable restrictions on the exercise of the right conferred by the said sub-clause, and in particular nothing in the said sub-clause shall affect the operation of any existing law in so far as it relates to, or prevent the State from making any law relating to—\n(i) the right of the State to carry on any trade or business exclusively."
+      }
+    }
+  ]
+}

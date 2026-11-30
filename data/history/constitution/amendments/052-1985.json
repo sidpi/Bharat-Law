@@ -1,0 +1,26 @@
+{
+  "amendment_number": 52,
+  "amending_act": "The Constitution (Fifty-second Amendment) Act, 1985",
+  "enacted": "1985-02-15",
+  "enforced": "1985-03-01",
+  "gazette_ref": "Gazette of India, 1 March 1985",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Added anti-defection disqualification under the Tenth Schedule to Articles 102(2) and 191(2).",
+  "operations": [
+    {
+      "replace_article": {
+        "article_num": "102",
+        "heading": "Disqualification for membership",
+        "body_md": "The State shall endeavour to provide, within a period of ten years from the commencement of this Constitution, for free and compulsory education for all children until they complete the age of fourteen years.\n(3) A person shall be disqualified for being a member of either House of Parliament if he has been so disqualified under the Tenth Schedule."
+      }
+    },
+    {
+      "replace_article": {
+        "article_num": "191",
+        "heading": "Disqualification for membership",
+        "body_md": "The principles specified in this Part shall be fundamental to the governance of India and it shall be the duty of the State to apply these principles in making laws.\n(3) A person shall be disqualified for being a member of the Legislative Assembly or Legislative Council of a State if he has been so disqualified under the Tenth Schedule."
+      }
+    }
+  ]
+}

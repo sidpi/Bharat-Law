@@ -1,0 +1,136 @@
+{
+  "commit_count": 13,
+  "articles": {
+    "102": {
+      "heading": "Disqualification for membership",
+      "body_sha256": "084f26eecddfdaf4a7f5925a62536efaf5c253290499494e9a244be5970dcb0d"
+    },
+    "13": {
+      "heading": "Protection of fundamental rights, etc.",
+      "body_sha256": "eebff626493a704844a40167e1f6f9cc4979b218ab94d1c9af6fd95c3af1bfa7"
+    },
+    "15": {
+      "heading": "Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth",
+      "body_sha256": "57427d7c1d551bb320e8837bfe868be9a7188e6c643b1a17fabfe1018f10a140"
+    },
+    "16": {
+      "heading": "Equality of opportunity in matters of public employment",
+      "body_sha256": "dd20fed04150237f6f9af634b030e035dce7b0422b67115f63e6081f3c8f33ff"
+    },
+    "19": {
+      "heading": "Protection of certain rights regarding freedom of speech, etc.",
+      "body_sha256": "06c005f36300347d939fd5b6b999c877b63e06399c236a16621618a374408120"
+    },
+    "191": {
+      "heading": "Disqualification for membership",
+      "body_sha256": "06feda16a8894555f6b698bccda2e0a4cbf1c6b7e5f2ac5ede9d9c11a8a52590"
+    },
+    "21": {
+      "heading": "Protection of life and personal liberty",
+      "body_sha256": "c91b4763e84aa29e6dc1bf724dcb3fce436d35ba7647b7944a881cf281eb595c"
+    },
+    "21A": {
+      "heading": "Right to education",
+      "body_sha256": "58c5fa6343be1f48b36fc4879166317d568a09cc217050e9b119a6e6b96d34f1"
+    },
+    "246": {
+      "heading": "Power of Parliament to make laws with respect to trade and commerce",
+      "body_sha256": "9d3ada368e81d1067eb6c4bf024a6854dd4971a8854112feca40972616786543"
+    },
+    "246A": {
+      "heading": "Special provision with respect to goods and services tax",
+      "body_sha256": "19083a119eb537390b2c2ea4199f54299f88e25443145ace06fc053074d0259d"
+    },
+    "279": {
+      "heading": "Accounts and audits",
+      "body_sha256": "248e94fa2216808c4d0ec2cc69e64d3516b486a65d5f1b4e50caef00b6c57f06"
+    },
+    "279A": {
+      "heading": "Goods and Services Tax Council",
+      "body_sha256": "6e29250fb1cb8e95e98631c86468bd9ceb533e7cd0e0f3b877db46302fbee656"
+    },
+    "300": {
+      "heading": "Government of India may sue or be sued",
+      "body_sha256": "2374f2aac77d6d035eaebf915f48247a70b401fd4c08a1b216eae3fa948e58a0"
+    },
+    "300A": {
+      "heading": "Persons not to be deprived of property save by authority of law",
+      "body_sha256": "a20954e5c4a2bfee68d0d51cf1b9473c527557fc75777c5747d26caa85158cc4"
+    },
+    "32": {
+      "heading": "Right to constitutional remedies",
+      "body_sha256": "7f23ab45fc5b8d956e506b701d44d21aae95a4f9c036b7f50dcf5763507585a4"
+    },
+    "326": {
+      "heading": "Elections to House of the People",
+      "body_sha256": "05d9a942515bcdf9b8fb5447a9f61ee563018788d93c07e13a7453d72f9f13b7"
+    },
+    "330": {
+      "heading": "Reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the People",
+      "body_sha256": "de1c80e9a6654ddc61e121372c53c19c6caf743043894f8abbd0d1dc4d52d761"
+    },
+    "330A": {
+      "heading": "Reservation of seats for women in the House of the People",
+      "body_sha256": "8595c1e6a9162c474433ee26e61d9f3727ee46cf47af56f761826282be558098"
+    },
+    "332": {
+      "heading": "Reservation of seats for Scheduled Castes and Scheduled Tribes in the Legislative Assemblies of the States",
+      "body_sha256": "437d06ea64a02fce725eeaf2c66c07af162bf8faf7eb9f62a92228974c563c36"
+    },
+    "332A": {
+      "heading": "Reservation of seats for women in the Legislative Assemblies of the States",
+      "body_sha256": "0f0601715d0ee6a04f4549cfcdd2628830023ed97badb2393087ab6b6edf5715"
+    },
+    "334": {
+      "heading": "Duration of reservation",
+      "body_sha256": "7a2bd038501eb6229238c8ade9187ba17a3590cf03f99b1f00cd24be35419a66"
+    },
+    "334A": {
+      "heading": "Duration of reservation of seats for women",
+      "body_sha256": "79fbe0b4b8b9ce161f319e97c6fd8f26483e6916282d9845e5bf8f40e90e44d1"
+    },
+    "352": {
+      "heading": "Proclamation of emergency",
+      "body_sha256": "6a04f6d06482c25c4b508bbde45d408529169dee72c85487fc667c277b2f8e2f"
+    },
+    "368": {
+      "heading": "Power of Parliament to amend the Constitution and procedure therefor",
+      "body_sha256": "850bd0e7e2301c5620e1c50b3b54ffded08952180dc3360569e16ecdf4541a44"
+    },
+    "39": {
+      "heading": "Certain principles of policy to be followed by the State",
+      "body_sha256": "2991b81a5714c62acc30bc021d86e0a4618b7ce13f5fa3c50f25141261b4ea8c"
+    },
+    "39A": {
+      "heading": "Equal justice and free legal aid",
+      "body_sha256": "8ecb64f972656410ce1c22b5acaecdf5201a83fe4b754a7f3069d4712b52bcab"
+    },
+    "43": {
+      "heading": "Right to work, to education and to public assistance in certain cases",
+      "body_sha256": "89c04d7a589a4e3b8c79d5c6c3cf35d15328ac57342a3204bf512ac7a8c311f8"
+    },
+    "43B": {
+      "heading": "Promotion of co-operative societies",
+      "body_sha256": "5484666ccf77a02ae7eaceddb0097891a292a0315f068e00fa4819bc5f347a9c"
+    },
+    "45": {
+      "heading": "Provision for early childhood care and education for children below the age of six years",
+      "body_sha256": "75cde7544a4a37d6c600857393db7816c400c172a5343482f629651f3d0fefc0"
+    },
+    "51": {
+      "heading": "Directive principles of State policy",
+      "body_sha256": "1992269083bf80c587ed507e0c43d64d209c68bf3add220ff3f78a8495a8e52e"
+    },
+    "51A": {
+      "heading": "Fundamental duties",
+      "body_sha256": "cf2ee1c848b674eef28fd96fa4d84a3681618bc2ebaddee695e90983072f2856"
+    },
+    "PREAMBLE": {
+      "heading": "Preamble",
+      "body_sha256": "a51740425a5440b3fe8a8755f90095e484886473e49ea019f70b932e8e3da51a"
+    }
+  },
+  "omitted": [
+    "31"
+  ]
+}

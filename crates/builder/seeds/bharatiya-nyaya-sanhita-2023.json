@@ -1,0 +1,60 @@
+{
+  "act_id": "bharatiya-nyaya-sanhita-2023",
+  "path": "laws/central/2023/45.md",
+  "title": "Bharatiya Nyaya Sanhita, 2023",
+  "short_title": "BNS",
+  "aliases": [
+    "BNS",
+    "Bharatiya Nyaya Sanhita",
+    "New IPC"
+  ],
+  "enacted": "2023-12-25",
+  "gazette_ref": "Gazette of India, Extraordinary, Part II, Section 1, 25 December 2023",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/19997/1/A2023-45.pdf",
+  "revisions": [
+    {
+      "id": "2023-12-25",
+      "date": "2023-12-25",
+      "message": "Enactment of the Bharatiya Nyaya Sanhita, 2023",
+      "amending_act": "",
+      "enforced": "2024-07-01",
+      "gazette_ref": "Gazette of India, Extraordinary, 25 December 2023",
+      "bill_url": "https://www.sansad.in/bills/bill-details/2022/167",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title, commencement and extent",
+              "body": "(1) This Act may be called the Bharatiya Nyaya Sanhita, 2023.\n(2) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.\n(3) It extends to the whole of India."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "In this Act, unless the context otherwise requires, 'Act' means the Bharatiya Nyaya Sanhita, 2023; 'Government' means the Central Government or a State Government."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER VII — OFFENCES AFFECTING THE HUMAN BODY",
+          "sections": [
+            {
+              "number": "103",
+              "kind": "Section",
+              "heading": "Culpable homicide amounting to murder",
+              "body": "Whoever, with the intention of causing death, or with the intention of causing such bodily injury as is likely to cause death, or with the knowledge that he is likely by such act to cause death, commits the offence of culpable homicide, shall be punished with death or imprisonment for life and shall also be liable to fine.",
+              "footnotes": [
+                "Corresponds to section 302 of the Indian Penal Code, 1860."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

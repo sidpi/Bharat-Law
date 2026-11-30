@@ -1,0 +1,2734 @@
+{
+  "average_fts_query_ms": 0.16917,
+  "baseline_slug_acts": 841,
+  "canonical_path_acts": 1526,
+  "db_size_bytes": 174104576,
+  "malformed_rows": [
+    {
+      "act_id": "IND_REP_292_1848",
+      "header": "Act: Amending Act 6 of 1848, 1847, 7 of 1848 (Rep, Act 12 of 1873) (Act 6 of 1848) | India | Repealed | Repealed Section II: And it is hereby enacted, that no drawback shall be allowed on the re-export of Goods from any port",
+      "path": "laws/central/1848/ind-rep-292-1848.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/repealed-act/repealed-act.jsp",
+      "title": "Amending Act 6 of 1848, 1847, 7 of 1848 (Rep, Act 12 of 1873)"
+    },
+    {
+      "act_id": "IND_SPENT_13_2021",
+      "header": "Act: The Essential Defence Services Act, 2021 (2021) | India | Spent | Spent Section 7: Penalty for instigation, etc",
+      "path": "laws/central/2021/ind-spent-13-2021.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Essential Defence Services Act, 2021"
+    },
+    {
+      "act_id": "IND_SPENT_1_1839",
+      "header": "Act: The Inheritance Act, 1839 (1839) | India | Spent | Spent Section I: Whereas it is expedient to extend the amendments, in the English Law of Inheritance contained in the",
+      "path": "laws/central/1839/ind-spent-1-1839.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Inheritance Act, 1839"
+    },
+    {
+      "act_id": "IND_SPENT_2_1962",
+      "header": "Act: The Defence of India Act, 1962 (1962) | India | Spent | Spent Chapter VI: REQUISITIONING AND ACQUISITION OF IMMOVABLE PROPERTY | Section 39: Certain properties requisitioned under previous law to be deemed to be requisitioned under this Chapter",
+      "path": "laws/central/1962/ind-spent-2-1962.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Defence of India Act, 1962"
+    },
+    {
+      "act_id": "IND_SPENT_3_1968",
+      "header": "Act: The Essential Services Maintenance Act, 1968 (1968) | India | Spent | Spent Section 2: Definitions",
+      "path": "laws/central/1968/ind-spent-3-1968.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Essential Services Maintenance Act, 1968"
+    },
+    {
+      "act_id": "IND_SPENT_4_1971",
+      "header": "Act: The Defence and Internal Security of India Act, 1971 (1971) | India | Spent | Spent Chapter IV: EMPLOYMENT OF TECHNICAL PERSONNEL IN THE NATIONAL SERVICE | Section 21: Service of summons, notices, orders, etc",
+      "path": "laws/central/1971/ind-spent-4-1971.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Defence and Internal Security of India Act, 1971"
+    },
+    {
+      "act_id": "IND_SPENT_5_1971",
+      "header": "Act: The Emergency Risks (Goods) Insurance Act, 1971 (1971) | India | Spent | Spent Chapter I: ## PRELIMINARY | Section 2: Definitions.** — In this Act, unless the context otherwise requires,—",
+      "path": "laws/central/1971/ind-spent-5-1971.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Emergency Risks (Goods) Insurance Act, 1971"
+    },
+    {
+      "act_id": "IND_SPENT_6_1971",
+      "header": "Act: The Emergency Risks (Undertakings) Insurance Act, 1971 (1971) | India | Spent | Spent Chapter II: ## EMERGENCY RISKS (UNDERTAKINGS) INSURANCE SCHEME | Section 3: Emergency Risks (Undertakings) Insurance Scheme**",
+      "path": "laws/central/1971/ind-spent-6-1971.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Emergency Risks (Undertakings) Insurance Act, 1971"
+    },
+    {
+      "act_id": "IND_SPENT_7_1972",
+      "header": "Act: The Newspapers (Price Control) Act, 1972 (1972) | India | Spent | Spent Section 7: Penalty",
+      "path": "laws/central/1972/ind-spent-7-1972.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Newspapers (Price Control) Act, 1972"
+    },
+    {
+      "act_id": "IND_SPENT_8_1981",
+      "header": "Act: The Essential Services Maintenance Act, 1981 (1981) | India | Spent | Spent Section 11: Offences to be tried summarily",
+      "path": "laws/central/1981/ind-spent-8-1981.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Essential Services Maintenance Act, 1981"
+    },
+    {
+      "act_id": "IND_SPENT_9_2006",
+      "header": "Act: The Delhi Laws (Special Provisions) Act, 2006 (2006) | India | Spent | Spent Section 1: Short title, extent and duration",
+      "path": "laws/central/2006/ind-spent-9-2006.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/spent-act/spent-act.jsp",
+      "title": "The Delhi Laws (Special Provisions) Act, 2006"
+    },
+    {
+      "act_id": "IND_central_11008",
+      "header": "Act: The Central Educational Institutions (Reservation in Teachers  Cadre) Act, 2019 (2019) | India | Central | In Force Section 3: Reservation of posts in recruitments by Central Educational Institutions",
+      "path": "laws/central/2019/ind-central-11008.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/11008?view_type=browse",
+      "title": "The Central Educational Institutions (Reservation in Teachers  Cadre) Act, 2019"
+    },
+    {
+      "act_id": "IND_central_11413",
+      "header": "Act: The India International Arbitration Centre Act, 2019 (2019) | India | Central | In Force Chapter III: ACQUISITION AND TRANSFER OF UNDERTAKINGS OF SOCIETY | Section 22: Delegation of powers.** -- The Centre may, for the purpose of discharging of its powers, functions a",
+      "path": "laws/central/2019/ind-central-11413.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/11413?view_type=browse",
+      "title": "The India International Arbitration Centre Act, 2019"
+    },
+    {
+      "act_id": "IND_central_11564",
+      "header": "Act: The Muslim Women (Protection of Rights on Marriage) Act, 2019 (2019) | India | Central | In Force Chapter II: DECLARATION OF _TALAQ_ TO BE _VOID_ AND ILLEGAL | Section 4: Punishment for pronouncing** _**talaq**_ **",
+      "path": "laws/central/2019/ind-central-11564.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/11564?view_type=browse",
+      "title": "The Muslim Women (Protection of Rights on Marriage) Act, 2019"
+    },
+    {
+      "act_id": "IND_central_11641",
+      "header": "Act: The Banning of Unregulated Deposit Schemes Act, 2019 (2019) | India | Central | In Force Chapter V: RESTITUTION TO DEPOSITORS | Section 12: Priority of depositors' claim.** — Save as otherwise provided in the Securitisation and Reconstructi",
+      "path": "laws/central/2019/ind-central-11641.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/11641?view_type=browse",
+      "title": "The Banning of Unregulated Deposit Schemes Act, 2019"
+    },
+    {
+      "act_id": "IND_central_11820",
+      "header": "Act: The National Medical Commission Act, 2019 (2019) | India | Central | In Force Chapter IV: ## NATIONAL EXAMINATION | Section 14: National Eligibility cum-Entrance Test**",
+      "path": "laws/central/2019/ind-central-11820.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/11820?view_type=browse",
+      "title": "The National Medical Commission Act, 2019"
+    },
+    {
+      "act_id": "IND_central_11956",
+      "header": "Act: The Repealing and Amending Act, 2019 (2019) | India | Central | In Force Section 4: Savings.** —The repeal by this Act of any enactment shall not affect any other enactment in which the repealed enactment has been applied, incorporated or referred to;",
+      "path": "laws/central/2019/ind-central-11956.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/11956?view_type=browse",
+      "title": "The Repealing and Amending Act, 2019"
+    },
+    {
+      "act_id": "IND_central_12030",
+      "header": "Act: The Jammu and Kashmir Reorganisation Act, 2019 (2019) | India | Central | In Force Section 70: Borrowing upon the security of Consolidated Fund of Union territory of Jammu and Kashmir.** —( _1_ )",
+      "path": "laws/central/2019/ind-central-12030.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12030?view_type=browse",
+      "title": "The Jammu and Kashmir Reorganisation Act, 2019"
+    },
+    {
+      "act_id": "IND_central_12141",
+      "header": "Act: The Repealing and Amending Act, 2016 (2016) | India | Central | In Force Section 1: Short title.** — This Act may be called the Repealing and Amending Act, 2016",
+      "path": "laws/central/2016/ind-central-12141.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12141?view_type=browse",
+      "title": "The Repealing and Amending Act, 2016"
+    },
+    {
+      "act_id": "IND_central_12142",
+      "header": "Act: The Repealing and Amending Act, 2015 (2015) | India | Central | In Force Section 3: Amendment of certain enactments",
+      "path": "laws/central/2015/ind-central-12142.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12142?view_type=browse",
+      "title": "The Repealing and Amending Act, 2015"
+    },
+    {
+      "act_id": "IND_central_12143",
+      "header": "Act: The Repealing and Amending (Second) Act, 2015 (2015) | India | Central | In Force Section 1: Short title.** — This Act may be called the Repealing and Amending (Second) Act, 2015",
+      "path": "laws/central/2015/ind-central-12143.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12143?view_type=browse",
+      "title": "The Repealing and Amending (Second) Act, 2015"
+    },
+    {
+      "act_id": "IND_central_13078",
+      "header": "Act: The Prohibition of Electronic Cigarettes (Production, Manufacture, Import, Export, Transport, Sale, Distribution, Storage and Advertisement) Act, 2019 (2019) | India | Central | In Force Section 11: Offences by companies.** —( _1_ ) Where an offence under this Act has been committed by a compan",
+      "path": "laws/central/2019/ind-central-13078.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13078?view_type=browse",
+      "title": "The Prohibition of Electronic Cigarettes (Production, Manufacture, Import, Export, Transport, Sale, Distribution, Storage and Advertisement) Act, 2019"
+    },
+    {
+      "act_id": "IND_central_13079",
+      "header": "Act: The Dadra and Nagar Haveli and Daman and Diu (Merger of Union territories) Act, 2019 (2019) | India | Central | In Force Section 16: Provisions relating to other services",
+      "path": "laws/central/2019/ind-central-13079.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13079?view_type=browse",
+      "title": "The Dadra and Nagar Haveli and Daman and Diu (Merger of Union territories) Act, 2019"
+    },
+    {
+      "act_id": "IND_central_13080",
+      "header": "Act: The National Capital Territory of Delhi (Recognition of Property Rights of Residents in Unauthorised Colonies) Act, 2019 (2019) | India | Central | In Force Section 2: Definitions",
+      "path": "laws/central/2019/ind-central-13080.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13080?view_type=browse",
+      "title": "The National Capital Territory of Delhi (Recognition of Property Rights of Residents in Unauthorised Colonies) Act, 2019"
+    },
+    {
+      "act_id": "IND_central_13091",
+      "header": "Act: The Transgender Persons (Protection of Rights) Act, 2019. (2019) | India | Central | In Force Chapter III: ## RECOGNITION OF IDENTITY OF TRANSGENDER PERSONS | Section 6: Issue of certificate of identity",
+      "path": "laws/central/2019/ind-central-13091.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13091?view_type=browse",
+      "title": "The Transgender Persons (Protection of Rights) Act, 2019."
+    },
+    {
+      "act_id": "IND_central_13812",
+      "header": "Act: The Direct Tax Vivad se Vishwas Act, 2020 (2020) | India | Central | In Force Section 5: Time and manner of payment**",
+      "path": "laws/central/2020/ind-central-13812.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13812?view_type=browse",
+      "title": "The Direct Tax Vivad se Vishwas Act, 2020"
+    },
+    {
+      "act_id": "IND_central_1398",
+      "header": "",
+      "path": "laws/central/1959/ind-central-1398.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1398?view_type=browse",
+      "title": "The Arms Act, 1959"
+    },
+    {
+      "act_id": "IND_central_14004",
+      "header": "Act: The Central Sanskrit Universities Act, 2020 (2020) | India | Central | In Force Section 19: Finance Committee",
+      "path": "laws/central/2020/ind-central-14004.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/14004?view_type=browse",
+      "title": "The Central Sanskrit Universities Act, 2020"
+    },
+    {
+      "act_id": "IND_central_14009",
+      "header": "Act: The International Financial Services Centres Authority Act, 2019 (2019) | India | Central | In Force Chapter VI: ## MISCELLANEOUS | Section 29: Rules and regulations to be laid before Parliament",
+      "path": "laws/central/2019/ind-central-14009.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/14009?view_type=browse",
+      "title": "The International Financial Services Centres Authority Act, 2019"
+    },
+    {
+      "act_id": "IND_central_1414",
+      "header": "Act: The Sick Industrial Companies (Special Provisions) Repeal Act, 2003 (2003) | India | Central | In Force Section 4: Consequential provisions",
+      "path": "laws/central/2003/ind-central-1414.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1414?view_type=browse",
+      "title": "The Sick Industrial Companies (Special Provisions) Repeal Act, 2003"
+    },
+    {
+      "act_id": "IND_central_15256",
+      "header": "Act: The Consumer Protection Act, 2019 (2019) | India | Central | In Force Chapter I: PRELIMINARY | Section 2: **24th July, 2020**",
+      "path": "laws/central/2019/ind-central-15256.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15256?view_type=browse",
+      "title": "The Consumer Protection Act, 2019"
+    },
+    {
+      "act_id": "IND_central_15512",
+      "header": "Act: The Jammu and Kashmir Official Languages Act, 2020. (2020) | India | Central | In Force Section 4: Promotion and development of regional languages.** — ( _1_ ) The Administrator may, for the promotio",
+      "path": "laws/central/2020/ind-central-15512.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15512?view_type=browse",
+      "title": "The Jammu and Kashmir Official Languages Act, 2020."
+    },
+    {
+      "act_id": "IND_central_15618",
+      "header": "Act: The Bilateral Netting of Qualified Financial Contracts Act, 2020 (2020) | India | Central | In Force Chapter I: PRELIMINARY | Section 2: Definitions.** —(1) In this Act, unless the context otherwise requires,—",
+      "path": "laws/central/2020/ind-central-15618.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15618?view_type=browse",
+      "title": "The Bilateral Netting of Qualified Financial Contracts Act, 2020"
+    },
+    {
+      "act_id": "IND_central_15619",
+      "header": "Act: The Rashtriya Raksha University Act, 2020. (2020) | India | Central | In Force Chapter III: AUTHORITIES OF UNIVERSITY | Section 18: Functions of Academic Council.** —The Academic Council shall be the principal academic body of the University and shall, subject to the provisions of this Act, the",
+      "path": "laws/central/2020/ind-central-15619.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15619?view_type=browse",
+      "title": "The Rashtriya Raksha University Act, 2020."
+    },
+    {
+      "act_id": "IND_central_15621",
+      "header": "Act: The National Commission for Homoeopathy Act, 2020. (2020) | India | Central | In Force Chapter II: NATIONAL COMMISSION FOR HOMOEOPATHY | Section 7: Removal of Chairperson and Members of Commission",
+      "path": "laws/central/2020/ind-central-15621.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15621?view_type=browse",
+      "title": "The National Commission for Homoeopathy Act, 2020."
+    },
+    {
+      "act_id": "IND_central_15622",
+      "header": "Act: The National Commission for Indian System of Medicine Act, 2020 (2020) | India | Central | In Force Chapter VIII: ## MISCELLANEOUS | Section 55: Power to make regulations**",
+      "path": "laws/central/2020/ind-central-15622.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15622?view_type=browse",
+      "title": "The National Commission for Indian System of Medicine Act, 2020"
+    },
+    {
+      "act_id": "IND_central_15623",
+      "header": "Act: The National Forensic Sciences University Act, 2020 (2020) | India | Central | In Force Chapter VIII: ## MISCELLANEOUS | Section 46: Disputes as to constitution of authorities and bodies",
+      "path": "laws/central/2020/ind-central-15623.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15623?view_type=browse",
+      "title": "The National Forensic Sciences University Act, 2020"
+    },
+    {
+      "act_id": "IND_central_15647",
+      "header": "Act: The Institute of Teaching and Research in Ayurveda Act, 2020 (2020) | India | Central | In Force Chapter II: THE INSTITUTE | Section 11: Staff of Institute",
+      "path": "laws/central/2020/ind-central-15647.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15647?view_type=browse",
+      "title": "The Institute of Teaching and Research in Ayurveda Act, 2020"
+    },
+    {
+      "act_id": "IND_central_15689",
+      "header": "Act: The Central Goods and Services Tax Act, 2017 (2017) | India | Central | In Force Chapter XIX: OFFENCES AND PENALTIES | Section 129: Detention, seizure and release of goods and conveyances in transit.** --( _1_ ) Notwithstanding anyt",
+      "path": "laws/central/2017/ind-central-15689.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15689?view_type=browse",
+      "title": "The Central Goods and Services Tax Act, 2017"
+    },
+    {
+      "act_id": "IND_central_15690",
+      "header": "Act: The Recycling of Ships Act, 2019 (2019) | India | Central | In Force Chapter X: ## MISCELLANEOUS | Section 42: Power to make rules**",
+      "path": "laws/central/2019/ind-central-15690.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15690?view_type=browse",
+      "title": "The Recycling of Ships Act, 2019"
+    },
+    {
+      "act_id": "IND_central_15709",
+      "header": "",
+      "path": "laws/central/1993/ind-central-15709.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15709?view_type=browse",
+      "title": "The Protection of Human Rights Act, 1993"
+    },
+    {
+      "act_id": "IND_central_15793",
+      "header": "Act: The Code on Wages, 2019 (2019) | India | Central | In Force Chapter IX: ## MISCELLANEOUS | Section 4: The salient features of the Code on Wages, 2019, inter alia, are as follows:—",
+      "path": "laws/central/2019/ind-central-15793.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/15793?view_type=browse",
+      "title": "The Code on Wages, 2019"
+    },
+    {
+      "act_id": "IND_central_16226",
+      "header": "Act: The Industrial Reconstruction Bank (Transfer of Undertakings and Repeal) Act, 1997 (1997) | India | Central | In Force Chapter IV: AMENDMENT TO THE INDUSTRIAL RECONSTRATION BANK OF INDIA ACT, 1984 | Section 15: Repeal and Saving",
+      "path": "laws/central/1997/ind-central-16226.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16226?view_type=browse",
+      "title": "The Industrial Reconstruction Bank (Transfer of Undertakings and Repeal) Act, 1997"
+    },
+    {
+      "act_id": "IND_central_16802",
+      "header": "Act: The National Bank for Financing Infrastructure and Development Act, 2021 (2021) | India | Central | In Force Chapter I: PRELIMINARY | Section 1: 19th April, 2021- Sections 2, sub-sections (1), (2) and (4) of section 3, 4 to 14, sub-section (3) of section 15, 16 to 23 and 25 to",
+      "path": "laws/central/2021/ind-central-16802.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16802?view_type=browse",
+      "title": "The National Bank for Financing Infrastructure and Development Act, 2021"
+    },
+    {
+      "act_id": "IND_central_16823",
+      "header": "Act: The Code on Social Security, 2020 (2020) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 2: Definitions.** — In this Code, unless the context otherwise requires,—",
+      "path": "laws/central/2020/ind-central-16823.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16823?view_type=browse",
+      "title": "The Code on Social Security, 2020"
+    },
+    {
+      "act_id": "IND_central_16824",
+      "header": "Act: The National Commission for Allied and Healthcare Professions Act, 2021 (2021) | India | Central | In Force Chapter V: ESTATBLISHMENT OF NEW ALLIED AND HEALTHCARE INSTITUTION | Section 40: Permission for establishment of new allied and healthcare institutions, new courses of study, etc",
+      "path": "laws/central/2021/ind-central-16824.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16824?view_type=browse",
+      "title": "The National Commission for Allied and Healthcare Professions Act, 2021"
+    },
+    {
+      "act_id": "IND_central_16898",
+      "header": "Act: The Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021 (2021) | India | Central | In Force Chapter II: COMMISSION FOR AIR QUALITY MANAGEMENT IN NATIONAL CAPITAL REGION AND ADJOINING AREAS | Section 10: Procedure to be regulated by Commission",
+      "path": "laws/central/2021/ind-central-16898.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16898?view_type=browse",
+      "title": "The Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021"
+    },
+    {
+      "act_id": "IND_central_16941",
+      "header": "Act: The National Institutes of Food Technology, Entrepreneurship and Management Act, 2021. (2021) | India | Central | In Force Chapter III: THE AUTHORITIES OF INSTITUTES | Section 11: Board of Governors**",
+      "path": "laws/central/2021/ind-central-16941.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16941?view_type=browse",
+      "title": "The National Institutes of Food Technology, Entrepreneurship and Management Act, 2021."
+    },
+    {
+      "act_id": "IND_central_16956",
+      "header": "Act: The Major Port Authorities Act, 2021 (2021) | India | Central | In Force Chapter III: MANAGEMENT AND ADMINISTRATION | Section 28: Board's lien for rates",
+      "path": "laws/central/2021/ind-central-16956.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16956?view_type=browse",
+      "title": "The Major Port Authorities Act, 2021"
+    },
+    {
+      "act_id": "IND_central_16976",
+      "header": "Act: The Farm Laws Repeal Act, 2021 (2021) | India | Central | In Force Section 5: Even though only a group of farmers are protesting against these laws, the Government has tried hard",
+      "path": "laws/central/2021/ind-central-16976.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16976?view_type=browse",
+      "title": "The Farm Laws Repeal Act, 2021"
+    },
+    {
+      "act_id": "IND_central_17002",
+      "header": "Act: The Dam Safety Act, 2021 (2021) | India | Central | In Force Chapter IV: STATE COMMITTEE ON DAM SAFETY | Section 12: Functions of State Committee",
+      "path": "laws/central/2021/ind-central-17002.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/17002?view_type=browse",
+      "title": "The Dam Safety Act, 2021"
+    },
+    {
+      "act_id": "IND_central_17031",
+      "header": "Act: The Assisted Reproductive Technology (Regulation) Act, 2021 (2021) | India | Central | In Force Chapter IV: DUTIES OF ASSISTED REPRODUCTIVE TECHNOLOGY CLINIC AND ASSISTED REPRODUCTIVE TECHNOLOGY BANK | Section 23: Duties of assisted reproductive technology clinics and banks to keep accurate rec",
+      "path": "laws/central/2021/ind-central-17031.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/17031?view_type=browse",
+      "title": "The Assisted Reproductive Technology (Regulation) Act, 2021"
+    },
+    {
+      "act_id": "IND_central_17046",
+      "header": "Act: The Surrogacy (Regulation) Act, 2021 (2021) | India | Central | In Force Chapter V: ## NATIONAL ASSISTED REPRODUCTIVE TECHNOLOGY AND SURROGACY BOARD AND STATE ASSISTED REPRODUCTIVE TECHNOLOGY AND SURROGACY BOARDS | Section 17: Constitution of National Assisted Reproductive Technology and Surrog",
+      "path": "laws/central/2021/ind-central-17046.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/17046?view_type=browse",
+      "title": "The Surrogacy (Regulation) Act, 2021"
+    },
+    {
+      "act_id": "IND_central_17048",
+      "header": "Act: The Inland Vessels Act, 2021 (2021) | India | Central | In Force Chapter XVIII: ## MISCELLANEOUS | Section 7: The Bill seeks to achieve the above objectives",
+      "path": "laws/central/2021/ind-central-17048.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/17048?view_type=browse",
+      "title": "The Inland Vessels Act, 2021"
+    },
+    {
+      "act_id": "IND_central_17202",
+      "header": "Act: The Marine Aids to Navigation Act, 2021. (2021) | India | Central | In Force Chapter XI: MARINE AIDS TO NAVIGATION DUES | Section 32: Exemption",
+      "path": "laws/central/2021/ind-central-17202.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/17202?view_type=browse",
+      "title": "The Marine Aids to Navigation Act, 2021."
+    },
+    {
+      "act_id": "IND_central_1732",
+      "header": "Act: The Andhra Pradesh Legislative Council Act, 2005 (2005) | India | Central | In Force Section 2: Definitions",
+      "path": "laws/central/2005/ind-central-1732.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1732?view_type=browse",
+      "title": "The Andhra Pradesh Legislative Council Act, 2005"
+    },
+    {
+      "act_id": "IND_central_1865",
+      "header": "Act: The Agricultural and Processed Food Products Export Development Authority Act, 1985 (Act 02 of 1985) | India | Central | In Force Section 4(4): Establishment and constitution of the Authority.",
+      "path": "laws/central/1985/ind-central-1865.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1865?view_type=browse",
+      "title": "The Agricultural and Processed Food Products Export Development Authority Act, 1985"
+    },
+    {
+      "act_id": "IND_central_1889",
+      "header": "Act: The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002 (2002) | India | Central | In Force Chapter V: MISCELLANEOUS | Section 3: The Children's Gift Growth Fund Unit Scheme 1986 published on April 19, 1986, in the Gazette of India, Part III, Section 4 _, vide_ No _._ UT/392/DPD(",
+      "path": "laws/central/2002/ind-central-1889.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1889?view_type=browse",
+      "title": "The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002"
+    },
+    {
+      "act_id": "IND_central_1893",
+      "header": "Act: The Insurance Regulatory and Development Authority Act, 1999 (1999) | India | Central | In Force Chapter VI: ## MISCELLANEOUS | Section 19: After section 32A, insert the following: **—**",
+      "path": "laws/central/1999/ind-central-1893.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1893?view_type=browse",
+      "title": "The Insurance Regulatory and Development Authority Act, 1999"
+    },
+    {
+      "act_id": "IND_central_18935",
+      "header": "",
+      "path": "laws/central/1836/ind-central-18935.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18935?view_type=browse",
+      "title": "The Bengal Indigo Contracts Act, 1836"
+    },
+    {
+      "act_id": "IND_central_18937",
+      "header": "Act: The Bihar Value Added Tax Act, 2005 (2005) | India | Central | In Force Chapter XV: ## MISCELLANEOUS | Section 100: Validation of Bihar Value Added Tax Ordinance, 2005.** —Anything done or any action taken under the",
+      "path": "laws/central/2005/ind-central-18937.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18937?view_type=browse",
+      "title": "The Bihar Value Added Tax Act, 2005"
+    },
+    {
+      "act_id": "IND_central_18939",
+      "header": "Act: The parel investments and trading private limited and domestic gas private limited (taking over of management) repeal act, 2005 (2005) | India | Central | In Force Section 1: Short title**",
+      "path": "laws/central/2005/ind-central-18939.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18939?view_type=browse",
+      "title": "The parel investments and trading private limited and domestic gas private limited (taking over of management) repeal act, 2005"
+    },
+    {
+      "act_id": "IND_central_1894",
+      "header": "Act: The Lalit Kala Akadami (Taking Over of Management) Act, 1997 (1997) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 1: Short title and commencement.** -( _1_ ) This Act may be called the Lalit Kala Akadami (Taking Over of Management) Act, 1997",
+      "path": "laws/central/1997/ind-central-1894.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1894?view_type=browse",
+      "title": "The Lalit Kala Akadami (Taking Over of Management) Act, 1997"
+    },
+    {
+      "act_id": "IND_central_18941",
+      "header": "Act: The Urban Land (Ceiling and Regulation) Repeal Act, 1999 (1999) | India | Central | In Force Section 4: Abatement of legal proceedings** . —All proceedings relating to any order made or purported to be ma",
+      "path": "laws/central/1999/ind-central-18941.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18941?view_type=browse",
+      "title": "The Urban Land (Ceiling and Regulation) Repeal Act, 1999"
+    },
+    {
+      "act_id": "IND_central_18942",
+      "header": "",
+      "path": "laws/central/1848/ind-central-18942.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18942?view_type=browse",
+      "title": "The Bengal Land Holder's Attendance Act, 1848"
+    },
+    {
+      "act_id": "IND_central_18943",
+      "header": "",
+      "path": "laws/central/1846/ind-central-18943.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18943?view_type=browse",
+      "title": "The Boundary-Marks, Bombay 1846"
+    },
+    {
+      "act_id": "IND_central_18945",
+      "header": "",
+      "path": "laws/central/1842/ind-central-18945.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18945?view_type=browse",
+      "title": "The Revenue, Bombay, 1842"
+    },
+    {
+      "act_id": "IND_central_18946",
+      "header": "",
+      "path": "laws/central/1842/ind-central-18946.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/18946?view_type=browse",
+      "title": "The Revenue Commissioners, Bombay Act, 1842"
+    },
+    {
+      "act_id": "IND_central_1897",
+      "header": "Act: The National Commission for Minority Educational Institutes Act, 2004 (2004) | India | Central | In Force Chapter V: FINANCE, ACCOUNTS AND AUDIT | Section 16: Annual report",
+      "path": "laws/central/2004/ind-central-1897.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1897?view_type=browse",
+      "title": "The National Commission for Minority Educational Institutes Act, 2004"
+    },
+    {
+      "act_id": "IND_central_19028",
+      "header": "",
+      "path": "laws/central/1856/ind-central-19028.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19028?view_type=browse",
+      "title": "The Calcutta Land-Revenue Act, 1856"
+    },
+    {
+      "act_id": "IND_central_19029",
+      "header": "Act: The Criminal Procedure (Identification) Act, 2022 (2022) | India | Central | In Force Section 6: The said Bill, inter alia, seeks:—",
+      "path": "laws/central/2022/ind-central-19029.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19029?view_type=browse",
+      "title": "The Criminal Procedure (Identification) Act, 2022"
+    },
+    {
+      "act_id": "IND_central_19038",
+      "header": "",
+      "path": "laws/central/1854/ind-central-19038.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19038?view_type=browse",
+      "title": "The Police, Agra Act, 1854"
+    },
+    {
+      "act_id": "IND_central_19039",
+      "header": "Act: The Rent Recovery Act, 1853 (Act 06 of 1853) | India | Central | In Force Section 10: _Extends Act 25, 1850, and B.R. 8, 1819, s. 9, subject to modification under B.R. 7. 1832, s. 16.c.1, and Act 25, 1850, to all sales under Act 8, 1835._",
+      "path": "laws/central/1853/ind-central-19039.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19039?view_type=browse",
+      "title": "The Rent Recovery Act, 1853"
+    },
+    {
+      "act_id": "IND_central_19042",
+      "header": "",
+      "path": "laws/central/1859/ind-central-19042.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19042?view_type=browse",
+      "title": "The Bengal Ghatwali Land Act, 1859"
+    },
+    {
+      "act_id": "IND_central_1909",
+      "header": "Act: The Protection of Plant Varieties and Farmers Rights Act, 2001 (2001) | India | Central | In Force Chapter XI: MISCELLANEOUS | Section 92: Act to have overriding effect**",
+      "path": "laws/central/2001/ind-central-1909.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1909?view_type=browse",
+      "title": "The Protection of Plant Varieties and Farmers Rights Act, 2001"
+    },
+    {
+      "act_id": "IND_central_19100",
+      "header": "",
+      "path": "laws/central/1857/ind-central-19100.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19100?view_type=browse",
+      "title": "The Tobacco Duty (Town of Bombay) Act, 1857"
+    },
+    {
+      "act_id": "IND_central_1912",
+      "header": "Act: The Haj Committee Act, 2002 (2002) | India | Central | In Force Chapter V: MISCELLANEOUS | Section 47: Power to make rules by State Governments",
+      "path": "laws/central/2002/ind-central-1912.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1912?view_type=browse",
+      "title": "The Haj Committee Act, 2002"
+    },
+    {
+      "act_id": "IND_central_1914",
+      "header": "Act: The Multi-State Co-operative Societies Act, 2002 (2002) | India | Central | In Force Chapter XV: MISCELLANEOUS | Section 4: National Agricultural Co-operative Marketing Federation of India Limited, New Delhi",
+      "path": "laws/central/2002/ind-central-1914.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1914?view_type=browse",
+      "title": "The Multi-State Co-operative Societies Act, 2002"
+    },
+    {
+      "act_id": "IND_central_1916",
+      "header": "Act: The Chemical Weapons Convention Act, 2000 (2000) | India | Central | In Force Chapter VII: ## MISCELLANEOUS | Section 21: The Technical Secretariat shall choose a particular plant site to be inspected in such a way as to preclude the prediction of exactly when it will be inspected",
+      "path": "laws/central/2000/ind-central-1916.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1916?view_type=browse",
+      "title": "The Chemical Weapons Convention Act, 2000"
+    },
+    {
+      "act_id": "IND_central_1917",
+      "header": "Act: The Designs Act, 2000 (2000) | India | Central | In Force Chapter II: REGISTRATION OF DESIGNS | Section 6: Registration to be in respect of particular article**",
+      "path": "laws/central/2000/ind-central-1917.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1917?view_type=browse",
+      "title": "The Designs Act, 2000"
+    },
+    {
+      "act_id": "IND_central_19240",
+      "header": "Act: The Central Industrial Security Force (Amendment and Validation) Act, 1999. (1999) | India | Central | In Force Section 9: Amendment of section 22.** -In section 22 of the principal Act, in sub-section ( _2_ ),-",
+      "path": "laws/central/1999/ind-central-19240.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19240?view_type=browse",
+      "title": "The Central Industrial Security Force (Amendment and Validation) Act, 1999."
+    },
+    {
+      "act_id": "IND_central_1931",
+      "header": "Act: The Central Road and Infrastructure Fund Act, 2000 (2000) | India | Central | In Force Chapter III: 4 [MANAGEMENT OF CENTRAL ROAD AND INFRASTRUCTURE FUND] | Section 11: Administration of States' share of the Fund** . **—**[9] [( _1_ ) The share of the Fund to be spent",
+      "path": "laws/central/2000/ind-central-1931.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1931?view_type=browse",
+      "title": "The Central Road and Infrastructure Fund Act, 2000"
+    },
+    {
+      "act_id": "IND_central_1936",
+      "header": "Act: The Vice-President s Pension Act, 1997 (1997) | India | Central | In Force Section 3: Medical facilities to the family of deceased Vice-President",
+      "path": "laws/central/1997/ind-central-1936.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1936?view_type=browse",
+      "title": "The Vice-President s Pension Act, 1997"
+    },
+    {
+      "act_id": "IND_central_1939",
+      "header": "Act: The Dock Workers (Regulation of Employment) (Inapplicability to Major Ports) Act, 1997 (1997) | India | Central | In Force Section 2: Definitions",
+      "path": "laws/central/1997/ind-central-1939.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1939?view_type=browse",
+      "title": "The Dock Workers (Regulation of Employment) (Inapplicability to Major Ports) Act, 1997"
+    },
+    {
+      "act_id": "IND_central_1950",
+      "header": "Act: The Indian Council of World Affairs Act, 2001 (2001) | India | Central | In Force Section 7: Composition of the Council",
+      "path": "laws/central/2001/ind-central-1950.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1950?view_type=browse",
+      "title": "The Indian Council of World Affairs Act, 2001"
+    },
+    {
+      "act_id": "IND_central_1951",
+      "header": "Act: The National Trust for Welfare of Persons with Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities Act, 1999 (1999) | India | Central | In Force Chapter IX: MISCELLANEOUS | Section 33: Delegation**",
+      "path": "laws/central/1999/ind-central-1951.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1951?view_type=browse",
+      "title": "The National Trust for Welfare of Persons with Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities Act, 1999"
+    },
+    {
+      "act_id": "IND_central_19547",
+      "header": "Act: The Deo Estate Act | India | Central | In Force Section 2: Application of Act VI of 1876 to the Deo Estate**",
+      "path": "laws/central/2000/ind-central-19547.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19547?view_type=browse",
+      "title": "The Deo Estate Act"
+    },
+    {
+      "act_id": "IND_central_19581",
+      "header": "Act: The Indian Antarctic Act, 2022 (2022) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 3: Definitions.** —( _1_ ) In this Act, unless the context otherwise requires,—",
+      "path": "laws/central/2022/ind-central-19581.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19581?view_type=browse",
+      "title": "The Indian Antarctic Act, 2022"
+    },
+    {
+      "act_id": "IND_central_19621",
+      "header": "Act: The Maritime Anti-Piracy Act, 2022. (2022) | India | Central | In Force Section 5: Accordingly, the Anti-Maritime Piracy Bill, 2019, inter alia, provides for the following",
+      "path": "laws/central/2022/ind-central-19621.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19621?view_type=browse",
+      "title": "The Maritime Anti-Piracy Act, 2022."
+    },
+    {
+      "act_id": "IND_central_19637",
+      "header": "Act: The Mediation Act, 2023 (2023) | India | Central | In Force Chapter III: MEDIATION | Section 5: Pre-litigation mediation",
+      "path": "laws/central/2023/ind-central-19637.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19637?view_type=browse",
+      "title": "The Mediation Act, 2023"
+    },
+    {
+      "act_id": "IND_central_19719",
+      "header": "Act: The Repealing and Amending Act, 2023 (2023) | India | Central | In Force Section 3: Amendment of enactment. —** The enactment specified in the Third Schedule is hereby amended to the extent and in the manner specified in the fourth column thereof",
+      "path": "laws/central/2023/ind-central-19719.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19719?view_type=browse",
+      "title": "The Repealing and Amending Act, 2023"
+    },
+    {
+      "act_id": "IND_central_19720",
+      "header": "Act: The Provisional collection of Taxes Act,2023 (2023) | India | Central | In Force Section 2: Definition**",
+      "path": "laws/central/2023/ind-central-19720.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19720?view_type=browse",
+      "title": "The Provisional collection of Taxes Act,2023"
+    },
+    {
+      "act_id": "IND_central_19721",
+      "header": "Act: The Chief  Election Commissioner And Other Election Commissioners (Appointment, Conditions of  Service And Term of Office) Act, 2023 (2023) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 2: Definitions**",
+      "path": "laws/central/2023/ind-central-19721.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19721?view_type=browse",
+      "title": "The Chief  Election Commissioner And Other Election Commissioners (Appointment, Conditions of  Service And Term of Office) Act, 2023"
+    },
+    {
+      "act_id": "IND_central_1973",
+      "header": "Act: The Provisions of the Panchayats (Extension to the Scheduled Areas) Act, 1996 (1996) | India | Central | In Force Section 4: Exceptions and modifications to Part IX of the Constitution",
+      "path": "laws/central/1996/ind-central-1973.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1973?view_type=browse",
+      "title": "The Provisions of the Panchayats (Extension to the Scheduled Areas) Act, 1996"
+    },
+    {
+      "act_id": "IND_central_1975",
+      "header": "Act: The Maulana Azad National Urdu University Act, 1996 (1996) | India | Central | In Force Section 3: ( _1_ ) The Vice-Chancellor shall be _ex officio_ Chairman of the Executive Council, the Academic Co",
+      "path": "laws/central/1996/ind-central-1975.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1975?view_type=browse",
+      "title": "The Maulana Azad National Urdu University Act, 1996"
+    },
+    {
+      "act_id": "IND_central_19767",
+      "header": "Act: The Anusandhan  National Research Foundation Act, 2023 (2023) | India | Central | In Force Chapter IV: MISCELLANEOUS | Section 22: Protection of action taken in good faith**",
+      "path": "laws/central/2023/ind-central-19767.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19767?view_type=browse",
+      "title": "The Anusandhan  National Research Foundation Act, 2023"
+    },
+    {
+      "act_id": "IND_central_1978",
+      "header": "Act: The Arbitration and Conciliation Act, 1996 (1996) | India | Central | In Force Chapter II: G _eneva Convention Awards_ | Section 10: A close family member of the arbitrator has a significant financial interest in one of the parties or an affiliate of one of the parties",
+      "path": "laws/central/1996/ind-central-1978.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1978?view_type=browse",
+      "title": "The Arbitration and Conciliation Act, 1996"
+    },
+    {
+      "act_id": "IND_central_19795",
+      "header": "Act: The National Dental Commission Act, 2023 (2023) | India | Central | In Force Chapter VIII: ## NATIONAL REGISTER AND STATE REGISTER | Section 30: National Register and State Register.** —( _1_ ) The Ethics and Dental Registration Board shall main",
+      "path": "laws/central/2023/ind-central-19795.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19795?view_type=browse",
+      "title": "The National Dental Commission Act, 2023"
+    },
+    {
+      "act_id": "IND_central_19796",
+      "header": "Act: The National Nursing and Midwifery Commission Act, 2023 (2023) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 1: 29[th] day of February, 2024, Vide notification No. S.O. 991(E), for Ss. (g), (h), (i), (j), (k) and",
+      "path": "laws/central/2023/ind-central-19796.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19796?view_type=browse",
+      "title": "The National Nursing and Midwifery Commission Act, 2023"
+    },
+    {
+      "act_id": "IND_central_1981",
+      "header": "Act: The Geographical Indications of Goods (Registration and Protection) Act, 1999 (1999) | India | Central | In Force Chapter IX: ## MISCELLANEOUS | Section 82: Declarations as to title of geographical indication not registerable under the Registration** — **Ac",
+      "path": "laws/central/1999/ind-central-1981.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1981?view_type=browse",
+      "title": "The Geographical Indications of Goods (Registration and Protection) Act, 1999"
+    },
+    {
+      "act_id": "IND_central_1982",
+      "header": "Act: The Mizoram University Act, 2000 (2000) | India | Central | In Force Section 26: _Removal of employees of the University._ **—** ( _1_ ) Where there is an allegation of misconduct a",
+      "path": "laws/central/2000/ind-central-1982.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1982?view_type=browse",
+      "title": "The Mizoram University Act, 2000"
+    },
+    {
+      "act_id": "IND_central_1987",
+      "header": "Act: The Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya Act, 1996 (1996) | India | Central | In Force Section 3: ( _1_ ) The Vice-Chancellor shall be _ex officio_ Chairman of the Executive Council, the Academic Co",
+      "path": "laws/central/1996/ind-central-1987.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1987?view_type=browse",
+      "title": "The Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya Act, 1996"
+    },
+    {
+      "act_id": "IND_central_1988",
+      "header": "Act: The Foreign Exchange Management Act, 1999 (1999) | India | Central | In Force Chapter III: AUTHORISED PERSON | Section 12: Power of Reserve Bank to inspect authorised person** . **—** ( _1_ ) The Reserve Bank may, at any ti",
+      "path": "laws/central/1999/ind-central-1988.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1988?view_type=browse",
+      "title": "The Foreign Exchange Management Act, 1999"
+    },
+    {
+      "act_id": "IND_central_1990",
+      "header": "Act: The Coal India (Regulation of Transfers and Validation) Act, 2000 (2000) | India | Central | In Force Section 3: Power of Central Government to direct transfer of land, rights, title or interes** t",
+      "path": "laws/central/2000/ind-central-1990.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1990?view_type=browse",
+      "title": "The Coal India (Regulation of Transfers and Validation) Act, 2000"
+    },
+    {
+      "act_id": "IND_central_1992",
+      "header": "Act: The Madhya Pradesh Reorganisation Act, 2000 (2000) | India | Central | In Force Section 1: **Manendragarh** (ST)—Bharatpur tahsil and Manendragarh tahsil (excluding P.C. 15 in Khadgawan RIC) and the forest villages in the area",
+      "path": "laws/central/2000/ind-central-1992.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1992?view_type=browse",
+      "title": "The Madhya Pradesh Reorganisation Act, 2000"
+    },
+    {
+      "act_id": "IND_central_1993",
+      "header": "Act: The Trade Marks Act, 1999 (1999) | India | Central | In Force Chapter XII: OFFENCES, PENALTIES AND PROCEDURE | Section 107: Penalty for falsely representing a trade mark as registered.** —( _1_ ) No person shall make any representation—",
+      "path": "laws/central/1999/ind-central-1993.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1993?view_type=browse",
+      "title": "The Trade Marks Act, 1999"
+    },
+    {
+      "act_id": "IND_central_1994",
+      "header": "Act: The Lotteries (Regulation) Act, 1998 (1998) | India | Central | In Force Section 9: Offences by companies",
+      "path": "laws/central/1998/ind-central-1994.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1994?view_type=browse",
+      "title": "The Lotteries (Regulation) Act, 1998"
+    },
+    {
+      "act_id": "IND_central_1995",
+      "header": "Act: The Leaders and Chief Whips of Recognised Parties and Groups in Parliament (Facilities) Act, 1998 (1998) | India | Central | In Force Section 2: Definitions.** —In this Act, unless the context otherwise requires,—",
+      "path": "laws/central/1998/ind-central-1995.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1995?view_type=browse",
+      "title": "The Leaders and Chief Whips of Recognised Parties and Groups in Parliament (Facilities) Act, 1998"
+    },
+    {
+      "act_id": "IND_central_19976",
+      "header": "Act: The Inter-Services Organisations (Command, Control and Discipline) Act, 2023 (2023) | India | Central | In Force Chapter III: CONSTITUTION OF INTER-SERVICES ORGANISATION AND ITS OFFICERS | Section 9: Superintendence of Central Government.** —The superintendence of the Inter-services Organisatio",
+      "path": "laws/central/2023/ind-central-19976.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19976?view_type=browse",
+      "title": "The Inter-Services Organisations (Command, Control and Discipline) Act, 2023"
+    },
+    {
+      "act_id": "IND_central_1998",
+      "header": "Act: The Semiconductor Integrated Circuits Layout-Design Act, 2000 (2000) | India | Central | In Force Chapter X: MISCELLANEOUS | Section 83: Address for service",
+      "path": "laws/central/2000/ind-central-1998.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/1998?view_type=browse",
+      "title": "The Semiconductor Integrated Circuits Layout-Design Act, 2000"
+    },
+    {
+      "act_id": "IND_central_2000",
+      "header": "Act: The Uttar Pradesh Reorganisation Act, 2000 (2000) | India | Central | In Force Section 10: Delimitation of Parliamentary and Assembly Constituencies",
+      "path": "laws/central/2000/ind-central-2000.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2000?view_type=browse",
+      "title": "The Uttar Pradesh Reorganisation Act, 2000"
+    },
+    {
+      "act_id": "IND_central_2001",
+      "header": "Act: The Bihar Reorganisation Act, 2000 (2000) | India | Central | In Force Section 81: Bhawanathpur** . **—** Bhawanathpur and Nagar Untari Police Station and G.Ps. Jarhi, Balekhar, Raro, Sonehara and Dandai in Garhwa Police Station in Garhwa sub-division",
+      "path": "laws/central/2000/ind-central-2001.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2001?view_type=browse",
+      "title": "The Bihar Reorganisation Act, 2000"
+    },
+    {
+      "act_id": "IND_central_2002",
+      "header": "Act: The ADVOCATES’ WELFARE FUND ACT, 2001 (2001) | India | Central | In Force Chapter VII: ## MISCELLANEOUS | Section 29: Protection of action taken in good faith**",
+      "path": "laws/central/2001/ind-central-2002.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2002?view_type=browse",
+      "title": "The ADVOCATES’ WELFARE FUND ACT, 2001"
+    },
+    {
+      "act_id": "IND_central_2003",
+      "header": "Act: The Energy Conservation Act, 2001 (2001) | India | Central | In Force Chapter I: PRELIMINARY | Section 2: 28th June, 2012 (sections 31, 33, 44, 45), _vide_ notification No. S. O. 1433( _E_ ), dated 28th June, 2012, _see_ Gazette of India, Extraordinary, Part II, sec. 3( _ii_ )",
+      "path": "laws/central/2001/ind-central-2003.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2003?view_type=browse",
+      "title": "The Energy Conservation Act, 2001"
+    },
+    {
+      "act_id": "IND_central_2004",
+      "header": "Act: The Delimitation Act, 2002 (2002) | India | Central | In Force Section 3: Constitution of Delimitation Commission",
+      "path": "laws/central/2002/ind-central-2004.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2004?view_type=browse",
+      "title": "The Delimitation Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2005",
+      "header": "Act: The Foreign Aircraft (Exemption from Taxes and Duties on Fuel and Lubricants) Act, 2002 (2002) | India | Central | In Force Section 2: Definitions",
+      "path": "laws/central/2002/ind-central-2005.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2005?view_type=browse",
+      "title": "The Foreign Aircraft (Exemption from Taxes and Duties on Fuel and Lubricants) Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2006",
+      "header": "Act: The Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002 (2002) | India | Central | In Force Chapter III: ## ENFORCEMENT OF SECURITY INTEREST | Section 16: No compensation to directors for loss of office",
+      "path": "laws/central/2002/ind-central-2006.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2006?view_type=browse",
+      "title": "The Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002"
+    },
+    {
+      "act_id": "IND_central_20062",
+      "header": "Act: The Bharatiya Nyaya Sanhita, 2023 (2023) | India | Central | In Force Chapter II: ## OF PUNISHMENTS | Section 13: Enhanced punishment for certain offences after previous conviction",
+      "path": "laws/central/2023/ind-central-20062.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20062?view_type=browse",
+      "title": "The Bharatiya Nyaya Sanhita, 2023"
+    },
+    {
+      "act_id": "IND_central_20063",
+      "header": "Act: The Bharatiya Sakshya Adhiniyam, 2023 (2023) | India | Central | In Force Chapter XII: REPEAL AND SAVINGS | Section 2: The experience of seven decades of Indian democracy calls for comprehensive review of our criminal l",
+      "path": "laws/central/2023/ind-central-20063.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20063?view_type=browse",
+      "title": "The Bharatiya Sakshya Adhiniyam, 2023"
+    },
+    {
+      "act_id": "IND_central_20064",
+      "header": "Act: The Post Office Act, 2023 (2023) | India | Central | In Force Section 9: Power to intercept, open or detain any item or deliver item to customs authority.** --( _1_ ) The Ce",
+      "path": "laws/central/2023/ind-central-20064.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20064?view_type=browse",
+      "title": "The Post Office Act, 2023"
+    },
+    {
+      "act_id": "IND_central_2008",
+      "header": "Act: The Metro Railways (Operation and Maintenance) Act, 2002 (2002) | India | Central | In Force Chapter XII: MISCELLANEOUS | Section 101: Power of metro railway administration to make regulations",
+      "path": "laws/central/2002/ind-central-2008.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2008?view_type=browse",
+      "title": "The Metro Railways (Operation and Maintenance) Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2009",
+      "header": "Act: The Suppression of Unlawful Acts Against Safety of Maritime Navigation and Fixed Platforms on Continental Shelf Act, 2002 (2002) | India | Central | In Force Chapter II: OFFENCES | Section 3: Offences against ship, fixed platform, cargo of a ship, maritime navigational facilities, etc",
+      "path": "laws/central/2002/ind-central-2009.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2009?view_type=browse",
+      "title": "The Suppression of Unlawful Acts Against Safety of Maritime Navigation and Fixed Platforms on Continental Shelf Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2010",
+      "header": "Act: The Competition Act, 2002 (2002) | India | Central | In Force Chapter IX: ## MISCELLANEOUS | Section 62: Application of other laws not barred**",
+      "path": "laws/central/2002/ind-central-2010.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2010?view_type=browse",
+      "title": "The Competition Act, 2002"
+    },
+    {
+      "act_id": "IND_central_20100",
+      "header": "Act: The Public Examinations (Prevention of Unfair Means) Act, 2024 (2024) | India | Central | In Force Chapter V: MISCELLANEOUS | Section 16: Power to make rules",
+      "path": "laws/central/2024/ind-central-20100.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20100?view_type=browse",
+      "title": "The Public Examinations (Prevention of Unfair Means) Act, 2024"
+    },
+    {
+      "act_id": "IND_central_20101",
+      "header": "Act: The Telecommunications Act, 2023. (2023) | India | Central | In Force Chapter X: ## MISCELLANEOUS | Section 45: Creation of security interests",
+      "path": "laws/central/2023/ind-central-20101.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20101?view_type=browse",
+      "title": "The Telecommunications Act, 2023."
+    },
+    {
+      "act_id": "IND_central_2011",
+      "header": "Act: The Repatriation of Prisoners Act, 2003 (2003) | India | Central | In Force Section 13: Determination of prison and issue of warrant for receiving transfer in India.** —( _1_ ) The Central",
+      "path": "laws/central/2003/ind-central-2011.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2011?view_type=browse",
+      "title": "The Repatriation of Prisoners Act, 2003"
+    },
+    {
+      "act_id": "IND_central_2012",
+      "header": "Act: The Petroleum and Natural Gas Regulatory Board Act, 2006 (2006) | India | Central | In Force Chapter X: ## MISCELLANEOUS | Section 63: Transitional arrangements",
+      "path": "laws/central/2006/ind-central-2012.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2012?view_type=browse",
+      "title": "The Petroleum and Natural Gas Regulatory Board Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2013",
+      "header": "Act: The Micro, Small and Medium Enterprises Development Act, 2006 (2006) | India | Central | In Force Chapter III: ## CLASSIFICATION OF ENTERPRISES, ADVISORY COMMITTEE AND MEMORANDUM OF | Section 7: Classification of enterprises",
+      "path": "laws/central/2006/ind-central-2013.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2013?view_type=browse",
+      "title": "The Micro, Small and Medium Enterprises Development Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2014",
+      "header": "Act: The Mahatma Gandhi National Rural Employment Guarantee Act, 2005 (2005) | India | Central | In Force Chapter IV: ## IMPLEMENTING AND MONITORING AUTHORITIES | Section 13: Principal authorities for planning and implementation of Schemes",
+      "path": "laws/central/2005/ind-central-2014.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2014?view_type=browse",
+      "title": "The Mahatma Gandhi National Rural Employment Guarantee Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2015",
+      "header": "Act: The Tamil Nadu Legislative Council Act, 2010 (2010) | India | Central | In Force Section 4: Amendment of Third Schedule and Fourth Schedule to Act 43 of 1950**",
+      "path": "laws/central/1950/ind-central-2015.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2015?view_type=browse",
+      "title": "The Tamil Nadu Legislative Council Act, 2010"
+    },
+    {
+      "act_id": "IND_central_2016",
+      "header": "Act: The Indira Gandhi National Tribal University Act, 2007 (2007) | India | Central | In Force Section 35: Disqualification",
+      "path": "laws/central/2007/ind-central-2016.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2016?view_type=browse",
+      "title": "The Indira Gandhi National Tribal University Act, 2007"
+    },
+    {
+      "act_id": "IND_central_20162",
+      "header": "Act: The Press and Registration of Periodicals Act, 2023 (2023) | India | Central | In Force Chapter IV: ## REGISTRATION OF PERIODICAL | Section 13: Annual report",
+      "path": "laws/central/2023/ind-central-20162.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20162?view_type=browse",
+      "title": "The Press and Registration of Periodicals Act, 2023"
+    },
+    {
+      "act_id": "IND_central_2017",
+      "header": "Act: The Weapons of Mass Destruction and their Delivery Systems (Prohibition of Unlawful Activities) Act, 2005 (2005) | India | Central | In Force Section 16: Punishment for unauthorised export",
+      "path": "laws/central/2005/ind-central-2017.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2017?view_type=browse",
+      "title": "The Weapons of Mass Destruction and their Delivery Systems (Prohibition of Unlawful Activities) Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2019",
+      "header": "Act: The University of Allahabad Act, 2005 (2005) | India | Central | In Force Section 34: Conditions of service of employees",
+      "path": "laws/central/2005/ind-central-2019.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2019?view_type=browse",
+      "title": "The University of Allahabad Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2020",
+      "header": "Act: The Warehousing (Development and Regulation) Act, 2007 (2007) | India | Central | In Force Chapter X: ## OFFENCES AND PENALTIES | Section 44: Offences by companies",
+      "path": "laws/central/2007/ind-central-2020.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2020?view_type=browse",
+      "title": "The Warehousing (Development and Regulation) Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2021",
+      "header": "Act: The Protection of Women from Domestic Violence Act, 2005 (2005) | India | Central | In Force Chapter V: MISCELLANEOUS | Section 32: Cognizance and proof**",
+      "path": "laws/central/2005/ind-central-2021.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2021?view_type=browse",
+      "title": "The Protection of Women from Domestic Violence Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2023",
+      "header": "Act: The Limited Liability Partnership Act, 2008 (2008) | India | Central | In Force Chapter IX: ## INVESTIGATION | Section 51: Application for winding up of limited liability partnership",
+      "path": "laws/central/2008/ind-central-2023.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2023?view_type=browse",
+      "title": "The Limited Liability Partnership Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2024",
+      "header": "Act: The Private Security Agencies (Regulation) Act, 2005 (2005) | India | Central | In Force Section 13: Cancellation and suspension of licence",
+      "path": "laws/central/2005/ind-central-2024.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2024?view_type=browse",
+      "title": "The Private Security Agencies (Regulation) Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2025",
+      "header": "Act: The National Green Tribunal Act, 2010 (2010) | India | Central | In Force Chapter II: ESTABLISHMENT OF THE TRIBUNAL | Section 4: Composition of Tribunal",
+      "path": "laws/central/2010/ind-central-2025.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2025?view_type=browse",
+      "title": "The National Green Tribunal Act, 2010"
+    },
+    {
+      "act_id": "IND_central_2026",
+      "header": "Act: The Industrial Development Bank (Transfer of Undertaking and Repeal) Act, 2003 (2003) | India | Central | In Force Chapter II: TRANSFER AND VESTING OF THE UNDERTAKING OF DEVELOPMENT BANK IN COMPANY | Section 5: Provisions in respect of officers and other employees of Development Bank.** —( _1_ ",
+      "path": "laws/central/2003/ind-central-2026.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2026?view_type=browse",
+      "title": "The Industrial Development Bank (Transfer of Undertaking and Repeal) Act, 2003"
+    },
+    {
+      "act_id": "IND_central_2027",
+      "header": "Act: The Food Safety and Standards Act, 2006 (2006) | India | Central | In Force Chapter XII: ## MISCELLANEOUS | Section 92: Power of Food Authority to make regulations.** —( _1_ ) The Food Authority may, with the previous ap",
+      "path": "laws/central/2006/ind-central-2027.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2027?view_type=browse",
+      "title": "The Food Safety and Standards Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2028",
+      "header": "Act: The Control of National Highways (Land and Traffic) Act, 2002 (2002) | India | Central | In Force Chapter III: PREVENTION OF UNAUTHORISED OCCUPATION OF HIGHWAY LAND AND THEIR REMOVAL | Section 26: Removal of unauthorised occupation",
+      "path": "laws/central/2002/ind-central-2028.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2028?view_type=browse",
+      "title": "The Control of National Highways (Land and Traffic) Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2031",
+      "header": "Act: The National Institute of Fashion Technology Act, 2006 (2006) | India | Central | In Force Chapter II: THE INSTITUTE | Section 24: Statutes",
+      "path": "laws/central/2006/ind-central-2031.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2031?view_type=browse",
+      "title": "The National Institute of Fashion Technology Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2032",
+      "header": "Act: The National Tax Tribunal Act, 2005 (2005) | India | Central | In Force Chapter IV: ## MISCELLANEOUS | Section 3: In section 27A, **—**",
+      "path": "laws/central/2005/ind-central-2032.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2032?view_type=browse",
+      "title": "The National Tax Tribunal Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2033",
+      "header": "Act: The Maintenance and Welfare of Parents and Senior Citizens Act, 2007 (2007) | India | Central | In Force Chapter II: ## MAINTAINANCE OF PARENTS AND SENIOT CITIZENS | Section 5: Application for maintenance",
+      "path": "laws/central/2007/ind-central-2033.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2033?view_type=browse",
+      "title": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2036",
+      "header": "Act: The Prevention of Money-Laundering Act, 2002 (2002) | India | Central | In Force Chapter V: SUMMONS, SEARCHES AND SEIZURES, ETC. | Section 19: Power to arrest",
+      "path": "laws/central/2002/ind-central-2036.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2036?view_type=browse",
+      "title": "The Prevention of Money-Laundering Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2037",
+      "header": "Act: The Assam Rifles Act, 2006 (2006) | India | Central | In Force Chapter V: PUNISHMENTS | Section 76: Provision for dependents of prisoner of war from remitted deductions** . **—** In the case of all pe",
+      "path": "laws/central/2006/ind-central-2037.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2037?view_type=browse",
+      "title": "The Assam Rifles Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2038",
+      "header": "Act: The State Emblem of India (Prohibition of Improper Use) Act, 2005 (2005) | India | Central | In Force Section 11: Power to make rules",
+      "path": "laws/central/2005/ind-central-2038.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2038?view_type=browse",
+      "title": "The State Emblem of India (Prohibition of Improper Use) Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2039",
+      "header": "Act: The Sashastra Seema Bal Act, 2007 (2007) | India | Central | In Force Chapter VII: FORCE COURTS | Section 85: Powers of a Petty Force Court.** -A Petty Force Court shall have the power to try any person subject",
+      "path": "laws/central/2007/ind-central-2039.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2039?view_type=browse",
+      "title": "The Sashastra Seema Bal Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2040",
+      "header": "Act: The Offshore Areas Mineral (Development and Regulation) Act, 2002 (2002) | India | Central | In Force Chapter II: GENERAL PROVISIONS FOR ACQUISITION OF OPERATING RIGHTS IN THE OFFSHORE AREAS | Section 10: Availability of areas for grant of permit, licence or lease.** —[5] [Within six months] fr",
+      "path": "laws/central/2002/ind-central-2040.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2040?view_type=browse",
+      "title": "The Offshore Areas Mineral (Development and Regulation) Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2042",
+      "header": "Act: The Special Economic Zones Act, 2005 (2005) | India | Central | In Force Chapter V: ## SINGLE WINDOW CLEARANCE | Section 15: Setting up of Unit",
+      "path": "laws/central/2005/ind-central-2042.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2042?view_type=browse",
+      "title": "The Special Economic Zones Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2043",
+      "header": "Act: The Carriage by Road Act, 2007 (2007) | India | Central | In Force Section 4: Application for grant or renewal of registration",
+      "path": "laws/central/2007/ind-central-2043.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2043?view_type=browse",
+      "title": "The Carriage by Road Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2045",
+      "header": "Act: The Disaster Management Act, 2005 (2005) | India | Central | In Force Chapter VII: NATIONAL INSTITUTEOF DISASTER MANAGEMENT | Section 43: Officers, employees, experts and consultants of National Institute.** —( _1_ ) The Central Governmen",
+      "path": "laws/central/2005/ind-central-2045.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2045?view_type=browse",
+      "title": "The Disaster Management Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2046",
+      "header": "Act: The Biological Diversity Act, 2002 (2002) | India | Central | In Force Chapter VI: STATE BIODIVERSITY BOARD | Section 28: Annual report of National Biodiversity Authority.** —The National Biodiversity Authority shall prepa",
+      "path": "laws/central/2002/ind-central-2046.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2046?view_type=browse",
+      "title": "The Biological Diversity Act, 2002"
+    },
+    {
+      "act_id": "IND_central_2047",
+      "header": "Act: The Uttaranchal (Alteration of Name) Act, 2006 (2006) | India | Central | In Force Section 1: 1st January, 2007, _vide_ notification No. GSR 779(E), dated 29th December, 2006, _see_ Gazette of I",
+      "path": "laws/central/2006/ind-central-2047.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2047?view_type=browse",
+      "title": "The Uttaranchal (Alteration of Name) Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2048",
+      "header": "Act: The Clinical Establishments (Registration and Regulation) Act, 2010 (2010) | India | Central | In Force Chapter IV: PROCEDURE FOR REGISTRATION | Section 32: Cancellation of registration.** —( _1_ ) If, at any time after any clinical establishment has been — registered, the authority is satisfie",
+      "path": "laws/central/2010/ind-central-2048.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2048?view_type=browse",
+      "title": "The Clinical Establishments (Registration and Regulation) Act, 2010"
+    },
+    {
+      "act_id": "IND_central_2049",
+      "header": "Act: The Sikkim University Act, 2006 (2006) | India | Central | In Force Section 41: Proceedings of authorities or bodies not invalidated by vacancies",
+      "path": "laws/central/2006/ind-central-2049.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2049?view_type=browse",
+      "title": "The Sikkim University Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2051",
+      "header": "Act: The Manipur University Act, 2005 (2005) | India | Central | In Force Section 19: Selection Committees",
+      "path": "laws/central/2005/ind-central-2051.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2051?view_type=browse",
+      "title": "The Manipur University Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2053",
+      "header": "Act: The Cigarettes and Other Tobacco Products (Prohibition of Advertisement and Regulation of Trade and Commerce, Production, Supply and Distribution) Act, 2003 (2003) | India | Central | In Force Section 20: Punishment for failure to give specified warning and nicotine and tar contents.** —( _1_ )",
+      "path": "laws/central/2003/ind-central-2053.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2053?view_type=browse",
+      "title": "The Cigarettes and Other Tobacco Products (Prohibition of Advertisement and Regulation of Trade and Commerce, Production, Supply and Distribution) Act, 2003"
+    },
+    {
+      "act_id": "IND_central_2054",
+      "header": "Act: The National Investigation Agency Act, 2008 (2008) | India | Central | In Force Chapter IV: ## SPECIAL COURTS | Section 22: Power of State Government to[1] [designate Court of Session as] Special Courts** . **—** ( _1_ ) The",
+      "path": "laws/central/2008/ind-central-2054.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2054?view_type=browse",
+      "title": "The National Investigation Agency Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2055",
+      "header": "Act: The Prohibition of Child Marriage Act, 2006 (2006) | India | Central | In Force Section 16: Child Marriage Prohibition Officers",
+      "path": "laws/central/2006/ind-central-2055.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2055?view_type=browse",
+      "title": "The Prohibition of Child Marriage Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2056",
+      "header": "Act: The Commissions for Protection of Child Rights Act, 2005 (2005) | India | Central | In Force Chapter VII: ## MISCELLANEOUS | Section 35: Power to Central Government to make rules",
+      "path": "laws/central/2005/ind-central-2056.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2056?view_type=browse",
+      "title": "The Commissions for Protection of Child Rights Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2057",
+      "header": "Act: The Credit Information Companies (Regulation) Act, 2005. (2005) | India | Central | In Force Chapter VIII: **==> picture [81 x 14] intentionally omitted <==** | Section 27: Power of Reserve Bank to specify maximum amount of fees**",
+      "path": "laws/central/2005/ind-central-2057.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2057?view_type=browse",
+      "title": "The Credit Information Companies (Regulation) Act, 2005."
+    },
+    {
+      "act_id": "IND_central_2058",
+      "header": "Act: The Electricity Act, 2003 (2003) | India | Central | In Force Section 151: Cognizance of offences",
+      "path": "laws/central/2003/ind-central-2058.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2058?view_type=browse",
+      "title": "The Electricity Act, 2003"
+    },
+    {
+      "act_id": "IND_central_20589",
+      "header": "Act: The Bharatiya Vayuyan Adhiniyam, 2024 (2024) | India | Central | In Force Chapter VIII: ## MISCELLANEOUS | Section 3: The Aircraft Act, 1934 has been amended several times to enhance safety, oversight and to meet requi",
+      "path": "laws/central/2024/ind-central-20589.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20589?view_type=browse",
+      "title": "The Bharatiya Vayuyan Adhiniyam, 2024"
+    },
+    {
+      "act_id": "IND_central_2059",
+      "header": "Act: The Government Securities Act, 2006 (2006) | India | Central | In Force Section 11: Issue of duplicate securities and of new securities on conversion, consolidation, sub-division, rene",
+      "path": "laws/central/2006/ind-central-2059.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2059?view_type=browse",
+      "title": "The Government Securities Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2060",
+      "header": "Act: The Gram Nyayalayas Act, 2008 (2008) | India | Central | In Force Chapter I: PRELIMINARY | Section 2: Definitions",
+      "path": "laws/central/2008/ind-central-2060.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2060?view_type=browse",
+      "title": "The Gram Nyayalayas Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2062",
+      "header": "Act: The Rajiv Gandhi Institute of Petroleum Technology Act, 2007 (2007) | India | Central | In Force Chapter 1: ## PRELIMINARY | Section 3: Definitions",
+      "path": "laws/central/2007/ind-central-2062.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2062?view_type=browse",
+      "title": "The Rajiv Gandhi Institute of Petroleum Technology Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2064",
+      "header": "Act: The Fiscal Responsibility and Budget Management Act, 2003 (2003) | India | Central | In Force Section 12: Application of other laws not barred.** —The provisions of this Act shall be in addition to, and not in derogation of, the provisions of any other law for the time being in force",
+      "path": "laws/central/2003/ind-central-2064.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2064?view_type=browse",
+      "title": "The Fiscal Responsibility and Budget Management Act, 2003"
+    },
+    {
+      "act_id": "IND_central_2066",
+      "header": "Act: The Cantonments Act, 2006 (2006) | India | Central | In Force Chapter IX: ## WATER-SUPPLY, DRAINAGE AND SEWAGE COLLECTION | Section 231: Works to be done by licensed plumber.** —( _1_ ) No person other than a licensed plumber shall execu",
+      "path": "laws/central/2006/ind-central-2066.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2066?view_type=browse",
+      "title": "The Cantonments Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2067",
+      "header": "Act: The Central Vigilance Commission Act, 2003 (2003) | India | Central | In Force Chapter V: ## MISCELLANEOUS | Section 21: Power to make regulations.** —( _1_ ) The Commission may, with the previous approval of the Central",
+      "path": "laws/central/2003/ind-central-2067.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2067?view_type=browse",
+      "title": "The Central Vigilance Commission Act, 2003"
+    },
+    {
+      "act_id": "IND_central_2068",
+      "header": "Act: The Coastal Aquaculture Authority Act, 2005 (2005) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 2: Definitions",
+      "path": "laws/central/2005/ind-central-2068.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2068?view_type=browse",
+      "title": "The Coastal Aquaculture Authority Act, 2005"
+    },
+    {
+      "act_id": "IND_central_2069",
+      "header": "Act: The Actuaries Act, 2006 (2006) | India | Central | In Force Chapter II: INSTITUTE OF ACTUARIES OF INDIA | Section 3: Incorporation of Institute** . **—** ( _1_ ) With effect from such date as the Central Government ma",
+      "path": "laws/central/2006/ind-central-2069.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2069?view_type=browse",
+      "title": "The Actuaries Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2070",
+      "header": "Act: The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006 (2006) | India | Central | In Force Chapter VI: ## MISCELLANEOUS | Section 10: Protection of action taken in good faith.** -( _1_ ) No suit, prosecution or other legal proceeding",
+      "path": "laws/central/2006/ind-central-2070.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2070?view_type=browse",
+      "title": "The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2072",
+      "header": "Act: The Tyre Corporation of India Limited (Disinvestment of Ownership) Act, 2007 (2007) | India | Central | In Force Section 3: Payment of consideration for disinvestment in the company",
+      "path": "laws/central/2007/ind-central-2072.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2072?view_type=browse",
+      "title": "The Tyre Corporation of India Limited (Disinvestment of Ownership) Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2075",
+      "header": "Act: The Pondicherry (Alteration of Name) Act, 2006 (2006) | India | Central | In Force Section 8: Power to adapt laws.** —( _1_ ) For the purpose of giving effect to the alteration of the name of th",
+      "path": "laws/central/2006/ind-central-2075.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2075?view_type=browse",
+      "title": "The Pondicherry (Alteration of Name) Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2076",
+      "header": "Act: The Sports Broadcasting Signals (Mandatory Sharing with PrasarBharati) Act, 2007 (2007) | India | Central | In Force Chapter I: PRELIMINARY | Section 2: Definitions",
+      "path": "laws/central/2007/ind-central-2076.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2076?view_type=browse",
+      "title": "The Sports Broadcasting Signals (Mandatory Sharing with PrasarBharati) Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2077",
+      "header": "Act: The Armed Forces Tribunal Act, 2007 (2007) | India | Central | In Force Chapter 1: PRELIMINARY | Section 2: Applicability of the Act",
+      "path": "laws/central/2007/ind-central-2077.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2077?view_type=browse",
+      "title": "The Armed Forces Tribunal Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2078",
+      "header": "Act: The English and Foreign Languages University Act, 2006 (2006) | India | Central | In Force Section 24: Terms and conditions of service and code of conduct of other employees",
+      "path": "laws/central/2006/ind-central-2078.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2078?view_type=browse",
+      "title": "The English and Foreign Languages University Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2079",
+      "header": "Act: The Protection of Children from Sexual Offences Act, 2012 (2012) | India | Central | In Force Chapter VII: SPECIAL COURTS | Section 30: Presumption of culpable mental state.** — **(** _1_ ) In any prosecution for any offence under this",
+      "path": "laws/central/2012/ind-central-2079.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2079?view_type=browse",
+      "title": "The Protection of Children from Sexual Offences Act, 2012"
+    },
+    {
+      "act_id": "IND_central_2080",
+      "header": "Act: The Central Universities Act, 2009 (2009) | India | Central | In Force Section 28: Power to make Ordinances. —** ( _1_ ) Subject to the provisions of this Act and the Statutes, the Ordinances may provide for all or any of the following matters, namely:-",
+      "path": "laws/central/2009/ind-central-2080.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2080?view_type=browse",
+      "title": "The Central Universities Act, 2009"
+    },
+    {
+      "act_id": "IND_central_2081",
+      "header": "Act: The Collection of Statistics Act, 2008 (2008) | India | Central | In Force Chapter III: DISCLOSURE OF INFORMATION IN CERTAIN CASES AND RESTRICTIONS OF THEIR USE | Section 10: Appropriate Government authorised to disclose certain information",
+      "path": "laws/central/2008/ind-central-2081.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2081?view_type=browse",
+      "title": "The Collection of Statistics Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2082",
+      "header": "Act: The Payment and Settlement Systems Act, 2007 (2007) | India | Central | In Force Chapter IV: REGULATION AND SUPERVISION BY THE RESERVE BANK | Section 10: Power to determine standards",
+      "path": "laws/central/2007/ind-central-2082.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2082?view_type=browse",
+      "title": "The Payment and Settlement Systems Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2083",
+      "header": "Act: The National Institutes of Technology, Science Education and Research Act, 2007 (2007) | India | Central | In Force Chapter IV: ## MISCELLANEOUS | Section 36: Power to remove difficulties**",
+      "path": "laws/central/2007/ind-central-2083.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2083?view_type=browse",
+      "title": "The National Institutes of Technology, Science Education and Research Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2084",
+      "header": "Act: The Civil Liability for Nuclear Damage Act, 2010 (2010) | India | Central | In Force Chapter III: CLAIMS COMMISSIONER | Section 11: Salary, allowances and other terms and conditions of service of Claims Commissioner.** -The salary a",
+      "path": "laws/central/2010/ind-central-2084.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2084?view_type=browse",
+      "title": "The Civil Liability for Nuclear Damage Act, 2010"
+    },
+    {
+      "act_id": "IND_central_2086",
+      "header": "Act: The Right of Children to Free and Compulsory Education Act, 2009 (2009) | India | Central | In Force Chapter IV: RESPONSIBILITIES OF SCHOOLS AND TEACHERS | Section 13: No capitation fee and screening procedure for admission",
+      "path": "laws/central/2009/ind-central-2086.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2086?view_type=browse",
+      "title": "The Right of Children to Free and Compulsory Education Act, 2009"
+    },
+    {
+      "act_id": "IND_central_2087",
+      "header": "Act: The Rajiv Gandhi University Act, 2006 (2006) | India | Central | In Force Section 37: Residence condition for membership and office** . **—** Notwithstanding anything contained in the St",
+      "path": "laws/central/2006/ind-central-2087.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2087?view_type=browse",
+      "title": "The Rajiv Gandhi University Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2088",
+      "header": "Act: The National Rural Employment Guarantee (Extension to Jammu and Kashmir) Act, 2007 (2007) | India | Central | In Force Section 1: 6th June, 2007, _vide_ notification no. S.O. 943(E), dated 4th June, 2007, _see_ Gazette of India, E",
+      "path": "laws/central/2007/ind-central-2088.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2088?view_type=browse",
+      "title": "The National Rural Employment Guarantee (Extension to Jammu and Kashmir) Act, 2007"
+    },
+    {
+      "act_id": "IND_central_2089",
+      "header": "Act: The Jawaharlal Institute of Post-Graduate Medical Education and Research, Puducherry, Act, 2008 (2008) | India | Central | In Force Section 19: Annual report",
+      "path": "laws/central/2008/ind-central-2089.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2089?view_type=browse",
+      "title": "The Jawaharlal Institute of Post-Graduate Medical Education and Research, Puducherry, Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2090",
+      "header": "Act: The Airports Economic Regulatory Authority of India Act, 2008 (2008) | India | Central | In Force Chapter I: PRELIMINARY | Section 2: 1st January, 2009 (except Chapters III and IV), _vide_ notification No. S.O. 894(E), dated 30th December, 2008, _see_ Gazette of India, Extraordinary, Part II, s",
+      "path": "laws/central/2008/ind-central-2090.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2090?view_type=browse",
+      "title": "The Airports Economic Regulatory Authority of India Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2091",
+      "header": "Act: The Central Educational Institutions (Reservation in Admission) Act, 2006 (2006) | India | Central | In Force Section 2: Definitions",
+      "path": "laws/central/2006/ind-central-2091.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2091?view_type=browse",
+      "title": "The Central Educational Institutions (Reservation in Admission) Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2092",
+      "header": "Act: The National Jute Board Act, 2008 (2008) | India | Central | In Force Chapter VI: ## FINANCE, ACCOUNTS AND AUDIT | Section 18: Laying of annual and auditor's report before Parliament",
+      "path": "laws/central/2008/ind-central-2092.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2092?view_type=browse",
+      "title": "The National Jute Board Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2093",
+      "header": "Act: The Indian Maritime University Act, 2008 (2008) | India | Central | In Force Section 4: Pro-Vice-Chancellor",
+      "path": "laws/central/2008/ind-central-2093.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2093?view_type=browse",
+      "title": "The Indian Maritime University Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2094",
+      "header": "Act: The Tripura University Act, 2006 (2006) | India | Central | In Force Section 2: The Vice-Chancellor",
+      "path": "laws/central/2006/ind-central-2094.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2094?view_type=browse",
+      "title": "The Tripura University Act, 2006"
+    },
+    {
+      "act_id": "IND_central_2095",
+      "header": "Act: The South Asian University Act, 2008 (2008) | India | Central | In Force Section 20: Statutes",
+      "path": "laws/central/2008/ind-central-2095.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2095?view_type=browse",
+      "title": "The South Asian University Act, 2008"
+    },
+    {
+      "act_id": "IND_central_2101",
+      "header": "Act: The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009 (2009) | India | Central | In Force Chapter II: CONTROL OF SCHEDULED DISEASES | Section 15: Inspection and detention of animals at Check Posts and Quarantine Camps** . **—** ( _1_ ) Every pers",
+      "path": "laws/central/2009/ind-central-2101.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2101?view_type=browse",
+      "title": "The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009"
+    },
+    {
+      "act_id": "IND_central_2102",
+      "header": "Act: The Legal Metrology Act, 2009 (2009) | India | Central | In Force Chapter V: OFFENCES AND PENALTIES | Section 28: Penalty for making any transaction, deal or contract in contravention of the prescribed standards",
+      "path": "laws/central/2009/ind-central-2102.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2102?view_type=browse",
+      "title": "The Legal Metrology Act, 2009"
+    },
+    {
+      "act_id": "IND_central_2103",
+      "header": "Act: The National Institute of Mental Health and Neuro-Sciences, Bangalore Act, 2012 (2012) | India | Central | In Force Section 28: Returns and information**",
+      "path": "laws/central/2012/ind-central-2103.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2103?view_type=browse",
+      "title": "The National Institute of Mental Health and Neuro-Sciences, Bangalore Act, 2012"
+    },
+    {
+      "act_id": "IND_central_21048",
+      "header": "Act: The Mussalman Wakf (Repeal) Act, 2025 (2025) | India | Central | In Force Section 1: 9th day of April, 2025, vide notification No. S.O. 1676 (E), dated 9th day of April, 2025, see Gazette of India, Extraordinary, Part II, sec. 3 (ii)",
+      "path": "laws/central/2025/ind-central-21048.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21048?view_type=browse",
+      "title": "The Mussalman Wakf (Repeal) Act, 2025"
+    },
+    {
+      "act_id": "IND_central_21049",
+      "header": "Act: The &quot;Tribhuvan&quot; Sahkari University Act, 2025 (2025) | India | Central | In Force Chapter VII: ## MISCELLANEOUS | Section 10: The University shall also leverage existing mass e-learning platforms like SWAYAM. The University sh",
+      "path": "laws/central/2025/ind-central-21049.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21049?view_type=browse",
+      "title": "The &quot;Tribhuvan&quot; Sahkari University Act, 2025"
+    },
+    {
+      "act_id": "IND_central_2105",
+      "header": "Act: The Land Ports Authority of India Act, 2010 (2010) | India | Central | In Force Chapter V: **==> picture [149 x 13] intentionally omitted <==** | Section 21: Fund of Authority and its investment",
+      "path": "laws/central/2010/ind-central-2105.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2105?view_type=browse",
+      "title": "The Land Ports Authority of India Act, 2010"
+    },
+    {
+      "act_id": "IND_central_2108",
+      "header": "Act: The Orissa (Alteration of Name) Act, 2011 (2011) | India | Central | In Force Section 6: Amendment of First Schedule to the Constitution**",
+      "path": "laws/central/2011/ind-central-2108.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2108?view_type=browse",
+      "title": "The Orissa (Alteration of Name) Act, 2011"
+    },
+    {
+      "act_id": "IND_central_2109",
+      "header": "Act: The Nalanda University Act, 2010 (2010) | India | Central | In Force Section 12: Visitor",
+      "path": "laws/central/2010/ind-central-2109.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2109?view_type=browse",
+      "title": "The Nalanda University Act, 2010"
+    },
+    {
+      "act_id": "IND_central_2110",
+      "header": "Act: The Academy of Scientific and Innovative Research Act, 2011 (2011) | India | Central | In Force Section 18: Senate**",
+      "path": "laws/central/2011/ind-central-2110.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2110?view_type=browse",
+      "title": "The Academy of Scientific and Innovative Research Act, 2011"
+    },
+    {
+      "act_id": "IND_central_2111",
+      "header": "Act: The Rajiv Gandhi National Institute of Youth Development Act, 2012 (2012) | India | Central | In Force Chapter II: RAJIV GANDHI NATIONAL INSTITUTE OF YOUTH DEVELOPMENT | Section 5: Effect of establishment of Institute**",
+      "path": "laws/central/2012/ind-central-2111.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2111?view_type=browse",
+      "title": "The Rajiv Gandhi National Institute of Youth Development Act, 2012"
+    },
+    {
+      "act_id": "IND_central_2112",
+      "header": "Act: The Coinage Act, 2011 (2011) | India | Central | In Force Chapter V: OFFENCES AND PENALTIES | Section 22: Protection of action taken in good faith**",
+      "path": "laws/central/2011/ind-central-2112.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2112?view_type=browse",
+      "title": "The Coinage Act, 2011"
+    },
+    {
+      "act_id": "IND_central_2113",
+      "header": "Act: The National Food Security Act, 2013 (2013) | India | Central | In Force Chapter VI: WOMEN EMPOWERMENT | Section 13: Women of eighteen years of age or above to be head of household for purpose of issue of ration cards",
+      "path": "laws/central/2013/ind-central-2113.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2113?view_type=browse",
+      "title": "The National Food Security Act, 2013"
+    },
+    {
+      "act_id": "IND_central_21133",
+      "header": "Act: The Protection of Interests in Aircraft Objects Act, 2025 (2025) | India | Central | In Force Chapter XIV: FINAL PROVISIONS | Section 3: [ _See_ clause ( _m_ ) of sub-section ( _1_ ) of section 2]",
+      "path": "laws/central/2025/ind-central-21133.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21133?view_type=browse",
+      "title": "The Protection of Interests in Aircraft Objects Act, 2025"
+    },
+    {
+      "act_id": "IND_central_2115",
+      "header": "Act: The National Capital Territory of Delhi Laws (Special Provisions) Second Act, 2011 (2011) | India | Central | In Force Section 6: Validation of acts done or omitted to be done, etc., during 1st January, 2012 up to the date of enactment of this Act",
+      "path": "laws/central/2011/ind-central-2115.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2115?view_type=browse",
+      "title": "The National Capital Territory of Delhi Laws (Special Provisions) Second Act, 2011"
+    },
+    {
+      "act_id": "IND_central_2116",
+      "header": "Act: The Factoring Regulation Act, 2011 (2011) | India | Central | In Force Chapter VII: ## MISCELLANEOUS | Section 26: Provisions of this Act to override other laws.** —The provisions of this Act shall have effect, notw",
+      "path": "laws/central/2011/ind-central-2116.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2116?view_type=browse",
+      "title": "The Factoring Regulation Act, 2011"
+    },
+    {
+      "act_id": "IND_central_2117",
+      "header": "Act: The Pension Fund Regulatory and Development Authority Act, 2013 (2013) | India | Central | In Force Chapter VIII: PENALTIES AND ADJUDICATION | Section 33: Power to grant immunity.** —( _1_ ) The Central Government may, on the recommendation by the Authori",
+      "path": "laws/central/2013/ind-central-2117.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2117?view_type=browse",
+      "title": "The Pension Fund Regulatory and Development Authority Act, 2013"
+    },
+    {
+      "act_id": "IND_central_2119",
+      "header": "Act: The Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013 (2013) | India | Central | In Force Chapter VI: PROCEDURE FOR TRIAL | Section 22: Offence to be cognizable and non-bailable**",
+      "path": "laws/central/2013/ind-central-2119.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2119?view_type=browse",
+      "title": "The Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013"
+    },
+    {
+      "act_id": "IND_central_2120",
+      "header": "Act: The Rajiv Gandhi National Aviation University Act, 2013 (2013) | India | Central | In Force Section 14: The Registrar**",
+      "path": "laws/central/2013/ind-central-2120.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2120?view_type=browse",
+      "title": "The Rajiv Gandhi National Aviation University Act, 2013"
+    },
+    {
+      "act_id": "IND_central_2121",
+      "header": "Act: The Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013 (2013) | India | Central | In Force Chapter X: ## PAYMENT | Section 78: Investment of money deposited in respect of lands belonging to person incompetent to alienate.** -(",
+      "path": "laws/central/2013/ind-central-2121.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2121?view_type=browse",
+      "title": "The Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013"
+    },
+    {
+      "act_id": "IND_central_2122",
+      "header": "Act: The Lokpal and Lokayuktas Act, 2013 (2013) | India | Central | In Force Chapter XI: ## ASSESSMENT OF LOSS AND RECOVERY THEREOF BY SPECIAL COURT | Section 39: Assessment of loss and recovery thereof by Special Court.** —If any public servant is convicted of a",
+      "path": "laws/central/2013/ind-central-2122.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2122?view_type=browse",
+      "title": "The Lokpal and Lokayuktas Act, 2013"
+    },
+    {
+      "act_id": "IND_central_2123",
+      "header": "Act: The Andhra Pradesh Reorganisation Act, 2014 (2014) | India | Central | In Force Section 3: For Schedule III, the following shall be substituted, namely:--",
+      "path": "laws/central/2014/ind-central-2123.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2123?view_type=browse",
+      "title": "The Andhra Pradesh Reorganisation Act, 2014"
+    },
+    {
+      "act_id": "IND_central_2124",
+      "header": "Act: The Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014 (2014) | India | Central | In Force Chapter IV: RELOCATION AND EVICTION OF STREET VENDORS | Section 18: Relocation or eviction of street vendors",
+      "path": "laws/central/2014/ind-central-2124.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2124?view_type=browse",
+      "title": "The Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014"
+    },
+    {
+      "act_id": "IND_central_2132",
+      "header": "Act: The National Institutes of Design Act, 2014 (2014) | India | Central | In Force Chapter II: THE INSTITUTE | Section 5: Effect of the incorporation of the Institute",
+      "path": "laws/central/2014/ind-central-2132.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2132?view_type=browse",
+      "title": "The National Institutes of Design Act, 2014"
+    },
+    {
+      "act_id": "IND_central_2135",
+      "header": "Act: The Indian Institutes of Information Technology Act, 2014 (2014) | India | Central | In Force Chapter III: AUTHORITIES OF CENTRALLY FUNDED INDIAN INSTITUTEOF INFORMATION TECHNOLOGY | Section 17: Powers and functions of Senate.** —( _1_ ) Subject to the provisions of this Act, the Senate shall b",
+      "path": "laws/central/2014/ind-central-2135.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2135?view_type=browse",
+      "title": "The Indian Institutes of Information Technology Act, 2014"
+    },
+    {
+      "act_id": "IND_central_2138",
+      "header": "Act: The School of Planning and Architecture Act, 2014 (2014) | India | Central | In Force Chapter IV: ## ACCOUNTS AND AUDIT | Section 26: Pension and provident fund.** —( _1_ ) Every School may constitute for the benefit of its employees",
+      "path": "laws/central/2014/ind-central-2138.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2138?view_type=browse",
+      "title": "The School of Planning and Architecture Act, 2014"
+    },
+    {
+      "act_id": "IND_central_21395",
+      "header": "Act: The Boilers Act, 2025 (2025) | India | Central | In Force Chapter V: OFFENCES AND PENALTIES | Section 27: Minor penalties**",
+      "path": "laws/central/2025/ind-central-21395.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21395?view_type=browse",
+      "title": "The Boilers Act, 2025"
+    },
+    {
+      "act_id": "IND_central_2142",
+      "header": "Act: The National Judicial Appointments Commission Act, 2014 (2014) | India | Central | In Force Section 12: Power to make regulations",
+      "path": "laws/central/2014/ind-central-2142.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2142?view_type=browse",
+      "title": "The National Judicial Appointments Commission Act, 2014"
+    },
+    {
+      "act_id": "IND_central_2146",
+      "header": "Act: The Coal Mines (Special Provisions) Act, 2015 (2015) | India | Central | In Force Chapter VI: MISCELLANEOUS | Section 3: Amendment of section 34",
+      "path": "laws/central/2015/ind-central-2146.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2146?view_type=browse",
+      "title": "The Coal Mines (Special Provisions) Act, 2015"
+    },
+    {
+      "act_id": "IND_central_2147",
+      "header": "Act: The Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015 (2015) | India | Central | In Force Chapter III: ## TAX MANAGEMENT | Section 27: Amendment of assessment on appeal.** —Where as a result of an appeal under section 15 or section 18,",
+      "path": "laws/central/2015/ind-central-2147.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2147?view_type=browse",
+      "title": "The Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015"
+    },
+    {
+      "act_id": "IND_central_2148",
+      "header": "Act: The Juvenile Justice (Care and Protection of Children) Act, 2015. (2015) | India | Central | In Force Chapter IX: ## OTHER OFFENCES AGAINST CHILDREN | Section 81: Sale and procurement of children for any purpose",
+      "path": "laws/central/2015/ind-central-2148.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2148?view_type=browse",
+      "title": "The Juvenile Justice (Care and Protection of Children) Act, 2015."
+    },
+    {
+      "act_id": "IND_central_2149",
+      "header": "Act: The Anti-Hijacking Act, 2016. (2016) | India | Central | In Force Chapter III: ## MISCELLANEOUS | Section 18: Powers of investigating officers to seize or attach property.** --( _1_ ) Where any officer, referre",
+      "path": "laws/central/2016/ind-central-2149.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2149?view_type=browse",
+      "title": "The Anti-Hijacking Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2150",
+      "header": "Act: The Dr. Rajendra Prasad Central Agricultural University Act, 2016. (2016) | India | Central | In Force Section 41: Mode of proof of University records.** —A copy of any receipt, application, notice, order, proceedin",
+      "path": "laws/central/2016/ind-central-2150.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2150?view_type=browse",
+      "title": "The Dr. Rajendra Prasad Central Agricultural University Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2151",
+      "header": "Act: The Compensatory Afforestation Fund Act, 2016. (2016) | India | Central | In Force Chapter V: FINANCE, ACCOUNTS, AUDIT AND ANNUAL REPORT | Section 27: Accounts and audit of State Authority.** —( _1_ ) Each State Authority shall maintain proper account",
+      "path": "laws/central/2016/ind-central-2151.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2151?view_type=browse",
+      "title": "The Compensatory Afforestation Fund Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2153",
+      "header": "Act: The Regional Centre for Biotechnology Act, 2016. (2016) | India | Central | In Force Section 32: Annual accounts",
+      "path": "laws/central/2016/ind-central-2153.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2153?view_type=browse",
+      "title": "The Regional Centre for Biotechnology Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2154",
+      "header": "Act: The Insolvency and Bankruptcy Code, 2016. (2016) | India | Central | In Force Chapter I: THE INSOLVENCY AND BANKRUPTCY BOARD OF INDIA | Section 194: Vacancies, etc., not to invalidate proceedings of Board, Officers and employees of Board**",
+      "path": "laws/central/2016/ind-central-2154.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2154?view_type=browse",
+      "title": "The Insolvency and Bankruptcy Code, 2016."
+    },
+    {
+      "act_id": "IND_central_2155",
+      "header": "Act: The Rights of Persons with Disabilities Act, 2016. (2016) | India | Central | In Force Chapter XVII: ## MISCELLANEOUS | Section 5: Multiple Disabilities (more than one of the above specified disabilities) including deaf blindness w",
+      "path": "laws/central/2016/ind-central-2155.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2155?view_type=browse",
+      "title": "The Rights of Persons with Disabilities Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2156",
+      "header": "Act: The Commercial Courts Act, 2015 (2015) | India | Central | In Force Chapter VII: ## MISCELLANEOUS | Section 8: I say that I am aware that for any false statement or concealment, I shall be liable for action taken against me under the law for the time being in force",
+      "path": "laws/central/2015/ind-central-2156.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2156?view_type=browse",
+      "title": "The Commercial Courts Act, 2015"
+    },
+    {
+      "act_id": "IND_central_2157",
+      "header": "Act: The Bureau of Indian Standards Act, 2016. (2016) | India | Central | In Force Chapter V: ## MISCELLANEOUS | Section 38: Power to make rules",
+      "path": "laws/central/2016/ind-central-2157.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2157?view_type=browse",
+      "title": "The Bureau of Indian Standards Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2158",
+      "header": "Act: The Real Estate (Regulation and Development) Act, 2016. (2016) | India | Central | In Force Chapter IX: FINANCE, ACCOUNTS, AUDITS AND REPORTS | Section 78: Annual report**",
+      "path": "laws/central/2016/ind-central-2158.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2158?view_type=browse",
+      "title": "The Real Estate (Regulation and Development) Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2159",
+      "header": "Act: The National Waterways Act, 2016. (2016) | India | Central | In Force Section 111: National Waterway 111",
+      "path": "laws/central/2016/ind-central-2159.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2159?view_type=browse",
+      "title": "The National Waterways Act, 2016."
+    },
+    {
+      "act_id": "IND_central_2160",
+      "header": "Act: The Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016. (2016) | India | Central | In Force Chapter IV: ## UNIQUE IDENTIFICATION AUTHORITYOF INIDA | Section 15: Removal of Chairperson and Members",
+      "path": "laws/central/2016/ind-central-2160.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2160?view_type=browse",
+      "title": "The Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016."
+    },
+    {
+      "act_id": "IND_central_21917",
+      "header": "Act: The Carriage of Goods by Sea  Act, 2025 (2025) | India | Central | In Force Section 6: Modification of Article VI of applicable rules in relation to goods carried in sailing ships and by specified routes",
+      "path": "laws/central/2025/ind-central-21917.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21917?view_type=browse",
+      "title": "The Carriage of Goods by Sea  Act, 2025"
+    },
+    {
+      "act_id": "IND_central_21918",
+      "header": "Act: The Immigration and Foreigners Act, 2025 (2025) | India | Central | In Force Chapter III: MATTERS RELATED TO FOREIGNERS | Section 9: Obligation of Universities and Educational Institutions.** —Every University and Educational Institu",
+      "path": "laws/central/2025/ind-central-21918.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21918?view_type=browse",
+      "title": "The Immigration and Foreigners Act, 2025"
+    },
+    {
+      "act_id": "IND_central_21919",
+      "header": "Act: The Bills of Lading Act, 2025 (2025) | India | Central | In Force Section 1: 10th day of September, 2025, vide notification No. S.O. 4083 (E), dated 8th September, 2025, see Gazette of India, Extraordinary, Part II, s. 3 ( _ii_ )",
+      "path": "laws/central/2025/ind-central-21919.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/21919?view_type=browse",
+      "title": "The Bills of Lading Act, 2025"
+    },
+    {
+      "act_id": "IND_central_22040",
+      "header": "Act: The Industrial Relations Code, 2020 (2020) | India | Central | In Force Chapter XIV: MISCELLANEOUS | Section 1: Classification of workers, whether permanent, temporary, apprentices, probationers, _badlis_ or fixed term employment",
+      "path": "laws/central/2020/ind-central-22040.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/22040?view_type=browse",
+      "title": "The Industrial Relations Code, 2020"
+    },
+    {
+      "act_id": "IND_central_22041",
+      "header": "Act: The Occupational Safety, Health and Working Conditions Code, 2020 (2020) | India | Central | In Force Chapter IV: ## OCCUPATIONAL SAFETY AND HEALTH | Section 17: State Occupational Safety and Health Advisory Board.** —( _1_ ) The State Government shall constitut",
+      "path": "laws/central/2020/ind-central-22041.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/22041?view_type=browse",
+      "title": "The Occupational Safety, Health and Working Conditions Code, 2020"
+    },
+    {
+      "act_id": "IND_central_22045",
+      "header": "Act: The National Sports Governance Act, 2025 (2025) | India | Central | In Force Chapter XI: ## MISCELLANEOUS | Section 2: The National Sports Development Code of India, 2011 established good governance practices for sports",
+      "path": "laws/central/2025/ind-central-22045.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/22045?view_type=browse",
+      "title": "The National Sports Governance Act, 2025"
+    },
+    {
+      "act_id": "IND_central_22046",
+      "header": "Act: The Repealing and Amending Act, 2025 (2025) | India | Central | In Force Section 3: Amendment of certain enactments** . **—** The enactments specified in the Second Schedule are hereby amended to the extent and in the manner mentioned in the fourth column thereof",
+      "path": "laws/central/2025/ind-central-22046.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/22046?view_type=browse",
+      "title": "The Repealing and Amending Act, 2025"
+    },
+    {
+      "act_id": "IND_central_22086",
+      "header": "Act: The Health Security Se National Security  Cess Act, 2025 (2025) | India | Central | In Force Chapter I: ## PRELIMINARY | Section 1: 1st day of February, 2026, vide notification No. S.O. 6153 (E), dated 31st December, 2025, see Gazette of India, Extraordinary, Part II, sec. 3 (ii)",
+      "path": "laws/central/2025/ind-central-22086.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/22086?view_type=browse",
+      "title": "The Health Security Se National Security  Cess Act, 2025"
+    },
+    {
+      "act_id": "IND_central_2244",
+      "header": "Act: The Specified Bank Notes (Cessation of Liabilities) Act, 2017 (2017) | India | Central | In Force Section 12: Power to remove difficulties** _**.** —_ ( _1_ ) If any difficulty arises in giving effect to the pr",
+      "path": "laws/central/2017/ind-central-2244.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2244?view_type=browse",
+      "title": "The Specified Bank Notes (Cessation of Liabilities) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2245",
+      "header": "Act: The Indian Institutes of Information Technology (Public-private Partnership) Act, 2017 (2017) | India | Central | In Force Chapter III: AUTHORITIES OF INDIAN INSTITUTES OF INFORMATION TECHNOLOGY ESTABLISHED IN PUBLIC-PRIVATE PARTNERSHIP | Section 14: Board of Governors**",
+      "path": "laws/central/2017/ind-central-2245.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2245?view_type=browse",
+      "title": "The Indian Institutes of Information Technology (Public-private Partnership) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2246",
+      "header": "Act: The Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017 (2017) | India | Central | In Force Section 1: Short title and commencement.** —( _1_ ) This Act may be called the Central Goods and Services Tax",
+      "path": "laws/central/2017/ind-central-2246.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2246?view_type=browse",
+      "title": "The Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2248",
+      "header": "Act: The Indian Institute of Management Act, 2017 (2017) | India | Central | In Force Chapter VI: MISCELLANEOUS | Section 35: Power to make regulations**",
+      "path": "laws/central/2017/ind-central-2248.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2248?view_type=browse",
+      "title": "The Indian Institute of Management Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2249",
+      "header": "Act: The Mental Healthcare Act, 2017 (2017) | India | Central | In Force Chapter XVI: ## MISCELLANEOUS | Section 121: Power of Central Government and State Governments to make rules.** —( _1_ ) The Central Government may, by notification, make rules for carrying out the provisions of this Act",
+      "path": "laws/central/2017/ind-central-2249.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2249?view_type=browse",
+      "title": "The Mental Healthcare Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2251",
+      "header": "Act: The Integrated Goods and Services Tax Act, 2017 (2017) | India | Central | In Force Chapter VIII: ## APPORTIONMENT OF TAX AND SETTLEMENT OF FUNDS | Section 17: Apportionment of tax and settlement of funds**",
+      "path": "laws/central/2017/ind-central-2251.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2251?view_type=browse",
+      "title": "The Integrated Goods and Services Tax Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2252",
+      "header": "Act: The Union Territory Goods and Services Tax Act, 2017 (2017) | India | Central | In Force Chapter VIII: TRANSITIONAL PROVISIONS | Section 20: Miscellaneous transitional provisions.** —( _1_ ) Where any goods on which tax, if any, had been pai",
+      "path": "laws/central/2017/ind-central-2252.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2252?view_type=browse",
+      "title": "The Union Territory Goods and Services Tax Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2253",
+      "header": "Act: The Goods and Services Tax (Compensation to States) Act, 2017 (2017) | India | Central | In Force Section 4: The Bill seeks to achieve the above objectives",
+      "path": "laws/central/2017/ind-central-2253.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2253?view_type=browse",
+      "title": "The Goods and Services Tax (Compensation to States) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2254",
+      "header": "Act: The Human Immunodeficiency Virus and Acquired Immune Deficiency Syndrome (Prevention and Control) Act, 2017 (2017) | India | Central | In Force Chapter V: OBLIGATION OF ESTABLISHMENTS | Section 11: Confidentiality of data",
+      "path": "laws/central/2017/ind-central-2254.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2254?view_type=browse",
+      "title": "The Human Immunodeficiency Virus and Acquired Immune Deficiency Syndrome (Prevention and Control) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2255",
+      "header": "Act: The Footwear Design and Development Institute Act, 2017 (2017) | India | Central | In Force Chapter III: MISCELLANEOUS | Section 31: Act and proceedings not to be invalidated by vacancies.** —No act of the Institute or Governing Coun",
+      "path": "laws/central/2017/ind-central-2255.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2255?view_type=browse",
+      "title": "The Footwear Design and Development Institute Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2256",
+      "header": "Act: The Admiralty (Jurisdiction and Settlement of Maritime Claims) Act, 2017 (2017) | India | Central | In Force Chapter II: ADMIRALTY JURISDICTION AND MARITIME CLAIMS | Section 11: Protection of owner, demise charterer, manager or operator or crew of vessel arrested",
+      "path": "laws/central/2017/ind-central-2256.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2256?view_type=browse",
+      "title": "The Admiralty (Jurisdiction and Settlement of Maritime Claims) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2349",
+      "header": "Act: The Indian Easements Act, 1882 (Act 05 of 1882) | India | Central | In Force Chapter IV: ## THE DISTURBANCE OF EASEMENTS | Section 34: When cause of action arises for removal of support.** —The removal of the means of support to which",
+      "path": "laws/central/1882/ind-central-2349.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2349?view_type=browse",
+      "title": "The Indian Easements Act, 1882"
+    },
+    {
+      "act_id": "IND_central_2432",
+      "header": "Act: The Repealing and Amending Act, 2017 (2017) | India | Central | In Force Section 3: Amendment of certain enactments",
+      "path": "laws/central/2017/ind-central-2432.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2432?view_type=browse",
+      "title": "The Repealing and Amending Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2433",
+      "header": "Act: The Indian Institute of Petroleum and Energy Act, 2017 (2017) | India | Central | In Force Section 39: Grant of degrees, etc., by Institute.** —Notwithstanding anything in the University Grants Commissio",
+      "path": "laws/central/2017/ind-central-2433.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2433?view_type=browse",
+      "title": "The Indian Institute of Petroleum and Energy Act, 2017"
+    },
+    {
+      "act_id": "IND_central_2434",
+      "header": "Act: The Repealing and Amending (Second) Act, 2017 (2017) | India | Central | In Force Section 4: Savings**",
+      "path": "laws/central/2017/ind-central-2434.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/2434?view_type=browse",
+      "title": "The Repealing and Amending (Second) Act, 2017"
+    },
+    {
+      "act_id": "IND_central_4036",
+      "header": "Act: The National Commission for Backward Classes (Repeal) Act, 2018 (2018) | India | Central | In Force Section 1: 15[th] August, 2018, _vide_ notification No. S.O. 3988(E), dated 14[th] August, 2018, _see_ Gazette",
+      "path": "laws/central/2018/ind-central-4036.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/4036?view_type=browse",
+      "title": "The National Commission for Backward Classes (Repeal) Act, 2018"
+    },
+    {
+      "act_id": "IND_central_4037",
+      "header": "Act: The National Sports University Act, 2018 (2018) | India | Central | In Force Section 25: Honorary degrees**",
+      "path": "laws/central/2018/ind-central-4037.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/4037?view_type=browse",
+      "title": "The National Sports University Act, 2018"
+    },
+    {
+      "act_id": "IND_state_12147",
+      "header": "",
+      "path": "laws/bihar/2018/ind-bihar-12147.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12147?view_type=browse",
+      "title": "The Dowry Prohibition (Bihar Amendment) (Repeal) Act, 2018"
+    },
+    {
+      "act_id": "IND_state_12150",
+      "header": "",
+      "path": "laws/bihar/2019/ind-bihar-12150.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12150?view_type=browse",
+      "title": "The BIHAR APPROPRIATION EXCESS EXPENDITURE ACT, 2019"
+    },
+    {
+      "act_id": "IND_state_12204",
+      "header": "",
+      "path": "laws/bihar/1954/ind-bihar-12204.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12204?view_type=browse",
+      "title": "The BIHAR BHOODAN YAGNA ACT, 1954"
+    },
+    {
+      "act_id": "IND_state_12217",
+      "header": "",
+      "path": "laws/bihar/1957/ind-bihar-12217.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12217?view_type=browse",
+      "title": "The BIHAR OFFICIAL LANGUAGE (AMENDMENT) ACT, 1957"
+    },
+    {
+      "act_id": "IND_state_12225",
+      "header": "",
+      "path": "laws/bihar/1981/ind-bihar-12225.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/12225?view_type=browse",
+      "title": "The Bihar Sugarcane (Regulation of Supply and Purchase) Act. 1981"
+    },
+    {
+      "act_id": "IND_state_13703",
+      "header": "",
+      "path": "laws/bihar/2019/ind-bihar-13703.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13703?view_type=browse",
+      "title": "The BIHAR ADHIKAYI WAYAY ACT 2019"
+    },
+    {
+      "act_id": "IND_state_13708",
+      "header": "Act: The BIHAR STATE HIGHER EDUCATION COUNCIL Act, 2018 (Act 1 of 2018) | India | State | In Force Section 19: Proceedings of Council not to be invalidated due to defect in the constitution of the council -** Th",
+      "path": "laws/bihar/2018/ind-bihar-13708.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/13708?view_type=browse",
+      "title": "The BIHAR STATE HIGHER EDUCATION COUNCIL Act, 2018"
+    },
+    {
+      "act_id": "IND_state_14923",
+      "header": "",
+      "path": "laws/bihar/2020/ind-bihar-14923.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/14923?view_type=browse",
+      "title": "The BIHAR APPROPRIATION (No.-2) ACT, 2020"
+    },
+    {
+      "act_id": "IND_state_14924",
+      "header": "",
+      "path": "laws/bihar/2020/ind-bihar-14924.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/14924?view_type=browse",
+      "title": "The Bihar Fiscal Responsibility and Budget Management (Amendment) ACT, 2020"
+    },
+    {
+      "act_id": "IND_state_16014",
+      "header": "",
+      "path": "laws/bihar/2020/ind-bihar-16014.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16014?view_type=browse",
+      "title": "The FACTORIES ( BIHAR AMENDMENT) ACT, 2020"
+    },
+    {
+      "act_id": "IND_state_16015",
+      "header": "",
+      "path": "laws/bihar/2020/ind-bihar-16015.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16015?view_type=browse",
+      "title": "The INDUSTRIAL DISPUTES (BIHAR AMENDMENT) ACT, 2020"
+    },
+    {
+      "act_id": "IND_state_16017",
+      "header": "",
+      "path": "laws/bihar/2020/ind-bihar-16017.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16017?view_type=browse",
+      "title": "The Bihar Fiscal Responsibility and Budget Management (Amendment) ACT, 2020"
+    },
+    {
+      "act_id": "IND_state_16020",
+      "header": "",
+      "path": "laws/bihar/2020/ind-bihar-16020.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/16020?view_type=browse",
+      "title": "The BIHAR MUNICIPAL (AMENDMENT) ACT, 2020"
+    },
+    {
+      "act_id": "IND_state_19727",
+      "header": "",
+      "path": "laws/bihar/2021/ind-bihar-19727.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19727?view_type=browse",
+      "title": "The BIHAR GOODS AND SERVICES TAX (AMENDMENT) ACT, 2021"
+    },
+    {
+      "act_id": "IND_state_19797",
+      "header": "Act: The Bihar Goods and Services Tax (Amendment) Act, 2020 (Act 7 of 2020) | India | State | In Force Section 2: Insertion of new section 168A in Act 12 of 2017",
+      "path": "laws/bihar/2020/ind-bihar-19797.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19797?view_type=browse",
+      "title": "The Bihar Goods and Services Tax (Amendment) Act, 2020"
+    },
+    {
+      "act_id": "IND_state_19798",
+      "header": "Act: The Bihar Goods and Services Tax (Second Amendment) Act, 2020 (Act 9 of 2020) | India | State | In Force Section 2: Amendment of section 2",
+      "path": "laws/bihar/2020/ind-bihar-19798.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19798?view_type=browse",
+      "title": "The Bihar Goods and Services Tax (Second Amendment) Act, 2020"
+    },
+    {
+      "act_id": "IND_state_19854",
+      "header": "Act: The Bihar State Minorities Commision Act | India | State | In Force Chapter I: 1. Short title, extent and commencement—(1) This Act may be called the Bihar State Minorities Commission Act, 1991.",
+      "path": "laws/bihar/2000/ind-bihar-19854.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19854?view_type=browse",
+      "title": "The Bihar State Minorities Commision Act"
+    },
+    {
+      "act_id": "IND_state_19856",
+      "header": "",
+      "path": "laws/bihar/2008/ind-bihar-19856.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19856?view_type=browse",
+      "title": "The Bihar State Election Authority Act, 2008"
+    },
+    {
+      "act_id": "IND_state_19949",
+      "header": "",
+      "path": "laws/bihar/1959/ind-bihar-19949.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/19949?view_type=browse",
+      "title": "The Arms Act 1959."
+    },
+    {
+      "act_id": "IND_state_20065",
+      "header": "",
+      "path": "laws/bihar/2000/ind-bihar-20065.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20065?view_type=browse",
+      "title": "The Enacted under ARTICLE 309 of THE INDIAN CONSTITUTION"
+    },
+    {
+      "act_id": "IND_state_20172",
+      "header": "Act: The Bihar Contingency fund  Act | India | State | In Force Section 2: The Contingency Fund of Bihar shall be held on behalf of the Governor of Bihar by the Secretary to the Government of Bihar, Finance Department",
+      "path": "laws/bihar/2000/ind-bihar-20172.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20172?view_type=browse",
+      "title": "The Bihar Contingency fund  Act"
+    },
+    {
+      "act_id": "IND_state_20173",
+      "header": "",
+      "path": "laws/bihar/2000/ind-bihar-20173.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20173?view_type=browse",
+      "title": "The Bihar Contingency Fund (Hindi)"
+    },
+    {
+      "act_id": "IND_state_20177",
+      "header": "Act: The Companies Act | India | State | In Force Section 4(2): (i)The Company is to be a private Company and accordingly:",
+      "path": "laws/bihar/2000/ind-bihar-20177.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20177?view_type=browse",
+      "title": "The Companies Act"
+    },
+    {
+      "act_id": "IND_state_20179",
+      "header": "",
+      "path": "laws/bihar/2023/ind-bihar-20179.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20179?view_type=browse",
+      "title": "The Bihar Ferryghat Settlement and Management Act, 2023"
+    },
+    {
+      "act_id": "IND_state_20181",
+      "header": "",
+      "path": "laws/bihar/2006/ind-bihar-20181.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20181?view_type=browse",
+      "title": "The Bihar Fiscal Responsibility and Budget Management Act, 2006 Hindi"
+    },
+    {
+      "act_id": "IND_state_20363",
+      "header": "",
+      "path": "laws/bihar/2000/ind-bihar-20363.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20363?view_type=browse",
+      "title": "The Handloom"
+    },
+    {
+      "act_id": "IND_state_20367",
+      "header": "",
+      "path": "laws/bihar/1923/ind-bihar-20367.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20367?view_type=browse",
+      "title": "The BOILERS ACT, 1923"
+    },
+    {
+      "act_id": "IND_state_20558",
+      "header": "Act: The Bihar Biofuel policy | India | State | In Force Section 12: T8 Y g 3 Rf § wird @Ff don 31 W, 2028 9@ @ @A",
+      "path": "laws/bihar/2000/ind-bihar-20558.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20558?view_type=browse",
+      "title": "The Bihar Biofuel policy"
+    },
+    {
+      "act_id": "IND_state_20559",
+      "header": "Act: The Bihar Ethonal Policy | India | State | In Force Section 8: ~** -;ftf('r -q ~ 00 cf; cnff 3Tcl- M \\Jll ~ 3T~€llfTJCI> ~ !'Ilctlli'!\"1 -;ftf('r, 2016 3T~ \"11~\"\"I",
+      "path": "laws/bihar/2000/ind-bihar-20559.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20559?view_type=browse",
+      "title": "The Bihar Ethonal Policy"
+    },
+    {
+      "act_id": "IND_state_20560",
+      "header": "",
+      "path": "laws/bihar/2015/ind-bihar-20560.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20560?view_type=browse",
+      "title": "The Industry Extenction Officer Cadre Manual 2015"
+    },
+    {
+      "act_id": "IND_state_20561",
+      "header": "Act: The Leather & Textile Policy | India | State | In Force Section 1: lrcq ${cn{[gRr ] v-q fr 4{e VcI[q,r3 ] d e}a[r} ] frisr o}[qif,Trf?.r -qrt=\\.}]",
+      "path": "laws/bihar/2000/ind-bihar-20561.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20561?view_type=browse",
+      "title": "The Leather & Textile Policy"
+    },
+    {
+      "act_id": "IND_state_20562",
+      "header": "Act: The MMUY | India | State | In Force Section 11: प्रस्ताव पर राज्य मंत्रिपरिषद द्वारा दिनांक 25.09.2023 की बैठक में मद संख्या 05 के रूप में स्वीकृति प्रदान की गयी है।",
+      "path": "laws/bihar/2000/ind-bihar-20562.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20562?view_type=browse",
+      "title": "The MMUY"
+    },
+    {
+      "act_id": "IND_state_20565",
+      "header": "",
+      "path": "laws/bihar/2014/ind-bihar-20565.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20565?view_type=browse",
+      "title": "The APPRENTICES (AMENDMENT) ACT, 2014"
+    },
+    {
+      "act_id": "IND_state_20566",
+      "header": "Act: The BIHAR MOLASSES (CONTROL) ACT, 1947 (Act 6 of 1947) | India | State | In Force Section 4: **Validation of collection of administrative charges** :- Notwithstanding any judgment, decree, or o",
+      "path": "laws/bihar/1947/ind-bihar-20566.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20566?view_type=browse",
+      "title": "The BIHAR MOLASSES (CONTROL) ACT, 1947"
+    },
+    {
+      "act_id": "IND_state_20569",
+      "header": "Act: The EMPLOYMENT EXCHANGES (COMPULSORY NOTIFICATION OF VACANCIES) | India | State | In Force Section 7: Penalties",
+      "path": "laws/bihar/2000/ind-bihar-20569.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20569?view_type=browse",
+      "title": "The EMPLOYMENT EXCHANGES (COMPULSORY NOTIFICATION OF VACANCIES)"
+    },
+    {
+      "act_id": "IND_state_20570",
+      "header": "Act: The bihar laghu udyami yojna | India | State | In Force Section 3: o Tt 7 onfdf U W TN uRaR 2| 39T anavgedr & e IRIRT & e e @ forw ves fa9y sifa g«rar s drfes g1 TRI9 gRARI § BH W BH U WG Bl ISR Bl A SUAET & WY |",
+      "path": "laws/bihar/2000/ind-bihar-20570.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20570?view_type=browse",
+      "title": "The bihar laghu udyami yojna"
+    },
+    {
+      "act_id": "IND_state_20575",
+      "header": "Act: The Bihar Logistic Policy | India | State | In Force Section 10: CCTV system for each unit for continuous monitoring with storage back-up of at-least 1 month",
+      "path": "laws/bihar/2000/ind-bihar-20575.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20575?view_type=browse",
+      "title": "The Bihar Logistic Policy"
+    },
+    {
+      "act_id": "IND_state_20579",
+      "header": "Act: The Bihar Udyog Seva sambhag | India | State | In Force Section 19: m|__mwar mmmw = wmhfirrrf'",
+      "path": "laws/bihar/2000/ind-bihar-20579.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/20579?view_type=browse",
+      "title": "The Bihar Udyog Seva sambhag"
+    },
+    {
+      "act_id": "IND_state_4694",
+      "header": "",
+      "path": "laws/bihar/2018/ind-bihar-4694.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/4694?view_type=browse",
+      "title": "The Bihar Prohibition and Excise (Amendment) Act, 2018"
+    },
+    {
+      "act_id": "IND_state_4695",
+      "header": "Act: The BIHAR FINANCE ACT 2018 (Act 11 of 2018) | India | State | In Force Section 9: Validation**",
+      "path": "laws/bihar/2018/ind-bihar-4695.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/4695?view_type=browse",
+      "title": "The BIHAR FINANCE ACT 2018"
+    },
+    {
+      "act_id": "IND_state_5005",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5005.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5005?view_type=browse",
+      "title": "The Bihar Special Security Group (Amendment) Act, 2017"
+    },
+    {
+      "act_id": "IND_state_5006",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5006.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5006?view_type=browse",
+      "title": "The BIHAR SPECIAL SURVEY AND SETTLEMENT (AMENDMENT) ACT, 2017"
+    },
+    {
+      "act_id": "IND_state_5011",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5011.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5011?view_type=browse",
+      "title": "The BIHAR TAXATION LAW (AMENDMENT AND VALIDATION) ACT, 2017"
+    },
+    {
+      "act_id": "IND_state_5023",
+      "header": "",
+      "path": "laws/bihar/2018/ind-bihar-5023.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5023?view_type=browse",
+      "title": "The BIHAR ELECTRICITY DUTY ACT, 2018"
+    },
+    {
+      "act_id": "IND_state_5507",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5507.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5507?view_type=browse",
+      "title": "The BIHAR STATE WATER AND SEWAGE BOARD (REPEAL) ACT, 2017"
+    },
+    {
+      "act_id": "IND_state_5798",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5798.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5798?view_type=browse",
+      "title": "The Bihar Agricultural and Rural Area Development Agency (Repeal) Act, 2017"
+    },
+    {
+      "act_id": "IND_state_5837",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5837.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5837?view_type=browse",
+      "title": "The BIHAR AGRICULTURE MARKET YARD LAND TRANSFER ACT, 2017"
+    },
+    {
+      "act_id": "IND_state_5840",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5840.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5840?view_type=browse",
+      "title": "The BIHAR MEDICAL (AMENDMENT) ACT, 2017"
+    },
+    {
+      "act_id": "IND_state_5845",
+      "header": "",
+      "path": "laws/bihar/2017/ind-bihar-5845.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5845?view_type=browse",
+      "title": "The Bihar Private University (Amendment) Act, 2017"
+    },
+    {
+      "act_id": "IND_state_5851",
+      "header": "Act: The Patna University (Amendment) Act, 2017 (Act 10 of 2017) | India | State | In Force Section 2: Amendment in Section-2 of Bihar Act, 24, 1976—** The main part of section 2 (r) of the Patna University Act, 1976 (Bihar Act 24, 1976) shall be substituted by the following:-",
+      "path": "laws/bihar/2017/ind-bihar-5851.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/5851?view_type=browse",
+      "title": "The Patna University (Amendment) Act, 2017"
+    },
+    {
+      "act_id": "IND_state_6022",
+      "header": "",
+      "path": "laws/bihar/2016/ind-bihar-6022.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6022?view_type=browse",
+      "title": "The Bihar Fiscal Responsibility and Budget Management(Amendment) Act, 2016"
+    },
+    {
+      "act_id": "IND_state_6025",
+      "header": "",
+      "path": "laws/bihar/2016/ind-bihar-6025.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6025?view_type=browse",
+      "title": "The Bihar Municipal (Amendment) Act, 2016"
+    },
+    {
+      "act_id": "IND_state_6026",
+      "header": "",
+      "path": "laws/bihar/2016/ind-bihar-6026.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6026?view_type=browse",
+      "title": "The Bihar Panchayat Raj (Amendment) Act, 2016"
+    },
+    {
+      "act_id": "IND_state_6032",
+      "header": "Act: The Bihar Excise (Amendment) Act, 2016 (Act 3 of 2016) | India | State | In Force Section 7(3): The amendment and substitution of the provisions under Chapter VIII, \"Offences and Penalties\" of the Bihar and Orissa Act II of 1915",
+      "path": "laws/bihar/2016/ind-bihar-6032.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6032?view_type=browse",
+      "title": "The Bihar Excise (Amendment) Act, 2016"
+    },
+    {
+      "act_id": "IND_state_6035",
+      "header": "",
+      "path": "laws/bihar/2016/ind-bihar-6035.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6035?view_type=browse",
+      "title": "The Bihar Police Sub-ordinate Services Commission Act, 2016"
+    },
+    {
+      "act_id": "IND_state_6036",
+      "header": "",
+      "path": "laws/bihar/2016/ind-bihar-6036.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6036?view_type=browse",
+      "title": "The BIHAR VALUE ADDED TAX ACT, 2016"
+    },
+    {
+      "act_id": "IND_state_6201",
+      "header": "",
+      "path": "laws/bihar/2015/ind-bihar-6201.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6201?view_type=browse",
+      "title": "The Aryabhatta Knowledge University (Amendment) Act, 2015"
+    },
+    {
+      "act_id": "IND_state_6204",
+      "header": "",
+      "path": "laws/bihar/2014/ind-bihar-6204.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6204?view_type=browse",
+      "title": "The Bihar Panchayat Raj (Amendment) Act, 2014"
+    },
+    {
+      "act_id": "IND_state_6205",
+      "header": "",
+      "path": "laws/bihar/2014/ind-bihar-6205.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6205?view_type=browse",
+      "title": "The Bihar Panchayat Raj (Amendment) Act, 2014"
+    },
+    {
+      "act_id": "IND_state_6206",
+      "header": "",
+      "path": "laws/bihar/2015/ind-bihar-6206.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6206?view_type=browse",
+      "title": "The Bihar Panchayat Raj (Amendment) Act, 2015"
+    },
+    {
+      "act_id": "IND_state_6211",
+      "header": "",
+      "path": "laws/bihar/2015/ind-bihar-6211.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6211?view_type=browse",
+      "title": "The Bihar State Universities (Amendment) Act, 2015"
+    },
+    {
+      "act_id": "IND_state_6283",
+      "header": "Act: The Bihar Combined Entrance Competitive Examination (Amendment) Act, 2013 (Act 8 of 2013) | India | State | In Force Section 1: **Short Title, Extent and Commencement",
+      "path": "laws/bihar/2013/ind-bihar-6283.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6283?view_type=browse",
+      "title": "The Bihar Combined Entrance Competitive Examination (Amendment) Act, 2013"
+    },
+    {
+      "act_id": "IND_state_6285",
+      "header": "",
+      "path": "laws/bihar/2013/ind-bihar-6285.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6285?view_type=browse",
+      "title": "The Bihar Private Universities Act, 2013"
+    },
+    {
+      "act_id": "IND_state_6292",
+      "header": "Act: The BIHAR STATE UNIVERSITIES (AMENDMENT) ACT, 2013 (Act 14 of 2013) | India | State | In Force Section 2: **Amendment of section 10 of Bihar Act, 23 of 1976**",
+      "path": "laws/bihar/2013/ind-bihar-6292.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/6292?view_type=browse",
+      "title": "The BIHAR STATE UNIVERSITIES (AMENDMENT) ACT, 2013"
+    },
+    {
+      "act_id": "IND_state_7721",
+      "header": "",
+      "path": "laws/bihar/2019/ind-bihar-7721.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/7721?view_type=browse",
+      "title": "The Bihar Elementary School Education Committee (Repeal) Act, 2019"
+    },
+    {
+      "act_id": "IND_state_7723",
+      "header": "",
+      "path": "laws/bihar/2019/ind-bihar-7723.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/7723?view_type=browse",
+      "title": "The Bihar Private Schools ( Fee Regulation) Act, 2019"
+    },
+    {
+      "act_id": "IND_state_7875",
+      "header": "",
+      "path": "laws/bihar/2012/ind-bihar-7875.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/7875?view_type=browse",
+      "title": "The Bihar Value Added Tax (Amendment) Act, 2012"
+    },
+    {
+      "act_id": "IND_state_7878",
+      "header": "",
+      "path": "laws/bihar/2011/ind-bihar-7878.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/7878?view_type=browse",
+      "title": "The BIHAR STAFF SELECTION COMMISSION (AMENDMENT) ACT, 2011"
+    },
+    {
+      "act_id": "IND_state_8225",
+      "header": "Act: The BIHAR CO-OPERATIVE SOCIETY (AMENDMENT) Act, 2009 (Act 4 of 2009) | India | State | In Force Section 1: _Short title, extent and commencement",
+      "path": "laws/bihar/2009/ind-bihar-8225.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/8225?view_type=browse",
+      "title": "The BIHAR CO-OPERATIVE SOCIETY (AMENDMENT) Act, 2009"
+    },
+    {
+      "act_id": "IND_state_8235",
+      "header": "",
+      "path": "laws/bihar/2008/ind-bihar-8235.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/8235?view_type=browse",
+      "title": "The BIHAR VALUE ADDED TAX (AMENDMENT) ACT, 2008"
+    },
+    {
+      "act_id": "IND_state_8238",
+      "header": "",
+      "path": "laws/bihar/2008/ind-bihar-8238.md",
+      "reason": "missing or malformed act number; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/8238?view_type=browse",
+      "title": "The Court Fees (Bihar Amendment) ACT, 2008"
+    },
+    {
+      "act_id": "IND_state_8245",
+      "header": "Act: The BIHAR AGRICULTURE LAND (CONVERSION FOR NON-AGRICULTURE PURPOSES) ACT, 2010 (Act 11 of 2010) | India | State | In Force Section 14: _Power to remove difficulties_ . -- If any difficulty arises in giving effect to the provisions of this Act, the Government may, by an order published in the Bi",
+      "path": "laws/bihar/2010/ind-bihar-8245.md",
+      "reason": "act number collides with another Act; deterministic slug used",
+      "source_url": "https://www.indiacode.nic.in/handle/123456789/8245?view_type=browse",
+      "title": "The BIHAR AGRICULTURE LAND (CONVERSION FOR NON-AGRICULTURE PURPOSES) ACT, 2010"
+    }
+  ],
+  "paths_locked_from_registry": 0,
+  "schema_columns": [
+    "act_id",
+    "chunk_id",
+    "title",
+    "chapter",
+    "section_number",
+    "section_title",
+    "text",
+    "jurisdiction",
+    "state",
+    "instrument_type",
+    "act_status",
+    "in_force",
+    "doc_type",
+    "provision_type",
+    "section_type",
+    "legal_subject",
+    "has_proviso",
+    "has_non_obstante",
+    "delegation_type",
+    "department",
+    "regulatory_body",
+    "acts_referenced",
+    "defined_terms",
+    "amendment_count",
+    "year",
+    "source_url",
+    "language_code",
+    "source_publisher",
+    "mirror_url"
+  ],
+  "skipped_overlay_acts": [
+    "IND_central_1999",
+    "IND_central_20099",
+    "IND_central_2065",
+    "IND_central_2114",
+    "IND_central_2187",
+    "IND_central_22037"
+  ],
+  "slug_acts_remaining": 333,
+  "slug_acts_upgraded": 508,
+  "slug_fallback_acts": 333,
+  "source": "vaquill/open-india-law (CC BY 4.0) via India Code",
+  "sources": [
+    {
+      "acts": 1562,
+      "path": "data/raw/in_central_legislation.parquet",
+      "rows": 74484,
+      "sections": 38461
+    },
+    {
+      "acts": 297,
+      "path": "data/raw/in_bihar_legislation.parquet",
+      "rows": 10909,
+      "sections": 4014
+    }
+  ],
+  "total_acts_ingested": 1867,
+  "total_rows": 85393,
+  "total_section_revisions": 42552,
+  "total_sections": 42845
+}

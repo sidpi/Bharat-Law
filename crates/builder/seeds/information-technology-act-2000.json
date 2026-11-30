@@ -1,0 +1,115 @@
+{
+  "act_id": "information-technology-act-2000",
+  "path": "laws/central/2000/21.md",
+  "title": "Information Technology Act, 2000",
+  "short_title": "IT Act",
+  "aliases": [
+    "IT Act",
+    "Information Technology Act"
+  ],
+  "enacted": "2000-06-09",
+  "gazette_ref": "Gazette of India, Extraordinary, 9 June 2000",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A2000-21.pdf",
+  "revisions": [
+    {
+      "id": "2000-10-17",
+      "date": "2000-10-17",
+      "message": "Commencement of the Information Technology Act, 2000",
+      "amending_act": "",
+      "enforced": "2000-10-17",
+      "gazette_ref": "Gazette of India, 17 October 2000",
+      "bill_url": "",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title, commencement and extent",
+              "body": "This Act may be called the Information Technology Act, 2000."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "'computer' means any electronic, magnetic, optical or other high-speed data processing device or system which performs logical, arithmetic and memory functions."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER IX — OFFENCES",
+          "sections": [
+            {
+              "number": "66",
+              "kind": "Section",
+              "heading": "Punishment for computer related offences",
+              "body": "Whoever, intentionally or knowingly causes or attempts to cause damage to any computer resource or commits any offence under section 66B to 66F shall be punishable with imprisonment for a term which may extend to three years or with fine or with both."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2008-12-24",
+      "date": "2008-12-24",
+      "message": "Information Technology (Amendment) Act, 2008 — sections 66A and 69 inserted",
+      "amending_act": "Information Technology (Amendment) Act, 2008",
+      "enforced": "2008-12-24",
+      "gazette_ref": "Gazette of India, 24 December 2008",
+      "bill_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A2008-21.pdf",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title, commencement and extent",
+              "body": "This Act may be called the Information Technology Act, 2000."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "'computer' means any electronic, magnetic, optical or other high-speed data processing device or system which performs logical, arithmetic and memory functions."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER IX — OFFENCES",
+          "sections": [
+            {
+              "number": "66",
+              "kind": "Section",
+              "heading": "Punishment for computer related offences",
+              "body": "Whoever, intentionally or knowingly causes or attempts to cause damage to any computer resource or commits any offence under section 66B to 66F shall be punishable with imprisonment for a term which may extend to three years or with fine or with both."
+            },
+            {
+              "number": "66A",
+              "kind": "Section",
+              "heading": "Punishment for sending offensive messages through communication service, etc.",
+              "body": "Any person who sends, by means of a computer resource or a communication device, any information that is grossly offensive or has menacing character, shall be punishable with imprisonment for a term which may extend to three years or with fine or with both.",
+              "footnotes": [
+                "Inserted by the Information Technology (Amendment) Act, 2008; struck down in Shreya Singhal v. Union of India (2015)."
+              ]
+            },
+            {
+              "number": "69",
+              "kind": "Section",
+              "heading": "Power to issue directions for interception or monitoring or decryption of any information through any computer resource",
+              "body": "(1) Where the Central Government or a State Government or any of its officers specially authorised by the Government in this behalf is satisfied that it is necessary or expedient so to do, in the interests of the sovereignty or integrity of India, defence of India, security of the State, friendly relations with foreign States or public order or for preventing incitement to the commission of any cognizable offence relating to above, it may subject to the provisions of sub-section (2), for reasons to be recorded in writing, by order, direct any agency of the Government to intercept, monitor or decrypt or cause to be intercepted, monitored or decrypted any information generated, transmitted, received or stored in any computer resource.",
+              "footnotes": [
+                "Inserted by the Information Technology (Amendment) Act, 2008."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

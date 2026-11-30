@@ -1,0 +1,34 @@
+{
+  "amendment_number": 86,
+  "amending_act": "The Constitution (Eighty-sixth Amendment) Act, 2002",
+  "enacted": "2002-12-12",
+  "enforced": "2010-04-01",
+  "gazette_ref": "Gazette of India, 12 December 2002",
+  "bill_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A2002-86.pdf",
+  "branch": "main",
+  "summary": "Inserted Article 21A (right to education), substituted Article 45 and added Article 51A(k).",
+  "operations": [
+    {
+      "insert_article": {
+        "after_article": "21",
+        "article_num": "21A",
+        "heading": "Right to education",
+        "body_md": "The State shall provide free and compulsory education to all children of the age of six to fourteen years in such manner as the State may, by law, determine."
+      }
+    },
+    {
+      "replace_article": {
+        "article_num": "45",
+        "heading": "Provision for early childhood care and education for children below the age of six years",
+        "body_md": "The State shall endeavour to provide early childhood care and education for all children until they complete the age of six years."
+      }
+    },
+    {
+      "replace_text": {
+        "target_article": "51A",
+        "find": "(j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement;",
+        "replace": "(j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement;\n(k) who is a parent or guardian to provide opportunities for education to his child or, as the case may be, ward between the age of six and fourteen years;"
+      }
+    }
+  ]
+}

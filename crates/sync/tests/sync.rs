@@ -1,0 +1,131 @@
+//! Offline tests: every page is an include_str! fixture, no live HTTP.
+
+use serde_json::Value;
+use std::collections::BTreeSet;
+use std::fs;
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+use sync::egazette::{self, Category, Section};
+use sync::{indiacode, Context, Paths, SyncReport};
+
+const CENTRAL: &str = include_str!("fixtures/indiacode-central.html");
+const BIHAR: &str = include_str!("fixtures/indiacode-bihar.html");
+const REGISTRY: &str = include_str!("fixtures/act-id-registry.json");
+const HF_TREE: &str = include_str!("fixtures/hf-tree.json");
+const EGAZETTE_1: &str = include_str!("fixtures/egazette-section-1.html");
+const EGAZETTE_3: &str = include_str!("fixtures/egazette-section-3.html");
+const EGAZETTE_DEFAULT: &str = include_str!("fixtures/egazette-default.html");
+
+fn temp_root(tag: &str) -> PathBuf {
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let id = COUNTER.fetch_add(1, Ordering::SeqCst);
+    let root = std::env::temp_dir().join(format!("bharatlaw-sync-{tag}-{}-{id}", std::process::id()));
+    fs::create_dir_all(root.join("data")).unwrap();
+    root
+}
+
+#[test]
+fn egazette_commencement_classification_and_dedupe() {
+    assert!(egazette::is_commencement(
+        "Notification appointing 01-12-2026 as the date of commencement"
+    ));
+    assert!(egazette::is_commencement(
+        "The Act shall come into force on such date as may be appointed"
+    ));
+    assert!(egazette::is_commencement(
+        "In exercise of the powers conferred by sub-section (2) of section 1"
+    ));
+    assert!(!egazette::is_commencement("The Sample Act, 2026"));
+
+    let parsed = egazette::parse_listing(EGAZETTE_3, Section::PartIiSection3);
+    assert_eq!(parsed.len(), 2, "only commencement rows survive section 3");
+    assert!(parsed
+        .iter()
+        .all(|entry| entry.category == Category::Commencement));
+    assert_eq!(parsed[0].publish_date, "2026-11-30");
+    assert!(parsed[0].pdf_url.ends_with(".pdf"));
+
+    let seen = BTreeSet::from(["CG-DL-E-30112026-222222".to_string()]);
+    let fresh = egazette::dedupe(parsed, &seen);
+    assert_eq!(fresh.len(), 1);
+    assert_eq!(fresh[0].gazette_id, "CG-DL-E-30112026-444444");
+
+    let acts = egazette::parse_listing(EGAZETTE_1, Section::PartIiSection1);
+    assert_eq!(acts.len(), 1);
+    assert_eq!(acts[0].category, Category::PartIiSection1);
+    assert_eq!(acts[0].publish_date, "2026-11-29");
+}
+
+#[test]
+fn egazette_session_path_and_viewstate_are_detected() {
+    assert_eq!(
+        egazette::session_path("https://egazette.gov.in/(S(abc123xyz))/default.aspx"),
+        Some("/(S(abc123xyz))/".to_string())
+    );
+    assert_eq!(egazette::session_path("https://egazette.gov.in/default.aspx"), None);
+    assert_eq!(
+        egazette::viewstate(EGAZETTE_DEFAULT),
+        Some("dDwtMTIzNDU2Nzg5".to_string())
+    );
+}
+
+#[test]
+fn indiacode_reports_new_handle_without_touching_registry() {
+    let root = temp_root("indiacode");
+    let paths = Paths::from_root(&root);
+    fs::write(&paths.registry, REGISTRY).unwrap();
+    let fixtures = root.join("fixtures");
+    fs::create_dir_all(&fixtures).unwrap();
+    fs::write(fixtures.join("indiacode-central.html"), CENTRAL).unwrap();
+    fs::write(fixtures.join("indiacode-bihar.html"), BIHAR).unwrap();
+
+    let ctx = Context::new(paths.clone(), Some(fixtures), false);
+    let mut report = SyncReport::default();
+    indiacode::check(&ctx, &mut report).unwrap();
+    assert!(!report.partial);
+
+    let path = paths.inbox.join(format!("indiacode-{}.json", sync::local_date()));
+    let rows: Vec<Value> = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+    assert_eq!(rows.len(), 2, "the registry handle is already canonical");
+    assert_eq!(rows[0]["handle"], "11111");
+    assert_eq!(rows[0]["act_id"], "ind-central-11111");
+    assert_eq!(rows[0]["status"], "new");
+    assert_eq!(rows[1]["handle"], "22222");
+    assert_eq!(rows[1]["act_id"], "ind-bihar-22222");
+    assert_eq!(fs::read_to_string(&paths.registry).unwrap(), REGISTRY);
+
+    let state = sync::load_state(&paths.state).unwrap();
+    assert!(state.indiacode_handles.contains_key("11111"));
+    assert!(!state.indiacode_handles.contains_key("11008"));
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn one_timed_out_source_yields_partial_warnings_not_a_failure() {
+    let root = temp_root("partial");
+    let fixtures = root.join("fixtures");
+    fs::create_dir_all(&fixtures).unwrap();
+    // Only HF + India Code central + eGazette section 1 are available; the
+    // missing fixtures stand in for two sources timing out.
+    fs::write(fixtures.join("hf-tree.json"), HF_TREE).unwrap();
+    fs::write(fixtures.join("indiacode-central.html"), CENTRAL).unwrap();
+    fs::write(fixtures.join("egazette-default.html"), EGAZETTE_DEFAULT).unwrap();
+    fs::write(fixtures.join("egazette-section-1.html"), EGAZETTE_1).unwrap();
+
+    let ctx = Context::new(Paths::from_root(&root), Some(fixtures), true);
+    let report = sync::run(&ctx, sync::Sources::all());
+
+    assert!(report.partial);
+    assert_eq!(report.warnings.len(), 2);
+    let sources: Vec<&str> = report.warnings.iter().map(|w| w.source.as_str()).collect();
+    assert!(sources.contains(&"indiacode"));
+    assert!(sources.contains(&"egazette"));
+    assert_eq!(report.sources["hf"].status, "dry-run");
+
+    let saved: SyncReport =
+        serde_json::from_str(&fs::read_to_string(&ctx.paths.report).unwrap()).unwrap();
+    assert!(saved.partial);
+    assert!(!ctx.paths.state.exists(), "dry run never writes persistent state");
+    let _ = fs::remove_dir_all(&root);
+}

@@ -1,0 +1,28 @@
+{
+  "amendment_number": 101,
+  "amending_act": "The Constitution (One Hundred and First Amendment) Act, 2016",
+  "enacted": "2016-08-22",
+  "enforced": "2016-09-16",
+  "gazette_ref": "Gazette of India, Extraordinary, 16 September 2016",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Inserted Article 246A (GST power) and Article 279A (GST Council).",
+  "operations": [
+    {
+      "insert_article": {
+        "after_article": "246",
+        "article_num": "246A",
+        "heading": "Special provision with respect to goods and services tax",
+        "body_md": "Notwithstanding anything contained in articles 246 and 254, Parliament, and, subject to clause (2), the Legislature of every State, have power to make laws with respect to goods and services tax imposed by the Union or by such State."
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "279",
+        "article_num": "279A",
+        "heading": "Goods and Services Tax Council",
+        "body_md": "The President shall constitute a Goods and Services Tax Council to make recommendations to the Union and the States on the need for a common forum and on matters relating to goods and services tax."
+      }
+    }
+  ]
+}

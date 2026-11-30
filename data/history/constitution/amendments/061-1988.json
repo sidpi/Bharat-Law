@@ -1,0 +1,19 @@
+{
+  "amendment_number": 61,
+  "amending_act": "The Constitution (Sixty-first Amendment) Act, 1988",
+  "enacted": "1988-12-21",
+  "enforced": "1989-03-28",
+  "gazette_ref": "Gazette of India, 28 March 1989",
+  "bill_url": "",
+  "branch": "main",
+  "summary": "Lowered the voting age in Article 326 from twenty-one to eighteen years.",
+  "operations": [
+    {
+      "replace_text": {
+        "target_article": "326",
+        "find": "twenty-one years of age",
+        "replace": "eighteen years of age"
+      }
+    }
+  ]
+}

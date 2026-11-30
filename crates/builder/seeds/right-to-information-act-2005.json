@@ -1,0 +1,112 @@
+{
+  "act_id": "right-to-information-act-2005",
+  "path": "laws/central/2005/22.md",
+  "title": "Right to Information Act, 2005",
+  "short_title": "RTI Act",
+  "aliases": [
+    "RTI",
+    "RTI Act"
+  ],
+  "enacted": "2005-06-15",
+  "gazette_ref": "Gazette of India, Extraordinary, 15 June 2005",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1362/1/a2005-22.pdf",
+  "revisions": [
+    {
+      "id": "2005-10-12",
+      "date": "2005-10-12",
+      "message": "Commencement of the Right to Information Act, 2005",
+      "amending_act": "",
+      "enforced": "2005-10-12",
+      "gazette_ref": "Gazette of India, 12 October 2005",
+      "bill_url": "",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title and commencement",
+              "body": "This Act may be called the Right to Information Act, 2005."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "'information' means any material in any form, including records, documents, memos, e-mails, opinions, advices, press releases, circulars, orders, logbooks, contracts, reports, papers, samples, models, data material held in any electronic form."
+            },
+            {
+              "number": "3",
+              "kind": "Section",
+              "heading": "Right to information",
+              "body": "Subject to the provisions of this Act, all citizens shall have a right to information under this Act."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER II — CENTRAL INFORMATION COMMISSION",
+          "sections": [
+            {
+              "number": "13",
+              "kind": "Section",
+              "heading": "Term of office and conditions of service of Chief Information Commissioner and Information Commissioners",
+              "body": "(1) The Chief Information Commissioner and every Information Commissioner shall hold office for a term of six years from the date on which they enter upon their office or until they attain the age of sixty-five years, whichever is earlier.\n(2) The salary, allowances and other conditions of service of the Chief Information Commissioner and Information Commissioners shall be such as may be prescribed by the Central Government."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-07-25",
+      "date": "2019-07-25",
+      "message": "Right to Information (Amendment) Act, 2019 — term of Information Commissioners",
+      "amending_act": "Right to Information (Amendment) Act, 2019",
+      "enforced": "2019-07-25",
+      "gazette_ref": "Gazette of India, 25 July 2019",
+      "bill_url": "https://www.indiacode.nic.in/bitstream/123456789/1362/1/a2019-18.pdf",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title and commencement",
+              "body": "This Act may be called the Right to Information Act, 2005."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "'information' means any material in any form, including records, documents, memos, e-mails, opinions, advices, press releases, circulars, orders, logbooks, contracts, reports, papers, samples, models, data material held in any electronic form."
+            },
+            {
+              "number": "3",
+              "kind": "Section",
+              "heading": "Right to information",
+              "body": "Subject to the provisions of this Act, all citizens shall have a right to information under this Act."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER II — CENTRAL INFORMATION COMMISSION",
+          "sections": [
+            {
+              "number": "13",
+              "kind": "Section",
+              "heading": "Term of office and conditions of service of Chief Information Commissioner and Information Commissioners",
+              "body": "(1) The term of office of the Chief Information Commissioner and every Information Commissioner shall be such as may be notified by the Central Government from time to time:\nProvided that the Chief Information Commissioner shall hold office for a term of six years from the date on which he enters upon his office or until he attains the age of sixty-five years, whichever is earlier.\n(2) The salary, allowances and other conditions of service of the Chief Information Commissioner and Information Commissioners shall be such as may be prescribed by the Central Government.",
+              "footnotes": [
+                "Amended by the Right to Information (Amendment) Act, 2019."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

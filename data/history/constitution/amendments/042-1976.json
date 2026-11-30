@@ -1,0 +1,42 @@
+{
+  "amendment_number": 42,
+  "amending_act": "The Constitution (Forty-second Amendment) Act, 1976",
+  "enacted": "1976-11-11",
+  "enforced": "1977-01-03",
+  "gazette_ref": "Gazette of India, Extraordinary, 3 January 1977",
+  "bill_url": "https://www.indiacode.nic.in/bitstream/123456789/2114/1/A1976-42.pdf",
+  "branch": "main",
+  "summary": "Added 'SOCIALIST SECULAR' and 'unity and integrity' to the Preamble, inserted Part IVA (Article 51A) and Article 39A.",
+  "operations": [
+    {
+      "replace_text": {
+        "target_article": "PREAMBLE",
+        "find": "SOVEREIGN DEMOCRATIC REPUBLIC",
+        "replace": "SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC"
+      }
+    },
+    {
+      "replace_text": {
+        "target_article": "PREAMBLE",
+        "find": "the unity of the Nation",
+        "replace": "the unity and integrity of the Nation"
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "51",
+        "article_num": "51A",
+        "heading": "Fundamental duties",
+        "body_md": "(1) It shall be the duty of every citizen of India—\n(a) to abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem;\n(b) to cherish and follow the noble ideals which inspired our national struggle for freedom;\n(c) to uphold and protect the sovereignty, unity and integrity of India;\n(d) to defend the country and render national service when called upon to do so;\n(e) to promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women;\n(f) to value and preserve the rich heritage of our composite culture;\n(g) to protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures;\n(h) to develop the scientific temper, humanism and the spirit of inquiry and reform;\n(i) to safeguard public property and to abjure violence;\n(j) to strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement;"
+      }
+    },
+    {
+      "insert_article": {
+        "after_article": "39",
+        "article_num": "39A",
+        "heading": "Equal justice and free legal aid",
+        "body_md": "The State shall secure that the operation of the legal system promotes justice, on a basis of equal opportunity, and shall, in particular, provide free legal aid, by suitable legislation or schemes or in any other way, to ensure that opportunities for securing justice are not denied to any citizen by reason of economic or other disabilities."
+      }
+    }
+  ]
+}

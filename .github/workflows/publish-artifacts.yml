@@ -1,0 +1,109 @@
+name: Publish data artifacts
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/**"
+      - "crates/builder/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-artifacts:
+    name: Build, verify and publish data artifacts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Fetch Parquet inputs
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${HF_TOKEN:-}" ]; then
+            echo "::error::HF_TOKEN secret is required to publish artifacts; set it in repository secrets."
+            exit 1
+          fi
+          mkdir -p data/raw
+          fetch() {
+            dest="$1"
+            url="$2"
+            if [ -f "$dest" ]; then
+              echo "Already present: $dest"
+              return 0
+            fi
+            curl -L --fail --retry 3 --retry-delay 2 \
+              -H "Authorization: Bearer ${HF_TOKEN}" \
+              -o "$dest" "$url"
+            echo "Saved $dest ($(wc -c < "$dest") bytes)"
+          }
+          fetch data/raw/in_central_legislation.parquet \
+            "https://huggingface.co/datasets/vaquill/open-india-law/resolve/main/in_central_legislation.parquet?download=true"
+          fetch data/raw/in_bihar_legislation.parquet \
+            "https://huggingface.co/datasets/vaquill/open-india-law/resolve/main/in_bihar_legislation.parquet?download=true"
+
+      - name: Build corpus and index
+        run: cargo xtask build
+
+      - name: Verify corpus
+        run: cargo xtask verify-corpus
+
+      - name: Run workspace tests
+        run: cargo test --workspace
+
+      - name: Push derived law repositories
+        env:
+          LAWS_REPO_URL: ${{ secrets.LAWS_REPO_URL }}
+          LAWS_REPO_TOKEN: ${{ secrets.LAWS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${LAWS_REPO_URL:-}" ] || [ -z "${LAWS_REPO_TOKEN:-}" ]; then
+            echo "::notice::LAWS_REPO_URL / LAWS_REPO_TOKEN are not set - skipping derived repo push."
+            exit 0
+          fi
+          if [ ! -d data/laws-repo/.git ]; then
+            echo "::error::data/laws-repo is not a git repository; cannot push."
+            exit 1
+          fi
+          # Authenticate via header so the token never appears in a URL or the logs.
+          TOKEN_B64=$(printf 'x-access-token:%s' "$LAWS_REPO_TOKEN" | base64 -w0)
+          git config --global http.extraheader "AUTHORIZATION: basic ${TOKEN_B64}"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/data/laws-repo"
+          for branch in main upcoming; do
+            if git -C data/laws-repo show-ref --verify --quiet "refs/heads/${branch}"; then
+              git -C data/laws-repo push --force "$LAWS_REPO_URL" "HEAD:refs/heads/${branch}"
+            else
+              echo "Branch ${branch} not present in data/laws-repo; skipping."
+            fi
+          done
+
+      - name: Compress and checksum artifacts
+        run: |
+          set -euo pipefail
+          gzip -9 -c data/laws.db > laws.db.gz
+          sha256sum laws.db.gz data/ingestion-report.json > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish rolling data release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-data
+          name: latest-data
+          files: |
+            laws.db.gz
+            SHA256SUMS.txt
+            data/ingestion-report.json

@@ -1,0 +1,63 @@
+{
+  "act_id": "digital-personal-data-protection-act-2023",
+  "path": "laws/central/2023/13.md",
+  "title": "Digital Personal Data Protection Act, 2023",
+  "short_title": "DPDP Act",
+  "aliases": [
+    "DPDP",
+    "DPDP Act",
+    "Digital Personal Data Protection Act"
+  ],
+  "enacted": "2023-08-11",
+  "gazette_ref": "Gazette of India, Extraordinary, 11 August 2023",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20022/1/A2023-13.pdf",
+  "revisions": [
+    {
+      "id": "2023-08-11",
+      "date": "2023-08-11",
+      "message": "Assent to the Digital Personal Data Protection Act, 2023 — provisions not yet notified",
+      "amending_act": "",
+      "enforced": "2023-08-11",
+      "gazette_ref": "Gazette of India, Extraordinary, 11 August 2023",
+      "bill_url": "https://www.sansad.in/bills/bill-details/2022/143",
+      "branch": "upcoming",
+      "status": "upcoming",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title and commencement",
+              "body": "(1) This Act may be called the Digital Personal Data Protection Act, 2023.\n(2) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint, and different dates may be appointed for different provisions of this Act."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "'Data Fiduciary' means any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data; 'Data Principal' means the individual to whom the personal data relates."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER II — OBLIGATIONS OF DATA FIDUCIARY",
+          "sections": [
+            {
+              "number": "3",
+              "kind": "Section",
+              "heading": "Processing of personal data",
+              "body": "A Data Fiduciary shall process personal data only for the purpose specified in the notice given to the Data Principal and in accordance with the provisions of this Act."
+            },
+            {
+              "number": "4",
+              "kind": "Section",
+              "heading": "Notice",
+              "body": "A Data Fiduciary shall, before or at the time of processing personal data, give to the Data Principal a notice in English or any language specified in the Eighth Schedule to the Constitution containing, in clear and plain language,—\n(a) the description of personal data to be processed;\n(b) the purpose of processing;\n(c) the manner of withdrawal of consent; and\n(d) the grievance redressal mechanism."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

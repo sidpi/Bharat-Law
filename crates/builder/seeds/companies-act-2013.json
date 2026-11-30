@@ -1,0 +1,122 @@
+{
+  "act_id": "companies-act-2013",
+  "path": "laws/central/2013/18.md",
+  "title": "Companies Act, 2013",
+  "short_title": "Companies Act",
+  "aliases": [
+    "Companies Act",
+    "CA 2013"
+  ],
+  "enacted": "2013-08-29",
+  "gazette_ref": "Gazette of India, Extraordinary, 29 August 2013",
+  "source_url": "https://www.indiacode.nic.in/bitstream/123456789/15823/1/A2013-18.pdf",
+  "revisions": [
+    {
+      "id": "2013-08-29",
+      "date": "2013-08-29",
+      "message": "Enactment of the Companies Act, 2013",
+      "amending_act": "",
+      "enforced": "2013-08-29",
+      "gazette_ref": "Gazette of India, Extraordinary, 29 August 2013",
+      "bill_url": "",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title and commencement",
+              "body": "This Act may be called the Companies Act, 2013."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "In this Act, unless the context otherwise requires, 'company' means a company formed and registered under this Act or an existing company."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER XI — APPOINTMENT AND QUALIFICATION OF DIRECTORS",
+          "sections": [
+            {
+              "number": "149",
+              "kind": "Section",
+              "heading": "Composition of Board of Directors",
+              "body": "(1) Every company shall have a Board of Directors consisting of individuals as directors and shall have—\n(a) a minimum number of three directors in the case of a public company, two directors in the case of a private company, and one director in the case of a One Person Company; and\n(b) a maximum of fifteen directors."
+            }
+          ]
+        },
+        {
+          "title": "SCHEDULE III — FORMAT OF FINANCIAL STATEMENTS",
+          "sections": [
+            {
+              "number": "S3",
+              "kind": "Section",
+              "heading": "Format of Balance Sheet",
+              "body": "<table>\n  <thead><tr><th>Particulars</th><th>Note No.</th><th>Current year</th><th>Previous year</th></tr></thead>\n  <tbody>\n    <tr><td rowspan=\"2\"><b>EQUITY AND LIABILITIES</b></td><td></td><td></td><td></td></tr>\n    <tr><td>Shareholders' funds</td><td></td><td></td></tr>\n    <tr><td><b>ASSETS</b></td><td></td><td></td><td></td></tr>\n  </tbody>\n</table>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-07-31",
+      "date": "2019-07-31",
+      "message": "Companies (Amendment) Act, 2019 — composition of Board",
+      "amending_act": "Companies (Amendment) Act, 2019",
+      "enforced": "2019-07-31",
+      "gazette_ref": "Gazette of India, 31 July 2019",
+      "bill_url": "https://www.indiacode.nic.in/bitstream/123456789/15823/1/A2019-17.pdf",
+      "branch": "main",
+      "status": "in_force",
+      "chapters": [
+        {
+          "title": "CHAPTER I — PRELIMINARY",
+          "sections": [
+            {
+              "number": "1",
+              "kind": "Section",
+              "heading": "Short title and commencement",
+              "body": "This Act may be called the Companies Act, 2013."
+            },
+            {
+              "number": "2",
+              "kind": "Section",
+              "heading": "Definitions",
+              "body": "In this Act, unless the context otherwise requires, 'company' means a company formed and registered under this Act or an existing company."
+            }
+          ]
+        },
+        {
+          "title": "CHAPTER XI — APPOINTMENT AND QUALIFICATION OF DIRECTORS",
+          "sections": [
+            {
+              "number": "149",
+              "kind": "Section",
+              "heading": "Composition of Board of Directors",
+              "body": "(1) Every company shall have a Board of Directors consisting of individuals as directors and shall have—\n(a) a minimum number of three directors in the case of a public company, two directors in the case of a private company, and one director in the case of a One Person Company; and\n(b) a maximum of fifteen directors:\nProvided that the Central Government may, by notification, prescribe a class or classes of companies which shall have such number of directors as may be specified in the notification.",
+              "footnotes": [
+                "Clause (b) amended by the Companies (Amendment) Act, 2019."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SCHEDULE III — FORMAT OF FINANCIAL STATEMENTS",
+          "sections": [
+            {
+              "number": "S3",
+              "kind": "Section",
+              "heading": "Format of Balance Sheet",
+              "body": "<table>\n  <thead><tr><th>Particulars</th><th>Note No.</th><th>Current year</th><th>Previous year</th></tr></thead>\n  <tbody>\n    <tr><td rowspan=\"2\"><b>EQUITY AND LIABILITIES</b></td><td></td><td></td><td></td></tr>\n    <tr><td>Shareholders' funds</td><td></td><td></td></tr>\n    <tr><td><b>ASSETS</b></td><td></td><td></td><td></td></tr>\n  </tbody>\n</table>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+name: Sync legislation check
+
+on:
+  schedule:
+    - cron: "30 2 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-check:
+    name: Sync legislation (detect changes and open PR)
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Sync all sources
+        # Forks and local runs may have no HF_TOKEN; a failed fetch must not fail the job.
+        continue-on-error: true
+        run: cargo xtask sync --source all
+
+      - name: Detect corpus changes
+        id: changes
+        run: |
+          set -uo pipefail
+          # Parquet metadata is reflected in sync-state.json plus any tracked
+          # parquet/metadata files; ignored raw parquet payloads are listed too.
+          git status --porcelain -- \
+            data/sync-state.json \
+            data/sync-inbox/ \
+            data/act-id-registry.json \
+            data/aliases.json \
+            data/raw/*.parquet \
+            'data/*parquet*' \
+            'data/*metadata*' > /tmp/corpus-changes.txt 2>/dev/null || true
+          if [ -s /tmp/corpus-changes.txt ]; then
+            cat /tmp/corpus-changes.txt
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No tracked corpus changes detected."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild derived artifacts
+        if: steps.changes.outputs.changed == 'true'
+        run: cargo xtask build
+
+      - name: Verify corpus
+        if: steps.changes.outputs.changed == 'true'
+        run: cargo xtask verify-corpus
+
+      - name: Prepare PR metadata
+        id: pr
+        if: steps.changes.outputs.changed == 'true' && env.HF_TOKEN != ''
+        run: |
+          set -euo pipefail
+          echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          if [ -f data/sync-inbox/LATEST_SUMMARY.md ]; then
+            {
+              echo "body<<SYNC_SUMMARY_EOF"
+              cat data/sync-inbox/LATEST_SUMMARY.md
+              echo "SYNC_SUMMARY_EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "body=Automated legislation sync. See the commit diff for details." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update sync PR
+        if: steps.changes.outputs.changed == 'true' && env.HF_TOKEN != ''
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          title: "chore(sync): legislation update ${{ steps.pr.outputs.date }}"
+          body: ${{ steps.pr.outputs.body }}
+          branch: automation/legislation-sync
+          commit-message: "chore(sync): legislation update ${{ steps.pr.outputs.date }}"
+          add-paths: |
+            data/sync-state.json
+            data/sync-inbox/
+            data/act-id-registry.json
+            data/aliases.json
+          update-existing: true
