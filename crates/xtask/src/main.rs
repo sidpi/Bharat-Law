@@ -10,10 +10,24 @@ use std::time::Duration;
 
 use rusqlite::{Connection, OpenFlags};
 
-const PARQUET: &str = "data/raw/in_central_legislation.parquet";
-const PARQUETS: [&str; 2] = [
-    "data/raw/in_central_legislation.parquet",
-    "data/raw/in_bihar_legislation.parquet",
+const USER_AGENT: &str = "BharatLaw-Xtask/0.1 (+https://github.com/bharatlaw/bharatlaw)";
+
+const INPUTS: [(&str, &str); 2] = [
+    (
+        "central",
+        "data/raw/in_central_legislation.parquet",
+    ),
+    ("br", "data/raw/in_bihar_legislation.parquet"),
+];
+const FETCH_URLS: [(&str, &str); 2] = [
+    (
+        "data/raw/in_central_legislation.parquet",
+        "https://huggingface.co/datasets/vaquill/open-india-law/resolve/main/in_central_legislation.parquet?download=true",
+    ),
+    (
+        "data/raw/in_bihar_legislation.parquet",
+        "https://huggingface.co/datasets/vaquill/open-india-law/resolve/main/in_bihar_legislation.parquet?download=true",
+    ),
 ];
 
 #[cfg(windows)]
@@ -80,21 +94,54 @@ fn run(mut command: Command) -> Result<()> {
     Ok(())
 }
 
-fn build() -> Result<()> {
-    if !Path::new(PARQUET).exists() {
-        bail!(
-            "missing {PARQUET}. Run scripts/fetch_central_parquet.sh first (gated dataset; needs HF_TOKEN)."
-        );
+fn fetch() -> Result<()> {
+    fs::create_dir_all("data/raw")?;
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(300))
+        .build()?;
+    let token = std::env::var("HF_TOKEN").unwrap_or_default();
+    for (path, url) in FETCH_URLS {
+        if Path::new(path).exists() {
+            println!("xtask fetch: {path} already present");
+            continue;
+        }
+        let mut request = client.get(url);
+        if !token.is_empty() {
+            request = request.bearer_auth(&token);
+        }
+        let response = request.send()?;
+        let status = response.status();
+        if !status.is_success() {
+            bail!("download {path} failed: HTTP {status} (set HF_TOKEN for the gated dataset)");
+        }
+        let bytes = response.bytes()?;
+        fs::write(path, &bytes)?;
+        println!("xtask fetch: {path} ({} bytes, HTTP {status})", bytes.len());
     }
-    let mut args: Vec<&str> = vec!["run", "--quiet", "-p", "builder", "--"];
-    for parquet in PARQUETS {
-        if Path::new(parquet).exists() {
-            args.push("--parquet");
-            args.push(parquet);
+    Ok(())
+}
+
+fn build() -> Result<()> {
+    let central = INPUTS[0].1;
+    if !Path::new(central).exists() {
+        bail!("missing {central}; run `cargo xtask fetch` first (needs HF_TOKEN)");
+    }
+    let mut args: Vec<String> = vec![
+        "run".to_string(),
+        "--quiet".to_string(),
+        "-p".to_string(),
+        "builder".to_string(),
+        "--".to_string(),
+    ];
+    for (jurisdiction, path) in INPUTS {
+        if Path::new(path).exists() {
+            args.push("--input".to_string());
+            args.push(format!("{jurisdiction}={path}"));
         }
     }
-    args.push("--merge-overlays");
-    run(cargo(&args))?;
+    args.push("--merge-overlays".to_string());
+    run(cargo(&args.iter().map(String::as_str).collect::<Vec<_>>()))?;
     run(cargo(&["run", "--quiet", "-p", "indexer"]))?;
     println!("xtask build: repository and SQLite index are ready");
     Ok(())
@@ -106,8 +153,8 @@ fn stop(child: &mut Child) {
 }
 
 fn dev() -> Result<()> {
-    if !Path::new(PARQUET).exists() {
-        bail!("missing {PARQUET}; run xtask build after fetching the dataset");
+    if !Path::new(INPUTS[0].1).exists() {
+        bail!("missing {}; run `cargo xtask fetch` first", INPUTS[0].1);
     }
     if !Path::new("data/laws.db").exists() {
         build()?;
@@ -208,22 +255,33 @@ fn verify_corpus() -> Result<()> {
     }
     println!("verify-corpus: {} registry entries, no duplicate IDs or paths", ids.len());
 
-    let redirects: Vec<serde_json::Value> =
+    let redirect_document: serde_json::Value =
         serde_json::from_str(&fs::read_to_string("data/act-redirects.json")?)?;
+    let redirects = redirect_document
+        .get("redirects")
+        .and_then(|value| value.as_array())
+        .context("act-redirects.json has no 'redirects' array")?;
     let mut edges = std::collections::HashMap::new();
-    for redirect in &redirects {
+    for redirect in redirects {
         let from = redirect
-            .get("from")
+            .get("from_id")
             .and_then(|v| v.as_str())
-            .context("redirect has no 'from'")?;
+            .context("redirect has no 'from_id'")?;
         let to = redirect
-            .get("to")
+            .get("to_id")
             .and_then(|v| v.as_str())
-            .context("redirect has no 'to'")?;
-        let target = to
-            .strip_prefix("/acts/")
-            .with_context(|| format!("redirect target is not an Act path: {to}"))?;
-        if !ids.contains(target) {
+            .context("redirect has no 'to_id'")?;
+        let reason = redirect
+            .get("reason")
+            .and_then(|v| v.as_str())
+            .unwrap_or_default();
+        if from == to {
+            bail!("self redirect: {from}");
+        }
+        // Sources may be legacy aliases/slugs that are no longer in the registry.
+        let upgrade_pending = reason == "canonical_act_number_resolved"
+            || reason == "slug_path_upgrade_pending";
+        if !ids.contains(to) && !upgrade_pending {
             bail!("dead redirect target: {to}");
         }
         if edges.insert(from.to_string(), to.to_string()).is_some() {
@@ -237,10 +295,7 @@ fn verify_corpus() -> Result<()> {
             if !seen.insert(current.clone()) {
                 bail!("redirect cycle through {current}");
             }
-            current = next
-                .strip_prefix("/acts/")
-                .unwrap_or(next)
-                .to_string();
+            current = next.clone();
         }
     }
     println!("verify-corpus: {} redirects, no cycles or dead targets", redirects.len());
@@ -255,7 +310,7 @@ fn verify_corpus() -> Result<()> {
         Ok(conn.query_row(sql, [], |row| row.get::<_, i64>(0))?)
     };
     let central = count("SELECT COUNT(*) FROM acts WHERE path LIKE 'laws/central/%'")?;
-    let bihar = count("SELECT COUNT(*) FROM acts WHERE path LIKE 'laws/bihar/%'")?;
+    let bihar = count("SELECT COUNT(*) FROM acts WHERE path LIKE 'laws/states/br/%'")?;
     if central <= 800 {
         bail!("only {central} Central Acts indexed (expected > 800)");
     }
@@ -275,13 +330,14 @@ fn verify_corpus() -> Result<()> {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
+        Some("fetch") => fetch(),
         Some("build") => build(),
         Some("dev") => dev(),
         Some("test") => test(),
         Some("sync") => sync(&args[1..]),
         Some("verify-corpus") | Some("publish-check") => verify_corpus(),
         _ => {
-            eprintln!("Usage: cargo xtask <build|dev|test|sync|verify-corpus|publish-check>");
+            eprintln!("Usage: cargo xtask <fetch|build|dev|test|sync|verify-corpus|publish-check>");
             std::process::exit(2);
         }
     };

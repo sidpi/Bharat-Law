@@ -425,6 +425,9 @@ pub fn replay(
             .to_string(),
         coverage_scope: base.coverage_scope.clone(),
         coverage_note: base.coverage_note.clone(),
+        jurisdiction: "constitution".to_string(),
+        jurisdiction_label: "Constitution".to_string(),
+        has_text: true,
         revisions,
     })
 }

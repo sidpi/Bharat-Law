@@ -21,6 +21,7 @@ struct Event<'a> {
 struct Options {
     seeds: Option<PathBuf>,
     parquet: Vec<PathBuf>,
+    inputs: Vec<(String, PathBuf)>,
     out: PathBuf,
     report: PathBuf,
     aliases: PathBuf,
@@ -36,6 +37,7 @@ fn parse_options() -> Result<Options> {
     let mut opts = Options {
         seeds: None,
         parquet: Vec::new(),
+        inputs: Vec::new(),
         out: PathBuf::from("data/laws-repo"),
         report: PathBuf::from("data/ingestion-report.json"),
         aliases: PathBuf::from("data/aliases.json"),
@@ -56,6 +58,15 @@ fn parse_options() -> Result<Options> {
         match arg.as_str() {
             "--seeds" => opts.seeds = Some(value()?),
             "--parquet" => opts.parquet.push(value()?),
+            "--input" => {
+                let raw = value()?;
+                let text = raw.to_string_lossy();
+                let (jurisdiction, path) = text.split_once('=').context("--input needs '<jurisdiction>=<path>'")?;
+                if jurisdiction != "central" && jurisdiction != "br" {
+                    return Err(anyhow!("unknown jurisdiction '{jurisdiction}' (use central|br)"));
+                }
+                opts.inputs.push((jurisdiction.to_string(), PathBuf::from(path)));
+            }
             "--out" => opts.out = value()?,
             "--report" => opts.report = value()?,
             "--aliases" => opts.aliases = value()?,
@@ -72,7 +83,7 @@ fn parse_options() -> Result<Options> {
             other => return Err(anyhow!("unknown argument: {other}")),
         }
     }
-    if opts.seeds.is_none() && opts.parquet.is_empty() {
+    if opts.seeds.is_none() && opts.parquet.is_empty() && opts.inputs.is_empty() {
         opts.seeds = Some(PathBuf::from("crates/builder/seeds"));
     }
     Ok(opts)
@@ -134,6 +145,9 @@ fn render_markdown(seed: &Seed, rev: &RevisionSeed) -> String {
     out.push_str(&format!("gazette_ref: {}\n", yaml(gazette)));
     out.push_str(&format!("source_url: {}\n", yaml(&seed.source_url)));
     out.push_str(&format!("source_publisher: {}\n", yaml(&seed.source_publisher)));
+    out.push_str(&format!("jurisdiction: {}\n", yaml(&seed.jurisdiction)));
+    out.push_str(&format!("jurisdiction_label: {}\n", yaml(&seed.jurisdiction_label)));
+    out.push_str(&format!("has_text: {}\n", seed.has_text));
     if !seed.coverage_scope.is_empty() {
         out.push_str("coverage_scope:\n");
         for num in &seed.coverage_scope {
@@ -145,6 +159,12 @@ fn render_markdown(seed: &Seed, rev: &RevisionSeed) -> String {
     out.push_str(&format!("revision_date: {}\n", yaml(&rev.date)));
     out.push_str("---\n\n");
     out.push_str(&format!("# {}\n\n", seed.title));
+    if !seed.has_text {
+        out.push_str(&format!(
+            "> No statutory text was extracted for this Act. See the official source: {}.\n\n",
+            seed.source_url
+        ));
+    }
 
     for chapter in &rev.chapters {
         out.push_str(&format!("## {}\n\n", chapter.title));
@@ -306,7 +326,7 @@ fn main() -> Result<()> {
     let mut seeds: Vec<Seed> = Vec::new();
     let mut report = serde_json::Value::Null;
 
-    if !opts.parquet.is_empty() {
+    if !opts.parquet.is_empty() || !opts.inputs.is_empty() {
         // The corpus has full IPC 1860 and BNS 2023 text; their tiny curated
         // seed stubs only exist for the fast CI path and must not shadow them.
         const CROSSWALK_STUBS: [&str; 2] = ["indian-penal-code-1860", "bharatiya-nyaya-sanhita-2023"];
@@ -327,18 +347,32 @@ fn main() -> Result<()> {
             .iter()
             .map(|seed| (seed.title.clone(), seed.enacted.clone()))
             .collect();
-        let mut reports = Vec::new();
+        let mut inputs: Vec<(String, PathBuf)> = opts.inputs.clone();
         for path in &opts.parquet {
-            let (ingested, ingest_report) =
-                parquet::load(path, Some(&opts.aliases), &overlay_keys, &mut registry)?;
-            reports.push((path.clone(), serde_json::to_value(ingest_report)?));
+            if !inputs.iter().any(|(_, existing)| existing == path) {
+                inputs.push(("central".to_string(), path.clone()));
+            }
+        }
+        let mut reports = Vec::new();
+        let mut used_ids: std::collections::HashSet<String> = std::collections::HashSet::new();
+        for (jurisdiction, path) in &inputs {
+            let (ingested, ingest_report) = parquet::load(
+                path,
+                Some(&opts.aliases),
+                &overlay_keys,
+                &mut registry,
+                jurisdiction,
+                &mut used_ids,
+            )?;
+            reports.push((jurisdiction.clone(), path.clone(), serde_json::to_value(ingest_report)?));
             seeds.extend(ingested);
         }
         let num = |value: &serde_json::Value, key: &str| value.get(key).and_then(|v| v.as_u64()).unwrap_or(0);
         let sources: Vec<serde_json::Value> = reports
             .iter()
-            .map(|(path, value)| {
+            .map(|(jurisdiction, path, value)| {
                 serde_json::json!({
+                    "jurisdiction": jurisdiction,
                     "path": path.to_string_lossy(),
                     "acts": num(value, "total_acts_ingested"),
                     "sections": num(value, "total_sections"),
@@ -348,7 +382,7 @@ fn main() -> Result<()> {
             .collect();
         let mut malformed = Vec::new();
         let mut skipped = Vec::new();
-        for (_, value) in &reports {
+        for (_, _, value) in &reports {
             if let Some(rows) = value.get("malformed_rows").and_then(|v| v.as_array()) {
                 malformed.extend(rows.iter().cloned());
             }
@@ -358,11 +392,16 @@ fn main() -> Result<()> {
         }
         report = serde_json::json!({
             "source": parquet::SOURCE,
-            "schema_columns": reports.first().and_then(|(_, v)| v.get("schema_columns")).cloned().unwrap_or_default(),
+            "schema_columns": reports.first().and_then(|(_, _, v)| v.get("schema_columns")).cloned().unwrap_or_default(),
             "total_rows": sources.iter().map(|s| num(s, "rows")).sum::<u64>(),
             "total_acts_ingested": sources.iter().map(|s| num(s, "acts")).sum::<u64>(),
             "total_sections": sources.iter().map(|s| num(s, "sections")).sum::<u64>(),
             "sources": sources,
+            "bihar_stats": sources
+                .iter()
+                .find(|source| source.get("jurisdiction").and_then(|v| v.as_str()) == Some("br"))
+                .cloned()
+                .unwrap_or_else(|| serde_json::json!({"jurisdiction": "br", "acts": 0, "sections": 0, "rows": 0})),
             "malformed_rows": malformed,
             "skipped_overlay_acts": skipped,
         });
@@ -403,9 +442,9 @@ fn main() -> Result<()> {
     if seeds.is_empty() {
         return Err(anyhow!("no Acts to ingest"));
     }
-    if !opts.parquet.is_empty() {
+    if !opts.parquet.is_empty() || !opts.inputs.is_empty() {
         for seed in &seeds {
-            if seed.act_id.starts_with("ind-") {
+            if seed.act_id.starts_with("ind-") || seed.act_id.starts_with("br-") {
                 continue;
             }
             registry.insert(
@@ -424,7 +463,7 @@ fn main() -> Result<()> {
         // measured against that documented baseline so the report is stable.
         const BASELINE_SLUG_ACTS: usize = 841;
         let is_canonical = |path: &str| {
-            ["laws/central/", "laws/bihar/"]
+            ["laws/central/", "laws/states/br/"]
                 .iter()
                 .find_map(|prefix| path.strip_prefix(prefix))
                 .and_then(|rest| rest.split_once('/'))
@@ -448,7 +487,7 @@ fn main() -> Result<()> {
         report["slug_acts_remaining"] = serde_json::json!(slugs);
         report["paths_locked_from_registry"] = serde_json::json!(registry.locked);
     }
-    if !opts.parquet.is_empty() {
+    if !opts.parquet.is_empty() || !opts.inputs.is_empty() {
         let sections: usize = seeds
             .iter()
             .flat_map(|seed| &seed.revisions)

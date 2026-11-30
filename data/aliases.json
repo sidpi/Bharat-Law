@@ -60,5 +60,17 @@
   { "alias": "Constitution", "act_id": "constitution-1950" },
   { "alias": "COI", "act_id": "constitution-1950" },
   { "alias": "constitution-of-india", "act_id": "constitution-1950" },
-  { "alias": "1950-1", "act_id": "constitution-1950" }
+  { "alias": "1950-1", "act_id": "constitution-1950" },
+  { "alias": "Bihar Prohibition Act", "act_id": "br-2016-20" },
+  { "alias": "Bihar Liquor Ban Act", "act_id": "br-2016-20" },
+  { "alias": "Bihar Panchayat Raj Act", "act_id": "br-2006-6" },
+  { "alias": "BGST", "act_id": "br-2017-12" },
+  { "alias": "Bihar GST Act", "act_id": "br-2017-12" },
+  { "alias": "Bihar Land Reforms Act", "act_id": "br-1950-30" },
+  { "alias": "Bihar Municipal Act", "act_id": "br-2009-8" },
+  { "alias": "Bihar Police Act", "act_id": "br-2007-7" },
+  { "alias": "Bihar Shops and Establishments Act", "act_id": "br-1953-8" },
+  { "alias": "RTPS Bihar", "act_id": "br-2011-4" },
+  { "alias": "Right to Public Services Act Bihar", "act_id": "br-2011-4" },
+  { "alias": "Bihar Lokayukta Act", "act_id": "br-2011-22" }
 ]

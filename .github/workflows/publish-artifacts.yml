@@ -38,23 +38,7 @@ jobs:
             echo "::error::HF_TOKEN secret is required to publish artifacts; set it in repository secrets."
             exit 1
           fi
-          mkdir -p data/raw
-          fetch() {
-            dest="$1"
-            url="$2"
-            if [ -f "$dest" ]; then
-              echo "Already present: $dest"
-              return 0
-            fi
-            curl -L --fail --retry 3 --retry-delay 2 \
-              -H "Authorization: Bearer ${HF_TOKEN}" \
-              -o "$dest" "$url"
-            echo "Saved $dest ($(wc -c < "$dest") bytes)"
-          }
-          fetch data/raw/in_central_legislation.parquet \
-            "https://huggingface.co/datasets/vaquill/open-india-law/resolve/main/in_central_legislation.parquet?download=true"
-          fetch data/raw/in_bihar_legislation.parquet \
-            "https://huggingface.co/datasets/vaquill/open-india-law/resolve/main/in_bihar_legislation.parquet?download=true"
+          cargo xtask fetch
 
       - name: Build corpus and index
         run: cargo xtask build

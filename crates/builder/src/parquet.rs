@@ -17,6 +17,7 @@ use crate::types::{Chapter, RevisionSeed, SectionSeed, Seed};
 #[derive(Debug, Serialize)]
 pub struct IngestReport {
     pub source: String,
+    pub jurisdiction: String,
     pub schema_columns: Vec<String>,
     pub total_rows: usize,
     pub total_acts_ingested: usize,
@@ -118,12 +119,19 @@ pub fn canonical_id(raw: &str) -> String {
     }
 }
 
-fn law_prefix(raw_id: &str) -> &'static str {
-    if raw_id.starts_with("IND_state_") {
-        "bihar"
+fn jurisdiction_label(jurisdiction: &str) -> &'static str {
+    if jurisdiction == "br" {
+        "Bihar"
     } else {
-        "central"
+        "Central"
     }
+}
+
+fn state_handle(raw_id: &str) -> String {
+    raw_id
+        .strip_prefix("IND_state_")
+        .unwrap_or(raw_id)
+        .to_lowercase()
 }
 
 /// Prints the discovered Arrow schema and four sample rows. Called by `builder --inspect`.
@@ -272,6 +280,8 @@ pub fn load(
     aliases_path: Option<&Path>,
     overlay_keys: &[(String, String)],
     registry: &mut Registry,
+    jurisdiction: &str,
+    used_ids: &mut std::collections::HashSet<String>,
 ) -> Result<(Vec<Seed>, IngestReport)> {
     let arrow = ParquetRecordBatchReaderBuilder::try_new(File::open(path)?)
         .with_context(|| format!("opening {}", path.display()))?;
@@ -383,33 +393,56 @@ pub fn load(
             skipped.push(act.raw_id.clone());
             continue;
         }
-        let act_id = canonical_id(&act.raw_id);
-        let prefix = law_prefix(&act.raw_id);
         let canonical = act_number(&act.header, &act.title, act.year);
         let (year, number) = match canonical {
             Some((year, number)) => (year, number),
             None => (act.year, String::new()),
         };
-        let mut path = if number.is_empty() {
+        let normalised = number
+            .trim_start_matches('0')
+            .parse::<u64>()
+            .map(|n| n.to_string())
+            .unwrap_or_else(|_| number.clone());
+        let (act_id, mut path) = if jurisdiction == "br" {
+            let handle = state_handle(&act.raw_id);
+            if normalised.is_empty() {
+                let id = format!("br-{year}-{handle}");
+                malformed.push(json!({
+                    "act_id": act.raw_id,
+                    "title": act.title,
+                    "header": act.header.chars().take(300).collect::<String>(),
+                    "source_url": act.source_url,
+                    "reason": "missing or malformed act number; deterministic slug used",
+                    "path": format!("laws/states/br/slug/{id}.md"),
+                }));
+                used_ids.insert(id.clone());
+                (id.clone(), format!("laws/states/br/slug/{id}.md"))
+            } else {
+                let base = format!("br-{year}-{normalised}");
+                let id = if used_ids.insert(base.clone()) {
+                    base
+                } else {
+                    format!("{base}-{handle}")
+                };
+                used_ids.insert(id.clone());
+                (id, format!("laws/states/br/{year}/{normalised}.md"))
+            }
+        } else if normalised.is_empty() {
+            let id = canonical_id(&act.raw_id);
             malformed.push(json!({
                 "act_id": act.raw_id,
                 "title": act.title,
                 "header": act.header.chars().take(300).collect::<String>(),
                 "source_url": act.source_url,
                 "reason": "missing or malformed act number; deterministic slug used",
-                "path": format!("laws/{prefix}/{year}/{act_id}.md"),
+                "path": format!("laws/central/{year}/{id}.md"),
             }));
-            format!("laws/{prefix}/{year}/{act_id}.md")
+            used_ids.insert(id.clone());
+            (id.clone(), format!("laws/central/{year}/{id}.md"))
         } else {
-            format!(
-                "laws/{prefix}/{}/{}.md",
-                year,
-                number
-                    .trim_start_matches('0')
-                    .parse::<u64>()
-                    .map(|n| n.to_string())
-                    .unwrap_or_else(|_| number.clone())
-            )
+            let id = canonical_id(&act.raw_id);
+            used_ids.insert(id.clone());
+            (id, format!("laws/central/{year}/{normalised}.md"))
         };
         if !used_paths.insert(path.clone()) {
             malformed.push(json!({
@@ -418,9 +451,17 @@ pub fn load(
                 "header": act.header.chars().take(300).collect::<String>(),
                 "source_url": act.source_url,
                 "reason": "act number collides with another Act; deterministic slug used",
-                "path": format!("laws/{prefix}/{year}/{act_id}.md"),
+                "path": if jurisdiction == "br" {
+                    format!("laws/states/br/slug/{act_id}.md")
+                } else {
+                    format!("laws/central/{year}/{act_id}.md")
+                },
             }));
-            path = format!("laws/{prefix}/{year}/{act_id}.md");
+            path = if jurisdiction == "br" {
+                format!("laws/states/br/slug/{act_id}.md")
+            } else {
+                format!("laws/central/{year}/{act_id}.md")
+            };
             used_paths.insert(path.clone());
         }
         let key = source_key(&act.raw_id, &act.source_url);
@@ -479,6 +520,9 @@ pub fn load(
             source_publisher: act.source_publisher,
             coverage_scope: Vec::new(),
             coverage_note: String::new(),
+            jurisdiction: jurisdiction.to_string(),
+            jurisdiction_label: jurisdiction_label(jurisdiction).to_string(),
+            has_text: !chapter_list.is_empty(),
             revisions: vec![RevisionSeed {
                 id: format!("import-{}", act.raw_id),
                 date: format!("{}-01-02", year),
@@ -498,6 +542,7 @@ pub fn load(
 
     let report = IngestReport {
         source: SOURCE.to_string(),
+        jurisdiction: jurisdiction.to_string(),
         schema_columns,
         total_rows,
         total_acts_ingested: seeds.len(),

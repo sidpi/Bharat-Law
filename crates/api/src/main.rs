@@ -222,6 +222,33 @@ async fn crosswalk_handler(
     Ok(Json(db::load_crosswalk(&conn, &source)?))
 }
 
+fn resolve_redirect(alias: &str) -> Option<String> {
+    let path = std::env::var("ACT_REDIRECTS").unwrap_or_else(|_| "data/act-redirects.json".into());
+    let text = fs::read_to_string(path).ok()?;
+    let document: Value = serde_json::from_str(&text).ok()?;
+    let rows = document.get("redirects")?.as_array()?;
+    let mut current = alias.to_string();
+    for _ in 0..10 {
+        let next = rows.iter().find_map(|row| {
+            let from = row.get("from_id").and_then(Value::as_str)?;
+            if from.eq_ignore_ascii_case(&current) {
+                row.get("to_id").and_then(Value::as_str).map(str::to_string)
+            } else {
+                None
+            }
+        });
+        match next {
+            Some(to) if !to.eq_ignore_ascii_case(&current) => current = to,
+            _ => break,
+        }
+    }
+    if current.eq_ignore_ascii_case(alias) {
+        None
+    } else {
+        Some(current)
+    }
+}
+
 async fn alias_resolve_handler(
     State(state): State<AppState>,
     Query(query): Query<AliasQuery>,
@@ -231,7 +258,9 @@ async fn alias_resolve_handler(
         return Err(ApiError::bad_request("'alias' is required"));
     }
     let conn = state.open()?;
-    let act_id = db::resolve_alias(&conn, &alias)?.unwrap_or_default();
+    let act_id = db::resolve_alias(&conn, &alias)?
+        .or_else(|| resolve_redirect(&alias))
+        .unwrap_or_default();
     Ok(Json(json!({ "alias": alias, "act_id": act_id })))
 }
 

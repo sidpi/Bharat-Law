@@ -1,8 +1,15 @@
 {
-  "average_fts_query_ms": 0.16917,
+  "average_fts_query_ms": 0.23768499999999998,
   "baseline_slug_acts": 841,
-  "canonical_path_acts": 1526,
-  "db_size_bytes": 174104576,
+  "bihar_stats": {
+    "acts": 297,
+    "jurisdiction": "br",
+    "path": "data/raw/in_bihar_legislation.parquet",
+    "rows": 10909,
+    "sections": 4014
+  },
+  "canonical_path_acts": 1301,
+  "db_size_bytes": 173907968,
   "malformed_rows": [
     {
       "act_id": "IND_REP_292_1848",
@@ -2095,7 +2102,7 @@
     {
       "act_id": "IND_state_12147",
       "header": "",
-      "path": "laws/bihar/2018/ind-bihar-12147.md",
+      "path": "laws/states/br/slug/br-2018-12147.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/12147?view_type=browse",
       "title": "The Dowry Prohibition (Bihar Amendment) (Repeal) Act, 2018"
@@ -2103,7 +2110,7 @@
     {
       "act_id": "IND_state_12150",
       "header": "",
-      "path": "laws/bihar/2019/ind-bihar-12150.md",
+      "path": "laws/states/br/slug/br-2019-12150.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/12150?view_type=browse",
       "title": "The BIHAR APPROPRIATION EXCESS EXPENDITURE ACT, 2019"
@@ -2111,7 +2118,7 @@
     {
       "act_id": "IND_state_12204",
       "header": "",
-      "path": "laws/bihar/1954/ind-bihar-12204.md",
+      "path": "laws/states/br/slug/br-1954-12204.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/12204?view_type=browse",
       "title": "The BIHAR BHOODAN YAGNA ACT, 1954"
@@ -2119,7 +2126,7 @@
     {
       "act_id": "IND_state_12217",
       "header": "",
-      "path": "laws/bihar/1957/ind-bihar-12217.md",
+      "path": "laws/states/br/slug/br-1957-12217.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/12217?view_type=browse",
       "title": "The BIHAR OFFICIAL LANGUAGE (AMENDMENT) ACT, 1957"
@@ -2127,7 +2134,7 @@
     {
       "act_id": "IND_state_12225",
       "header": "",
-      "path": "laws/bihar/1981/ind-bihar-12225.md",
+      "path": "laws/states/br/slug/br-1981-12225.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/12225?view_type=browse",
       "title": "The Bihar Sugarcane (Regulation of Supply and Purchase) Act. 1981"
@@ -2135,7 +2142,7 @@
     {
       "act_id": "IND_state_13703",
       "header": "",
-      "path": "laws/bihar/2019/ind-bihar-13703.md",
+      "path": "laws/states/br/slug/br-2019-13703.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/13703?view_type=browse",
       "title": "The BIHAR ADHIKAYI WAYAY ACT 2019"
@@ -2143,7 +2150,7 @@
     {
       "act_id": "IND_state_13708",
       "header": "Act: The BIHAR STATE HIGHER EDUCATION COUNCIL Act, 2018 (Act 1 of 2018) | India | State | In Force Section 19: Proceedings of Council not to be invalidated due to defect in the constitution of the council -** Th",
-      "path": "laws/bihar/2018/ind-bihar-13708.md",
+      "path": "laws/states/br/slug/br-2018-1-13708.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/13708?view_type=browse",
       "title": "The BIHAR STATE HIGHER EDUCATION COUNCIL Act, 2018"
@@ -2151,7 +2158,7 @@
     {
       "act_id": "IND_state_14923",
       "header": "",
-      "path": "laws/bihar/2020/ind-bihar-14923.md",
+      "path": "laws/states/br/slug/br-2020-14923.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/14923?view_type=browse",
       "title": "The BIHAR APPROPRIATION (No.-2) ACT, 2020"
@@ -2159,7 +2166,7 @@
     {
       "act_id": "IND_state_14924",
       "header": "",
-      "path": "laws/bihar/2020/ind-bihar-14924.md",
+      "path": "laws/states/br/slug/br-2020-14924.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/14924?view_type=browse",
       "title": "The Bihar Fiscal Responsibility and Budget Management (Amendment) ACT, 2020"
@@ -2167,7 +2174,7 @@
     {
       "act_id": "IND_state_16014",
       "header": "",
-      "path": "laws/bihar/2020/ind-bihar-16014.md",
+      "path": "laws/states/br/slug/br-2020-16014.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/16014?view_type=browse",
       "title": "The FACTORIES ( BIHAR AMENDMENT) ACT, 2020"
@@ -2175,7 +2182,7 @@
     {
       "act_id": "IND_state_16015",
       "header": "",
-      "path": "laws/bihar/2020/ind-bihar-16015.md",
+      "path": "laws/states/br/slug/br-2020-16015.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/16015?view_type=browse",
       "title": "The INDUSTRIAL DISPUTES (BIHAR AMENDMENT) ACT, 2020"
@@ -2183,7 +2190,7 @@
     {
       "act_id": "IND_state_16017",
       "header": "",
-      "path": "laws/bihar/2020/ind-bihar-16017.md",
+      "path": "laws/states/br/slug/br-2020-16017.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/16017?view_type=browse",
       "title": "The Bihar Fiscal Responsibility and Budget Management (Amendment) ACT, 2020"
@@ -2191,7 +2198,7 @@
     {
       "act_id": "IND_state_16020",
       "header": "",
-      "path": "laws/bihar/2020/ind-bihar-16020.md",
+      "path": "laws/states/br/slug/br-2020-16020.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/16020?view_type=browse",
       "title": "The BIHAR MUNICIPAL (AMENDMENT) ACT, 2020"
@@ -2199,7 +2206,7 @@
     {
       "act_id": "IND_state_19727",
       "header": "",
-      "path": "laws/bihar/2021/ind-bihar-19727.md",
+      "path": "laws/states/br/slug/br-2021-19727.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/19727?view_type=browse",
       "title": "The BIHAR GOODS AND SERVICES TAX (AMENDMENT) ACT, 2021"
@@ -2207,7 +2214,7 @@
     {
       "act_id": "IND_state_19797",
       "header": "Act: The Bihar Goods and Services Tax (Amendment) Act, 2020 (Act 7 of 2020) | India | State | In Force Section 2: Insertion of new section 168A in Act 12 of 2017",
-      "path": "laws/bihar/2020/ind-bihar-19797.md",
+      "path": "laws/states/br/slug/br-2020-7-19797.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/19797?view_type=browse",
       "title": "The Bihar Goods and Services Tax (Amendment) Act, 2020"
@@ -2215,7 +2222,7 @@
     {
       "act_id": "IND_state_19798",
       "header": "Act: The Bihar Goods and Services Tax (Second Amendment) Act, 2020 (Act 9 of 2020) | India | State | In Force Section 2: Amendment of section 2",
-      "path": "laws/bihar/2020/ind-bihar-19798.md",
+      "path": "laws/states/br/slug/br-2020-9-19798.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/19798?view_type=browse",
       "title": "The Bihar Goods and Services Tax (Second Amendment) Act, 2020"
@@ -2223,7 +2230,7 @@
     {
       "act_id": "IND_state_19854",
       "header": "Act: The Bihar State Minorities Commision Act | India | State | In Force Chapter I: 1. Short title, extent and commencement—(1) This Act may be called the Bihar State Minorities Commission Act, 1991.",
-      "path": "laws/bihar/2000/ind-bihar-19854.md",
+      "path": "laws/states/br/slug/br-2000-19854.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/19854?view_type=browse",
       "title": "The Bihar State Minorities Commision Act"
@@ -2231,7 +2238,7 @@
     {
       "act_id": "IND_state_19856",
       "header": "",
-      "path": "laws/bihar/2008/ind-bihar-19856.md",
+      "path": "laws/states/br/slug/br-2008-19856.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/19856?view_type=browse",
       "title": "The Bihar State Election Authority Act, 2008"
@@ -2239,7 +2246,7 @@
     {
       "act_id": "IND_state_19949",
       "header": "",
-      "path": "laws/bihar/1959/ind-bihar-19949.md",
+      "path": "laws/states/br/slug/br-1959-19949.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/19949?view_type=browse",
       "title": "The Arms Act 1959."
@@ -2247,7 +2254,7 @@
     {
       "act_id": "IND_state_20065",
       "header": "",
-      "path": "laws/bihar/2000/ind-bihar-20065.md",
+      "path": "laws/states/br/slug/br-2000-20065.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20065?view_type=browse",
       "title": "The Enacted under ARTICLE 309 of THE INDIAN CONSTITUTION"
@@ -2255,7 +2262,7 @@
     {
       "act_id": "IND_state_20172",
       "header": "Act: The Bihar Contingency fund  Act | India | State | In Force Section 2: The Contingency Fund of Bihar shall be held on behalf of the Governor of Bihar by the Secretary to the Government of Bihar, Finance Department",
-      "path": "laws/bihar/2000/ind-bihar-20172.md",
+      "path": "laws/states/br/slug/br-2000-20172.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20172?view_type=browse",
       "title": "The Bihar Contingency fund  Act"
@@ -2263,7 +2270,7 @@
     {
       "act_id": "IND_state_20173",
       "header": "",
-      "path": "laws/bihar/2000/ind-bihar-20173.md",
+      "path": "laws/states/br/slug/br-2000-20173.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20173?view_type=browse",
       "title": "The Bihar Contingency Fund (Hindi)"
@@ -2271,7 +2278,7 @@
     {
       "act_id": "IND_state_20177",
       "header": "Act: The Companies Act | India | State | In Force Section 4(2): (i)The Company is to be a private Company and accordingly:",
-      "path": "laws/bihar/2000/ind-bihar-20177.md",
+      "path": "laws/states/br/slug/br-2000-20177.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20177?view_type=browse",
       "title": "The Companies Act"
@@ -2279,7 +2286,7 @@
     {
       "act_id": "IND_state_20179",
       "header": "",
-      "path": "laws/bihar/2023/ind-bihar-20179.md",
+      "path": "laws/states/br/slug/br-2023-20179.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20179?view_type=browse",
       "title": "The Bihar Ferryghat Settlement and Management Act, 2023"
@@ -2287,7 +2294,7 @@
     {
       "act_id": "IND_state_20181",
       "header": "",
-      "path": "laws/bihar/2006/ind-bihar-20181.md",
+      "path": "laws/states/br/slug/br-2006-20181.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20181?view_type=browse",
       "title": "The Bihar Fiscal Responsibility and Budget Management Act, 2006 Hindi"
@@ -2295,7 +2302,7 @@
     {
       "act_id": "IND_state_20363",
       "header": "",
-      "path": "laws/bihar/2000/ind-bihar-20363.md",
+      "path": "laws/states/br/slug/br-2000-20363.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20363?view_type=browse",
       "title": "The Handloom"
@@ -2303,7 +2310,7 @@
     {
       "act_id": "IND_state_20367",
       "header": "",
-      "path": "laws/bihar/1923/ind-bihar-20367.md",
+      "path": "laws/states/br/slug/br-1923-20367.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20367?view_type=browse",
       "title": "The BOILERS ACT, 1923"
@@ -2311,7 +2318,7 @@
     {
       "act_id": "IND_state_20558",
       "header": "Act: The Bihar Biofuel policy | India | State | In Force Section 12: T8 Y g 3 Rf § wird @Ff don 31 W, 2028 9@ @ @A",
-      "path": "laws/bihar/2000/ind-bihar-20558.md",
+      "path": "laws/states/br/slug/br-2000-20558.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20558?view_type=browse",
       "title": "The Bihar Biofuel policy"
@@ -2319,7 +2326,7 @@
     {
       "act_id": "IND_state_20559",
       "header": "Act: The Bihar Ethonal Policy | India | State | In Force Section 8: ~** -;ftf('r -q ~ 00 cf; cnff 3Tcl- M \\Jll ~ 3T~€llfTJCI> ~ !'Ilctlli'!\"1 -;ftf('r, 2016 3T~ \"11~\"\"I",
-      "path": "laws/bihar/2000/ind-bihar-20559.md",
+      "path": "laws/states/br/slug/br-2000-20559.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20559?view_type=browse",
       "title": "The Bihar Ethonal Policy"
@@ -2327,7 +2334,7 @@
     {
       "act_id": "IND_state_20560",
       "header": "",
-      "path": "laws/bihar/2015/ind-bihar-20560.md",
+      "path": "laws/states/br/slug/br-2015-20560.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20560?view_type=browse",
       "title": "The Industry Extenction Officer Cadre Manual 2015"
@@ -2335,7 +2342,7 @@
     {
       "act_id": "IND_state_20561",
       "header": "Act: The Leather & Textile Policy | India | State | In Force Section 1: lrcq ${cn{[gRr ] v-q fr 4{e VcI[q,r3 ] d e}a[r} ] frisr o}[qif,Trf?.r -qrt=\\.}]",
-      "path": "laws/bihar/2000/ind-bihar-20561.md",
+      "path": "laws/states/br/slug/br-2000-20561.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20561?view_type=browse",
       "title": "The Leather & Textile Policy"
@@ -2343,7 +2350,7 @@
     {
       "act_id": "IND_state_20562",
       "header": "Act: The MMUY | India | State | In Force Section 11: प्रस्ताव पर राज्य मंत्रिपरिषद द्वारा दिनांक 25.09.2023 की बैठक में मद संख्या 05 के रूप में स्वीकृति प्रदान की गयी है।",
-      "path": "laws/bihar/2000/ind-bihar-20562.md",
+      "path": "laws/states/br/slug/br-2000-20562.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20562?view_type=browse",
       "title": "The MMUY"
@@ -2351,7 +2358,7 @@
     {
       "act_id": "IND_state_20565",
       "header": "",
-      "path": "laws/bihar/2014/ind-bihar-20565.md",
+      "path": "laws/states/br/slug/br-2014-20565.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20565?view_type=browse",
       "title": "The APPRENTICES (AMENDMENT) ACT, 2014"
@@ -2359,7 +2366,7 @@
     {
       "act_id": "IND_state_20566",
       "header": "Act: The BIHAR MOLASSES (CONTROL) ACT, 1947 (Act 6 of 1947) | India | State | In Force Section 4: **Validation of collection of administrative charges** :- Notwithstanding any judgment, decree, or o",
-      "path": "laws/bihar/1947/ind-bihar-20566.md",
+      "path": "laws/states/br/slug/br-1947-6-20566.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20566?view_type=browse",
       "title": "The BIHAR MOLASSES (CONTROL) ACT, 1947"
@@ -2367,7 +2374,7 @@
     {
       "act_id": "IND_state_20569",
       "header": "Act: The EMPLOYMENT EXCHANGES (COMPULSORY NOTIFICATION OF VACANCIES) | India | State | In Force Section 7: Penalties",
-      "path": "laws/bihar/2000/ind-bihar-20569.md",
+      "path": "laws/states/br/slug/br-2000-20569.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20569?view_type=browse",
       "title": "The EMPLOYMENT EXCHANGES (COMPULSORY NOTIFICATION OF VACANCIES)"
@@ -2375,7 +2382,7 @@
     {
       "act_id": "IND_state_20570",
       "header": "Act: The bihar laghu udyami yojna | India | State | In Force Section 3: o Tt 7 onfdf U W TN uRaR 2| 39T anavgedr & e IRIRT & e e @ forw ves fa9y sifa g«rar s drfes g1 TRI9 gRARI § BH W BH U WG Bl ISR Bl A SUAET & WY |",
-      "path": "laws/bihar/2000/ind-bihar-20570.md",
+      "path": "laws/states/br/slug/br-2000-20570.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20570?view_type=browse",
       "title": "The bihar laghu udyami yojna"
@@ -2383,7 +2390,7 @@
     {
       "act_id": "IND_state_20575",
       "header": "Act: The Bihar Logistic Policy | India | State | In Force Section 10: CCTV system for each unit for continuous monitoring with storage back-up of at-least 1 month",
-      "path": "laws/bihar/2000/ind-bihar-20575.md",
+      "path": "laws/states/br/slug/br-2000-20575.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20575?view_type=browse",
       "title": "The Bihar Logistic Policy"
@@ -2391,7 +2398,7 @@
     {
       "act_id": "IND_state_20579",
       "header": "Act: The Bihar Udyog Seva sambhag | India | State | In Force Section 19: m|__mwar mmmw = wmhfirrrf'",
-      "path": "laws/bihar/2000/ind-bihar-20579.md",
+      "path": "laws/states/br/slug/br-2000-20579.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/20579?view_type=browse",
       "title": "The Bihar Udyog Seva sambhag"
@@ -2399,7 +2406,7 @@
     {
       "act_id": "IND_state_4694",
       "header": "",
-      "path": "laws/bihar/2018/ind-bihar-4694.md",
+      "path": "laws/states/br/slug/br-2018-4694.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/4694?view_type=browse",
       "title": "The Bihar Prohibition and Excise (Amendment) Act, 2018"
@@ -2407,7 +2414,7 @@
     {
       "act_id": "IND_state_4695",
       "header": "Act: The BIHAR FINANCE ACT 2018 (Act 11 of 2018) | India | State | In Force Section 9: Validation**",
-      "path": "laws/bihar/2018/ind-bihar-4695.md",
+      "path": "laws/states/br/slug/br-2018-11-4695.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/4695?view_type=browse",
       "title": "The BIHAR FINANCE ACT 2018"
@@ -2415,7 +2422,7 @@
     {
       "act_id": "IND_state_5005",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5005.md",
+      "path": "laws/states/br/slug/br-2017-5005.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5005?view_type=browse",
       "title": "The Bihar Special Security Group (Amendment) Act, 2017"
@@ -2423,7 +2430,7 @@
     {
       "act_id": "IND_state_5006",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5006.md",
+      "path": "laws/states/br/slug/br-2017-5006.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5006?view_type=browse",
       "title": "The BIHAR SPECIAL SURVEY AND SETTLEMENT (AMENDMENT) ACT, 2017"
@@ -2431,7 +2438,7 @@
     {
       "act_id": "IND_state_5011",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5011.md",
+      "path": "laws/states/br/slug/br-2017-5011.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5011?view_type=browse",
       "title": "The BIHAR TAXATION LAW (AMENDMENT AND VALIDATION) ACT, 2017"
@@ -2439,7 +2446,7 @@
     {
       "act_id": "IND_state_5023",
       "header": "",
-      "path": "laws/bihar/2018/ind-bihar-5023.md",
+      "path": "laws/states/br/slug/br-2018-5023.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5023?view_type=browse",
       "title": "The BIHAR ELECTRICITY DUTY ACT, 2018"
@@ -2447,7 +2454,7 @@
     {
       "act_id": "IND_state_5507",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5507.md",
+      "path": "laws/states/br/slug/br-2017-5507.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5507?view_type=browse",
       "title": "The BIHAR STATE WATER AND SEWAGE BOARD (REPEAL) ACT, 2017"
@@ -2455,7 +2462,7 @@
     {
       "act_id": "IND_state_5798",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5798.md",
+      "path": "laws/states/br/slug/br-2017-5798.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5798?view_type=browse",
       "title": "The Bihar Agricultural and Rural Area Development Agency (Repeal) Act, 2017"
@@ -2463,7 +2470,7 @@
     {
       "act_id": "IND_state_5837",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5837.md",
+      "path": "laws/states/br/slug/br-2017-5837.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5837?view_type=browse",
       "title": "The BIHAR AGRICULTURE MARKET YARD LAND TRANSFER ACT, 2017"
@@ -2471,7 +2478,7 @@
     {
       "act_id": "IND_state_5840",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5840.md",
+      "path": "laws/states/br/slug/br-2017-5840.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5840?view_type=browse",
       "title": "The BIHAR MEDICAL (AMENDMENT) ACT, 2017"
@@ -2479,7 +2486,7 @@
     {
       "act_id": "IND_state_5845",
       "header": "",
-      "path": "laws/bihar/2017/ind-bihar-5845.md",
+      "path": "laws/states/br/slug/br-2017-5845.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5845?view_type=browse",
       "title": "The Bihar Private University (Amendment) Act, 2017"
@@ -2487,7 +2494,7 @@
     {
       "act_id": "IND_state_5851",
       "header": "Act: The Patna University (Amendment) Act, 2017 (Act 10 of 2017) | India | State | In Force Section 2: Amendment in Section-2 of Bihar Act, 24, 1976—** The main part of section 2 (r) of the Patna University Act, 1976 (Bihar Act 24, 1976) shall be substituted by the following:-",
-      "path": "laws/bihar/2017/ind-bihar-5851.md",
+      "path": "laws/states/br/slug/br-2017-10-5851.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/5851?view_type=browse",
       "title": "The Patna University (Amendment) Act, 2017"
@@ -2495,7 +2502,7 @@
     {
       "act_id": "IND_state_6022",
       "header": "",
-      "path": "laws/bihar/2016/ind-bihar-6022.md",
+      "path": "laws/states/br/slug/br-2016-6022.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6022?view_type=browse",
       "title": "The Bihar Fiscal Responsibility and Budget Management(Amendment) Act, 2016"
@@ -2503,7 +2510,7 @@
     {
       "act_id": "IND_state_6025",
       "header": "",
-      "path": "laws/bihar/2016/ind-bihar-6025.md",
+      "path": "laws/states/br/slug/br-2016-6025.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6025?view_type=browse",
       "title": "The Bihar Municipal (Amendment) Act, 2016"
@@ -2511,7 +2518,7 @@
     {
       "act_id": "IND_state_6026",
       "header": "",
-      "path": "laws/bihar/2016/ind-bihar-6026.md",
+      "path": "laws/states/br/slug/br-2016-6026.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6026?view_type=browse",
       "title": "The Bihar Panchayat Raj (Amendment) Act, 2016"
@@ -2519,7 +2526,7 @@
     {
       "act_id": "IND_state_6032",
       "header": "Act: The Bihar Excise (Amendment) Act, 2016 (Act 3 of 2016) | India | State | In Force Section 7(3): The amendment and substitution of the provisions under Chapter VIII, \"Offences and Penalties\" of the Bihar and Orissa Act II of 1915",
-      "path": "laws/bihar/2016/ind-bihar-6032.md",
+      "path": "laws/states/br/slug/br-2016-3-6032.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6032?view_type=browse",
       "title": "The Bihar Excise (Amendment) Act, 2016"
@@ -2527,7 +2534,7 @@
     {
       "act_id": "IND_state_6035",
       "header": "",
-      "path": "laws/bihar/2016/ind-bihar-6035.md",
+      "path": "laws/states/br/slug/br-2016-6035.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6035?view_type=browse",
       "title": "The Bihar Police Sub-ordinate Services Commission Act, 2016"
@@ -2535,7 +2542,7 @@
     {
       "act_id": "IND_state_6036",
       "header": "",
-      "path": "laws/bihar/2016/ind-bihar-6036.md",
+      "path": "laws/states/br/slug/br-2016-6036.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6036?view_type=browse",
       "title": "The BIHAR VALUE ADDED TAX ACT, 2016"
@@ -2543,7 +2550,7 @@
     {
       "act_id": "IND_state_6201",
       "header": "",
-      "path": "laws/bihar/2015/ind-bihar-6201.md",
+      "path": "laws/states/br/slug/br-2015-6201.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6201?view_type=browse",
       "title": "The Aryabhatta Knowledge University (Amendment) Act, 2015"
@@ -2551,7 +2558,7 @@
     {
       "act_id": "IND_state_6204",
       "header": "",
-      "path": "laws/bihar/2014/ind-bihar-6204.md",
+      "path": "laws/states/br/slug/br-2014-6204.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6204?view_type=browse",
       "title": "The Bihar Panchayat Raj (Amendment) Act, 2014"
@@ -2559,7 +2566,7 @@
     {
       "act_id": "IND_state_6205",
       "header": "",
-      "path": "laws/bihar/2014/ind-bihar-6205.md",
+      "path": "laws/states/br/slug/br-2014-6205.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6205?view_type=browse",
       "title": "The Bihar Panchayat Raj (Amendment) Act, 2014"
@@ -2567,7 +2574,7 @@
     {
       "act_id": "IND_state_6206",
       "header": "",
-      "path": "laws/bihar/2015/ind-bihar-6206.md",
+      "path": "laws/states/br/slug/br-2015-6206.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6206?view_type=browse",
       "title": "The Bihar Panchayat Raj (Amendment) Act, 2015"
@@ -2575,7 +2582,7 @@
     {
       "act_id": "IND_state_6211",
       "header": "",
-      "path": "laws/bihar/2015/ind-bihar-6211.md",
+      "path": "laws/states/br/slug/br-2015-6211.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6211?view_type=browse",
       "title": "The Bihar State Universities (Amendment) Act, 2015"
@@ -2583,7 +2590,7 @@
     {
       "act_id": "IND_state_6283",
       "header": "Act: The Bihar Combined Entrance Competitive Examination (Amendment) Act, 2013 (Act 8 of 2013) | India | State | In Force Section 1: **Short Title, Extent and Commencement",
-      "path": "laws/bihar/2013/ind-bihar-6283.md",
+      "path": "laws/states/br/slug/br-2013-8-6283.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6283?view_type=browse",
       "title": "The Bihar Combined Entrance Competitive Examination (Amendment) Act, 2013"
@@ -2591,7 +2598,7 @@
     {
       "act_id": "IND_state_6285",
       "header": "",
-      "path": "laws/bihar/2013/ind-bihar-6285.md",
+      "path": "laws/states/br/slug/br-2013-6285.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6285?view_type=browse",
       "title": "The Bihar Private Universities Act, 2013"
@@ -2599,7 +2606,7 @@
     {
       "act_id": "IND_state_6292",
       "header": "Act: The BIHAR STATE UNIVERSITIES (AMENDMENT) ACT, 2013 (Act 14 of 2013) | India | State | In Force Section 2: **Amendment of section 10 of Bihar Act, 23 of 1976**",
-      "path": "laws/bihar/2013/ind-bihar-6292.md",
+      "path": "laws/states/br/slug/br-2013-14-6292.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/6292?view_type=browse",
       "title": "The BIHAR STATE UNIVERSITIES (AMENDMENT) ACT, 2013"
@@ -2607,7 +2614,7 @@
     {
       "act_id": "IND_state_7721",
       "header": "",
-      "path": "laws/bihar/2019/ind-bihar-7721.md",
+      "path": "laws/states/br/slug/br-2019-7721.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/7721?view_type=browse",
       "title": "The Bihar Elementary School Education Committee (Repeal) Act, 2019"
@@ -2615,7 +2622,7 @@
     {
       "act_id": "IND_state_7723",
       "header": "",
-      "path": "laws/bihar/2019/ind-bihar-7723.md",
+      "path": "laws/states/br/slug/br-2019-7723.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/7723?view_type=browse",
       "title": "The Bihar Private Schools ( Fee Regulation) Act, 2019"
@@ -2623,7 +2630,7 @@
     {
       "act_id": "IND_state_7875",
       "header": "",
-      "path": "laws/bihar/2012/ind-bihar-7875.md",
+      "path": "laws/states/br/slug/br-2012-7875.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/7875?view_type=browse",
       "title": "The Bihar Value Added Tax (Amendment) Act, 2012"
@@ -2631,7 +2638,7 @@
     {
       "act_id": "IND_state_7878",
       "header": "",
-      "path": "laws/bihar/2011/ind-bihar-7878.md",
+      "path": "laws/states/br/slug/br-2011-7878.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/7878?view_type=browse",
       "title": "The BIHAR STAFF SELECTION COMMISSION (AMENDMENT) ACT, 2011"
@@ -2639,7 +2646,7 @@
     {
       "act_id": "IND_state_8225",
       "header": "Act: The BIHAR CO-OPERATIVE SOCIETY (AMENDMENT) Act, 2009 (Act 4 of 2009) | India | State | In Force Section 1: _Short title, extent and commencement",
-      "path": "laws/bihar/2009/ind-bihar-8225.md",
+      "path": "laws/states/br/slug/br-2009-4-8225.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/8225?view_type=browse",
       "title": "The BIHAR CO-OPERATIVE SOCIETY (AMENDMENT) Act, 2009"
@@ -2647,7 +2654,7 @@
     {
       "act_id": "IND_state_8235",
       "header": "",
-      "path": "laws/bihar/2008/ind-bihar-8235.md",
+      "path": "laws/states/br/slug/br-2008-8235.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/8235?view_type=browse",
       "title": "The BIHAR VALUE ADDED TAX (AMENDMENT) ACT, 2008"
@@ -2655,7 +2662,7 @@
     {
       "act_id": "IND_state_8238",
       "header": "",
-      "path": "laws/bihar/2008/ind-bihar-8238.md",
+      "path": "laws/states/br/slug/br-2008-8238.md",
       "reason": "missing or malformed act number; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/8238?view_type=browse",
       "title": "The Court Fees (Bihar Amendment) ACT, 2008"
@@ -2663,13 +2670,13 @@
     {
       "act_id": "IND_state_8245",
       "header": "Act: The BIHAR AGRICULTURE LAND (CONVERSION FOR NON-AGRICULTURE PURPOSES) ACT, 2010 (Act 11 of 2010) | India | State | In Force Section 14: _Power to remove difficulties_ . -- If any difficulty arises in giving effect to the provisions of this Act, the Government may, by an order published in the Bi",
-      "path": "laws/bihar/2010/ind-bihar-8245.md",
+      "path": "laws/states/br/slug/br-2010-11-8245.md",
       "reason": "act number collides with another Act; deterministic slug used",
       "source_url": "https://www.indiacode.nic.in/handle/123456789/8245?view_type=browse",
       "title": "The BIHAR AGRICULTURE LAND (CONVERSION FOR NON-AGRICULTURE PURPOSES) ACT, 2010"
     }
   ],
-  "paths_locked_from_registry": 0,
+  "paths_locked_from_registry": 1859,
   "schema_columns": [
     "act_id",
     "chunk_id",
@@ -2709,19 +2716,21 @@
     "IND_central_2187",
     "IND_central_22037"
   ],
-  "slug_acts_remaining": 333,
-  "slug_acts_upgraded": 508,
-  "slug_fallback_acts": 333,
+  "slug_acts_remaining": 261,
+  "slug_acts_upgraded": 580,
+  "slug_fallback_acts": 261,
   "source": "vaquill/open-india-law (CC BY 4.0) via India Code",
   "sources": [
     {
       "acts": 1562,
+      "jurisdiction": "central",
       "path": "data/raw/in_central_legislation.parquet",
       "rows": 74484,
       "sections": 38461
     },
     {
       "acts": 297,
+      "jurisdiction": "br",
       "path": "data/raw/in_bihar_legislation.parquet",
       "rows": 10909,
       "sections": 4014

@@ -25,7 +25,8 @@ All commands go through the cross-platform `xtask` runner (no make, bash or Powe
 setup; the same command works in a PowerShell terminal and in Linux CI):
 
 ```sh
-cargo xtask build   # Parquet + overlays -> data/laws-repo, then data/laws.db
+cargo xtask fetch   # download Central + Bihar Parquet (needs HF_TOKEN if missing)
+cargo xtask build   # Central + Bihar Parquet + overlays -> data/laws-repo, then data/laws.db
 cargo xtask dev     # API on :8181 and Next.js on :3000, concurrently
 cargo xtask test    # cargo test --workspace + production Playwright smoke suite
 ```
@@ -36,8 +37,13 @@ crates need it. Then open <http://127.0.0.1:3000>. API docs: <http://127.0.0.1:3
 Before the first build, fetch the gated dataset (set `HF_TOKEN`):
 
 ```sh
-./scripts/fetch_central_parquet.sh
+cargo xtask fetch
 ```
+
+Bihar State Acts are ingested under `laws/states/br/<year>/<act_number>.md` with IDs like
+`br-2016-20`; PDF-only Acts (no extracted sections) remain present with `has_text: false`.
+`data/act-redirects.json` permanently maps locked slug IDs to canonical IDs so citations
+survive later upgrades.
 
 Fast seed-only CI path, without the corpus:
 

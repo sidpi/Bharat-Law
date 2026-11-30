@@ -63,12 +63,29 @@ test("instant search finds an act by alias and by clause", async ({ page }) => {
     page.locator('[aria-live="polite"] ul li a[href="/acts/ind-central-20062"]').first(),
   ).toBeVisible();
 
-  await search.fill("public order");
+  await search.fill("protection of life and personal liberty");
   await expect(results.first()).toContainText("Constitution of India");
   await shot(page, "search-results");
 
   await results.first().click();
   await expect(page).toHaveURL(/\/acts\/constitution-1950/);
+});
+
+test("Bihar aliases and the permanent redirect map resolve", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const search = page.getByRole("searchbox", { name: "Search Indian statutes" });
+  await search.fill("BGST");
+  await expect(
+    page.locator('[aria-live="polite"] ul li a[href="/acts/br-2017-12"]').first(),
+  ).toBeVisible();
+
+  const resolved = await page.evaluate(async () => {
+    const response = await fetch(
+      "http://127.0.0.1:8181/api/aliases/resolve?alias=constitution-of-india",
+    );
+    return (await response.json()) as { act_id: string };
+  });
+  expect(resolved.act_id).toBe("constitution-1950");
 });
 
 test("constitution revision selector and reconstructed coverage note", async ({ page }) => {

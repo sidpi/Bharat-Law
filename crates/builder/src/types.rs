@@ -18,7 +18,23 @@ pub struct Seed {
     pub coverage_scope: Vec<String>,
     #[serde(default)]
     pub coverage_note: String,
+    #[serde(default = "default_jurisdiction")]
+    pub jurisdiction: String,
+    #[serde(default = "default_jurisdiction_label")]
+    pub jurisdiction_label: String,
+    #[serde(default = "default_has_text")]
+    pub has_text: bool,
     pub revisions: Vec<RevisionSeed>,
+}
+
+fn default_jurisdiction() -> String {
+    "central".to_string()
+}
+fn default_jurisdiction_label() -> String {
+    "Central".to_string()
+}
+fn default_has_text() -> bool {
+    true
 }
 
 #[derive(Debug, Clone, Deserialize)]
