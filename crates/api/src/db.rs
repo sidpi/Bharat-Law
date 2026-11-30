@@ -419,15 +419,140 @@ fn act_number_path(q: &str) -> Option<String> {
     })
 }
 
-/// Quote every whitespace-separated token, strip user-supplied double quotes,
-/// and join with AND so the FTS expression cannot be forged into other syntax.
-fn fts_query(q: &str) -> String {
-    q.split_whitespace()
-        .map(|t| t.replace('"', ""))
+/// Keep only alphanumeric tokens: citations such as `19(2)`, `45/2023` and
+/// `66-A` then become harmless FTS terms instead of operators or column filters.
+fn fts_tokens(q: &str) -> Vec<String> {
+    q.split(|c: char| !c.is_alphanumeric())
         .filter(|t| !t.is_empty())
+        .map(str::to_string)
+        .collect()
+}
+
+/// Prefer an exact phrase (the way legal clauses are quoted), then fall back to
+/// AND-of-terms so unrelated but co-occurring language still finds results.
+fn fts_queries(q: &str) -> Vec<String> {
+    let tokens = fts_tokens(q);
+    if tokens.is_empty() {
+        return Vec::new();
+    }
+    let phrase = format!("\"{}\"", tokens.join(" "));
+    let terms = tokens
+        .iter()
         .map(|t| format!("\"{t}\""))
         .collect::<Vec<_>>()
-        .join(" AND ")
+        .join(" AND ");
+    if phrase == terms {
+        vec![phrase]
+    } else {
+        vec![phrase, terms]
+    }
+}
+
+fn act_in_jurisdiction(act_id: &str, jurisdiction: &str) -> bool {
+    match jurisdiction {
+        "central" => !act_id.starts_with("constitution-") && !act_id.starts_with("br-"),
+        "constitution" => act_id.starts_with("constitution-"),
+        "br" | "bihar" => act_id.starts_with("br-"),
+        _ => true,
+    }
+}
+
+fn apply_filters(
+    sql: &mut String,
+    params: &mut Vec<String>,
+    branch: Option<&str>,
+    jurisdiction: &str,
+) {
+    if let Some(b) = branch {
+        sql.push_str(" AND a.branch=?");
+        params.push(b.to_string());
+    }
+    if let Some(filter) = jurisdiction_filter(jurisdiction) {
+        sql.push_str(" AND ");
+        sql.push_str(filter);
+    }
+}
+
+fn jurisdiction_filter(jurisdiction: &str) -> Option<&'static str> {
+    match jurisdiction {
+        "central" => Some("a.act_id NOT LIKE 'constitution-%' AND a.act_id NOT LIKE 'br-%'"),
+        "constitution" => Some("a.act_id LIKE 'constitution-%'"),
+        "br" | "bihar" => Some("a.act_id LIKE 'br-%'"),
+        _ => None,
+    }
+}
+
+fn authority_factor(act_id: &str, status: &str, named_acts: &HashSet<String>) -> f64 {
+    let base = if act_id.starts_with("constitution-") {
+        1.35
+    } else if act_id.starts_with("br-") {
+        1.00
+    } else {
+        1.10
+    };
+    if status.eq_ignore_ascii_case("repealed") && !named_acts.contains(act_id) {
+        base * 0.65
+    } else {
+        base
+    }
+}
+
+/// Recognise `<alias/title> <section>` and exact Act pointers before free text.
+fn act_pointer(conn: &Connection, q: &str) -> Option<(String, Option<String>)> {
+    let direct = resolve_alias(conn, q)
+        .ok()
+        .flatten()
+        .or_else(|| {
+            act_number_path(q).and_then(|pattern| {
+                conn.query_row(
+                    "SELECT act_id FROM acts WHERE path LIKE ?1 ESCAPE '\\' LIMIT 1",
+                    [pattern],
+                    |r| r.get::<_, String>(0),
+                )
+                .ok()
+            })
+        })
+        .or_else(|| {
+            conn.query_row(
+                "SELECT act_id FROM acts WHERE LOWER(title)=LOWER(?1) \
+                 OR LOWER(short_title)=LOWER(?1) LIMIT 1",
+                [q],
+                |r| r.get::<_, String>(0),
+            )
+            .ok()
+        });
+    if direct.is_some() {
+        return direct.map(|id| (id, None));
+    }
+
+    let words: Vec<&str> = q.split_whitespace().collect();
+    if words.len() < 2 {
+        return None;
+    }
+    let section = words[words.len() - 1]
+        .trim_matches(|c: char| !c.is_alphanumeric())
+        .to_string();
+    if !section.chars().any(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let prefix = words[..words.len() - 1].join(" ");
+    let act_id = if prefix.eq_ignore_ascii_case("article") || prefix.eq_ignore_ascii_case("art") {
+        "constitution-1950".to_string()
+    } else {
+        resolve_alias(conn, &prefix)
+            .ok()
+            .flatten()
+            .or_else(|| {
+                conn.query_row(
+                    "SELECT act_id FROM acts WHERE LOWER(title)=LOWER(?1) \
+                     OR LOWER(short_title)=LOWER(?1) LIMIT 1",
+                    [&prefix],
+                    |r| r.get::<_, String>(0),
+                )
+                .ok()
+            })?
+    };
+    Some((act_id, Some(section)))
 }
 
 fn snippet(body: &str) -> String {
@@ -444,10 +569,20 @@ fn snippet(body: &str) -> String {
     }
 }
 
-fn add_hit(hits: &mut Vec<SearchHit>, seen: &mut HashSet<String>, hit: SearchHit) {
+struct RankedHit {
+    hit: SearchHit,
+    score: f64,
+}
+
+fn add_ranked(
+    hits: &mut Vec<RankedHit>,
+    seen: &mut HashSet<String>,
+    hit: SearchHit,
+    score: f64,
+) {
     let key = format!("{}|{}|{}", hit.act_id, hit.match_type, hit.section_num);
     if seen.insert(key) {
-        hits.push(hit);
+        hits.push(RankedHit { hit, score });
     }
 }
 
@@ -472,10 +607,11 @@ fn map_number_hit(r: &Row<'_>) -> rusqlite::Result<SearchHit> {
 
 fn priority(match_type: &str) -> u8 {
     match match_type {
-        "title" => 0,
-        "alias" => 1,
-        "number" => 2,
-        _ => 3,
+        "section" | "act" => 0,
+        "title" => 1,
+        "alias" => 2,
+        "number" => 3,
+        _ => 4,
     }
 }
 
@@ -484,17 +620,28 @@ pub fn search(
     query: &str,
     branch: Option<&str>,
 ) -> rusqlite::Result<SearchResponse> {
+    search_in(conn, query, branch, "all")
+}
+
+/// Ranked search: instant pointers first, then weighted BM25 with statutory
+/// authority. `jurisdiction` is `all`, `central`, `constitution` or `br`.
+pub fn search_in(
+    conn: &Connection,
+    query: &str,
+    branch: Option<&str>,
+    jurisdiction: &str,
+) -> rusqlite::Result<SearchResponse> {
     let q = query.trim();
-    let mut hits: Vec<SearchHit> = Vec::new();
-    let mut seen: HashSet<String> = HashSet::new();
     if q.is_empty() {
         return Ok(SearchResponse {
             query: query.to_string(),
             branch: branch.unwrap_or("").to_string(),
-            results: hits,
+            results: Vec::new(),
         });
     }
 
+    let mut hits: Vec<RankedHit> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
     let pat = like_pattern(q);
     let esc = " ESCAPE '\\'";
 
@@ -505,14 +652,11 @@ pub fn search(
              FROM acts a WHERE (a.title LIKE ?{esc} OR a.short_title LIKE ?{esc})"
         );
         let mut params: Vec<String> = vec![pat.clone(), pat.clone()];
-        if let Some(b) = branch {
-            sql.push_str(" AND branch=?");
-            params.push(b.to_string());
-        }
+        apply_filters(&mut sql, &mut params, branch, jurisdiction);
         let mut stmt = conn.prepare(&sql)?;
         let rows = stmt.query_map(params_from_iter(params.iter()), |r| map_basic_hit(r, "title"))?;
         for h in rows {
-            add_hit(&mut hits, &mut seen, h?);
+            add_ranked(&mut hits, &mut seen, h?, 0.0);
         }
     }
 
@@ -523,14 +667,11 @@ pub fn search(
              FROM acts a JOIN aliases al ON al.act_id=a.act_id WHERE al.alias LIKE ?{esc}"
         );
         let mut params: Vec<String> = vec![pat.clone()];
-        if let Some(b) = branch {
-            sql.push_str(" AND a.branch=?");
-            params.push(b.to_string());
-        }
+        apply_filters(&mut sql, &mut params, branch, jurisdiction);
         let mut stmt = conn.prepare(&sql)?;
         let rows = stmt.query_map(params_from_iter(params.iter()), |r| map_basic_hit(r, "alias"))?;
         for h in rows {
-            add_hit(&mut hits, &mut seen, h?);
+            add_ranked(&mut hits, &mut seen, h?, 0.0);
         }
     }
 
@@ -542,14 +683,11 @@ pub fn search(
              WHERE (a.act_id LIKE ?{esc} OR s.section_num LIKE ?{esc})"
         );
         let mut params: Vec<String> = vec![pat.clone(), pat.clone()];
-        if let Some(b) = branch {
-            sql.push_str(" AND a.branch=?");
-            params.push(b.to_string());
-        }
+        apply_filters(&mut sql, &mut params, branch, jurisdiction);
         let mut stmt = conn.prepare(&sql)?;
         let rows = stmt.query_map(params_from_iter(params.iter()), |r| map_basic_hit(r, "number"))?;
         for h in rows {
-            add_hit(&mut hits, &mut seen, h?);
+            add_ranked(&mut hits, &mut seen, h?, 0.0);
         }
     }
 
@@ -560,69 +698,148 @@ pub fn search(
              FROM acts a WHERE a.path LIKE ?{esc}"
         );
         let mut params: Vec<String> = vec![path_pat];
-        if let Some(b) = branch {
-            sql.push_str(" AND a.branch=?");
-            params.push(b.to_string());
-        }
+        apply_filters(&mut sql, &mut params, branch, jurisdiction);
         if let Ok(mut stmt) = conn.prepare(&sql) {
-            let mapped = if params.len() == 1 {
-                stmt.query_map(params![params[0]], map_number_hit)
-            } else {
-                stmt.query_map(params![params[0], params[1]], map_number_hit)
-            };
+            let mapped = stmt.query_map(params_from_iter(params.iter()), map_number_hit);
             if let Ok(rows) = mapped {
                 for h in rows.flatten() {
-                    add_hit(&mut hits, &mut seen, h);
+                    add_ranked(&mut hits, &mut seen, h, 0.0);
                 }
             }
         }
     }
 
-    // Fulltext via FTS5. A malformed FTS expression must not fail the whole search.
-    let fts = fts_query(q);
-    if !fts.is_empty() {
+    let named: HashSet<String> = hits.iter().map(|r| r.hit.act_id.clone()).collect();
+
+    // Structured citation: pin the Act and, when given, the exact section.
+    if let Some((act_id, section)) = act_pointer(conn, q) {
+        if act_in_jurisdiction(&act_id, jurisdiction) {
+            let pinned = if let Some(num) = section {
+                let exact = conn
+                    .query_row(
+                        "SELECT heading,body_md FROM sections WHERE act_id=?1 AND section_num=?2 \
+                         ORDER BY rowid DESC LIMIT 1",
+                        params![act_id, num],
+                        |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+                    )
+                    .ok()
+                    .and_then(|(heading, body)| {
+                        load_act(conn, &act_id).ok().flatten().map(|act| SearchHit {
+                            act_id: act.act_id,
+                            path: act.path,
+                            title: act.title,
+                            short_title: act.short_title,
+                            status: act.status,
+                            branch: act.branch,
+                            section_num: num.clone(),
+                            heading,
+                            snippet: snippet(&body),
+                            match_type: "section".to_string(),
+                        })
+                    });
+                exact
+            } else {
+                load_act(conn, &act_id).ok().flatten().map(|act| SearchHit {
+                    act_id: act.act_id,
+                    path: act.path,
+                    title: act.title,
+                    short_title: act.short_title,
+                    status: act.status,
+                    branch: act.branch,
+                    section_num: String::new(),
+                    heading: String::new(),
+                    snippet: String::new(),
+                    match_type: "act".to_string(),
+                })
+            };
+            if let Some(hit) = pinned {
+                add_ranked(&mut hits, &mut seen, hit, -1000.0);
+            }
+        }
+    }
+
+    // Fulltext: phrase first, AND-of-terms fallback. bm25() is negative (more
+    // negative is better), so multiplying by the authority factor keeps ASC order.
+    let mut full: Vec<RankedHit> = Vec::new();
+    let mut full_seen: HashSet<String> = HashSet::new();
+    for fts in fts_queries(q) {
         let mut sql = String::from(
             "SELECT sections_fts.title,sections_fts.aliases,sections_fts.section_num,\
              sections_fts.heading,sections_fts.body_md,\
-             a.act_id,a.path,a.short_title,a.status,a.branch \
+             a.act_id,a.path,a.short_title,a.status,a.branch,\
+             bm25(sections_fts, 8.0, 5.0, 4.0, 3.0, 1.0),\
+             snippet(sections_fts, 4, '<mark>', '</mark>', '…', 20) \
              FROM sections_fts JOIN acts a ON a.title=sections_fts.title \
              WHERE sections_fts MATCH ?",
         );
         let mut params: Vec<String> = vec![fts];
-        if let Some(b) = branch {
-            sql.push_str(" AND a.branch=?");
-            params.push(b.to_string());
-        }
-        sql.push_str(" LIMIT 200");
+        apply_filters(&mut sql, &mut params, branch, jurisdiction);
+        sql.push_str(" ORDER BY 10 ASC LIMIT 400");
         if let Ok(mut stmt) = conn.prepare(&sql) {
-            let mapped = if params.len() == 1 {
-                stmt.query_map(params![params[0]], map_fulltext_hit)
-            } else {
-                stmt.query_map(params![params[0], params[1]], map_fulltext_hit)
-            };
-            if let Ok(rows) = mapped {
-                for h in rows.flatten() {
-                    add_hit(&mut hits, &mut seen, h);
+            if let Ok(rows) = stmt.query_map(params_from_iter(params.iter()), |r| {
+                Ok((map_fulltext_hit(r)?, r.get::<_, f64>(10)?))
+            }) {
+                for row in rows.flatten() {
+                    let (hit, raw) = row;
+                    let factor = authority_factor(&hit.act_id, &hit.status, &named);
+                    add_ranked(&mut full, &mut full_seen, hit, raw * factor);
                 }
             }
         }
+        if !full.is_empty() {
+            break;
+        }
     }
 
-    hits.sort_by_key(|h| priority(&h.match_type));
+    full.sort_by(|a, b| a.score.partial_cmp(&b.score).unwrap_or(Ordering::Equal));
+    let mut per_act: HashMap<String, usize> = HashMap::new();
+    for ranked in full {
+        let count = per_act.entry(ranked.hit.act_id.clone()).or_insert(0);
+        if *count >= 2 {
+            continue;
+        }
+        *count += 1;
+        add_ranked(&mut hits, &mut seen, ranked.hit, ranked.score);
+    }
+
+    hits.sort_by(|a, b| {
+        priority(&a.hit.match_type)
+            .cmp(&priority(&b.hit.match_type))
+            .then_with(|| a.score.partial_cmp(&b.score).unwrap_or(Ordering::Equal))
+    });
+    let mut shown: HashMap<String, usize> = HashMap::new();
+    let results = hits
+        .into_iter()
+        .filter(|ranked| {
+            let count = shown.entry(ranked.hit.act_id.clone()).or_insert(0);
+            if *count >= 3 {
+                false
+            } else {
+                *count += 1;
+                true
+            }
+        })
+        .map(|ranked| ranked.hit)
+        .collect();
     Ok(SearchResponse {
         query: query.to_string(),
         branch: branch.unwrap_or("").to_string(),
-        results: hits,
+        results,
     })
 }
 
 fn map_fulltext_hit(r: &Row<'_>) -> rusqlite::Result<SearchHit> {
     let body: String = r.get(4)?;
+    let marked: String = r.get(11)?;
     Ok(SearchHit {
         title: r.get(0)?,
         section_num: r.get(2)?,
         heading: r.get(3)?,
-        snippet: snippet(&body),
+        snippet: if marked.trim().is_empty() {
+            snippet(&body)
+        } else {
+            marked
+        },
         act_id: r.get(5)?,
         path: r.get(6)?,
         short_title: r.get(7)?,
@@ -766,9 +983,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn fts_query_quotes_and_joins_tokens() {
-        assert_eq!(fts_query("  right \"freedom\"  speech "), "\"right\" AND \"freedom\" AND \"speech\"");
-        assert_eq!(fts_query("  \"\"   "), "");
+    fn fts_queries_sanitize_citation_punctuation() {
+        assert_eq!(
+            fts_queries("  right \"freedom\"  speech "),
+            vec!["\"right freedom speech\"", "\"right\" AND \"freedom\" AND \"speech\""]
+        );
+        assert_eq!(fts_queries("Section 19(2)"), vec!["\"Section 19 2\"", "\"Section\" AND \"19\" AND \"2\""]);
+        assert_eq!(fts_queries("s. 66-A"), vec!["\"s 66 A\"", "\"s\" AND \"66\" AND \"A\"" ]);
+        assert!(fts_queries("  \"\"   ").is_empty());
     }
 
     #[test]

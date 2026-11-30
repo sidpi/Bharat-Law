@@ -82,6 +82,7 @@ impl AppState {
 struct SearchQuery {
     q: Option<String>,
     branch: Option<String>,
+    jurisdiction: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -121,7 +122,8 @@ async fn search_handler(
     let conn = state.open()?;
     let q = query.q.unwrap_or_default();
     let branch = query.branch.as_deref();
-    Ok(Json(db::search(&conn, &q, branch)?))
+    let jurisdiction = query.jurisdiction.as_deref().unwrap_or("all");
+    Ok(Json(db::search_in(&conn, &q, branch, jurisdiction)?))
 }
 
 async fn acts_handler(
@@ -296,7 +298,8 @@ fn tool_definitions() -> Value {
                 "type": "object",
                 "properties": {
                     "query": { "type": "string", "description": "Search text" },
-                    "branch": { "type": "string", "enum": ["main", "upcoming"], "description": "Branch filter" }
+                    "branch": { "type": "string", "enum": ["main", "upcoming"], "description": "Branch filter" },
+                    "jurisdiction": { "type": "string", "enum": ["all", "central", "constitution", "br"], "description": "Jurisdiction filter (default all)" }
                 },
                 "required": ["query"]
             }
@@ -353,7 +356,12 @@ fn call_tool(conn: &Connection, name: &str, args: &Value) -> Result<Value, Strin
         "search_indian_laws" => {
             let query = required_str(args, "query")?;
             let branch = args.get("branch").and_then(Value::as_str);
-            let response = db::search(conn, query, branch).map_err(|e| e.to_string())?;
+            let jurisdiction = args
+                .get("jurisdiction")
+                .and_then(Value::as_str)
+                .unwrap_or("all");
+            let response = db::search_in(conn, query, branch, jurisdiction)
+                .map_err(|e| e.to_string())?;
             serde_json::to_value(response).map_err(|e| e.to_string())
         }
         "get_act_section" => {

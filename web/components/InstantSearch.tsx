@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { clientGet, errorMessage } from "@/lib/api";
 import type { SearchResponse } from "@/lib/types";
 
@@ -11,6 +12,29 @@ const MATCH_LABEL: Record<string, string> = {
   number: "Act no.",
   fulltext: "Text",
 };
+
+// The API emits <mark> tokens around matched terms. Parse them into React
+// text nodes; no HTML is ever injected, so snippet text cannot execute markup.
+function MarkedSnippet({ text }: { text: string }) {
+  const nodes: ReactNode[] = [];
+  let marked = false;
+  text.split(/(<mark>|<\/mark>)/).forEach((part, index) => {
+    if (part === "<mark>") {
+      marked = true;
+    } else if (part === "</mark>") {
+      marked = false;
+    } else if (marked) {
+      nodes.push(
+        <mark key={index} className="rounded-sm bg-yellow-200/80 px-0.5 text-ink dark:bg-yellow-500/30">
+          {part}
+        </mark>,
+      );
+    } else {
+      nodes.push(<span key={index}>{part}</span>);
+    }
+  });
+  return <>{nodes}</>;
+}
 
 export default function InstantSearch() {
   const [query, setQuery] = useState("");
@@ -101,7 +125,9 @@ export default function InstantSearch() {
                         )}
                       </div>
                       {hit.snippet && (
-                        <p className="mt-1 line-clamp-2 font-serif text-sm text-muted">{hit.snippet}</p>
+                        <p className="mt-1 line-clamp-2 font-serif text-sm text-muted">
+                          <MarkedSnippet text={hit.snippet} />
+                        </p>
                       )}
                     </Link>
                   </li>
