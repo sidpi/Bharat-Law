@@ -55,15 +55,14 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Fetch Parquet inputs
+      - name: Fetch inputs and rebuild derived artifacts
         if: steps.changes.outputs.changed == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: cargo xtask fetch
-
-      - name: Rebuild derived artifacts
-        if: steps.changes.outputs.changed == 'true'
-        run: cargo xtask build
+        run: |
+          set -euo pipefail
+          cargo xtask fetch
+          cargo xtask build
 
       - name: Verify corpus
         if: steps.changes.outputs.changed == 'true'

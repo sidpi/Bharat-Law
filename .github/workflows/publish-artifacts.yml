@@ -29,7 +29,7 @@ jobs:
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
 
-      - name: Fetch Parquet inputs
+      - name: Fetch inputs and build corpus and index
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
@@ -39,9 +39,7 @@ jobs:
             exit 1
           fi
           cargo xtask fetch
-
-      - name: Build corpus and index
-        run: cargo xtask build
+          cargo xtask build
 
       - name: Verify corpus
         run: cargo xtask verify-corpus
