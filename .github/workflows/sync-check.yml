@@ -60,7 +60,7 @@ jobs:
           fi
 
       - name: Fetch inputs and rebuild derived artifacts
-        if: steps.changes.outputs.changed == 'true' && secrets.HF_TOKEN != ''
+        if: steps.changes.outputs.changed == 'true' && env.HF_TOKEN != ''
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
@@ -69,7 +69,7 @@ jobs:
           cargo xtask build
 
       - name: Verify corpus
-        if: steps.changes.outputs.changed == 'true' && secrets.HF_TOKEN != ''
+        if: steps.changes.outputs.changed == 'true' && env.HF_TOKEN != ''
         run: cargo xtask verify-corpus
 
       - name: Prepare PR metadata
