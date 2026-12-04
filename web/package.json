@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "test:smoke": "playwright test",
-    "sync:gov": "node scripts/fetch-gov-listings.mjs"
+    "sync:gov": "node scripts/fetch-gov-listings.mjs",
+    "db:guard": "node scripts/db-guard.mjs"
   },
   "dependencies": {
     "diff": "^9.0.0",

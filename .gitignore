@@ -17,7 +17,9 @@
 *.db
 *.db-shm
 *.db-wal
+*.tsbuildinfo
 .DS_Store
 .env*.local
 .vercel
 .env*
+!.env.example

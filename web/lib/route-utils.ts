@@ -1,13 +1,31 @@
 import { NextResponse } from "next/server";
 import { ApiError } from "./db";
+import { redactSecrets } from "./redact";
+
+const SECRET_ENV = [
+  "DATABASE_URL",
+  "DATABASE_URL_UNPOOLED",
+  "POSTGRES_URL",
+  "POSTGRES_URL_NON_POOLING",
+  "POSTGRES_PRISMA_URL",
+  "PGPASSWORD",
+  "POSTGRES_PASSWORD",
+];
 
 export function errorResponse(err: unknown): NextResponse {
   if (err instanceof ApiError) {
     return NextResponse.json({ error: err.message }, { status: err.status });
   }
-  const message =
-    err instanceof Error ? err.message : "Internal server error";
-  return NextResponse.json({ error: message }, { status: 500 });
+  // Unexpected errors can carry connection details from the pg driver. Log a
+  // redacted copy server-side and never echo the raw message to the client.
+  console.error(
+    "[api] unhandled error:",
+    redactSecrets(
+      err instanceof Error ? err.message : err,
+      SECRET_ENV.map((name) => process.env[name]),
+    ),
+  );
+  return NextResponse.json({ error: "Internal server error" }, { status: 500 });
 }
 
 export function parseIntParam(

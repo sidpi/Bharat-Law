@@ -1,5 +1,6 @@
 import type { ActDetailResponse } from "./types";
 import { browserLocale, withLang } from "./i18n";
+import { redactSecrets } from "./redact";
 
 export const API_BASE = process.env.API_BASE_URL ?? "";
 export const PUBLIC_API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
@@ -136,7 +137,8 @@ export function clientGet<T>(path: string, signal?: AbortSignal): Promise<T> {
 }
 
 export function errorMessage(err: unknown): string {
-  return err instanceof Error ? err.message : "Something went wrong";
+  const message = err instanceof Error ? err.message : "Something went wrong";
+  return redactSecrets(message);
 }
 
 // Used for SEO metadata; a dead API must never break a page render.

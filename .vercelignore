@@ -15,3 +15,5 @@
 /web/test-results
 /web/playwright-report
 .env*.local
+.env*
+!.env.example

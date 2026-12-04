@@ -21,6 +21,7 @@ import type {
 } from "./types";
 import crosswalkJson from "./data/crosswalks/ipc-bns.json";
 import redirectsJson from "./data/act-redirects.json";
+import { parseDatabaseTarget, warnOnCrossEnvironmentUse } from "./db-guard";
 
 const ACT_COLS =
   "act_id, path, title, short_title, enacted, enforced, status, branch, latest_commit, gazette_ref, source_url, amending_act";
@@ -29,18 +30,27 @@ const REV_COLS =
 
 const globalForPg = globalThis as unknown as { __bharatlawPool?: Pool };
 
+function resolveConnectionString(): string {
+  const connectionString =
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL;
+  if (!connectionString) {
+    throw new Error(
+      "No Postgres connection string configured (set DATABASE_URL or POSTGRES_URL)",
+    );
+  }
+  return connectionString;
+}
+
 function getPool(): Pool {
   if (!globalForPg.__bharatlawPool) {
-    const connectionString = process.env.DATABASE_URL;
-    if (!connectionString) {
-      throw new Error("DATABASE_URL environment variable is not set");
-    }
-    const isLocal =
-      connectionString.includes("localhost") ||
-      connectionString.includes("127.0.0.1");
+    const connectionString = resolveConnectionString();
+    const target = parseDatabaseTarget(connectionString);
+    warnOnCrossEnvironmentUse(target);
     globalForPg.__bharatlawPool = new Pool({
       connectionString,
-      ssl: isLocal ? false : { rejectUnauthorized: false },
+      ssl: target.isLocal ? false : { rejectUnauthorized: false },
       max: 10,
     });
   }
