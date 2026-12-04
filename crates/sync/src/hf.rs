@@ -143,6 +143,9 @@ pub fn check(ctx: &SyncContext) -> Result<String> {
             ctx.download_timeout,
         )?;
         let destination = ctx.paths.raw.join(&blob.name);
+        if let Some(parent) = destination.parent() {
+            fs::create_dir_all(parent)?;
+        }
         fs::write(&destination, &bytes)
             .with_context(|| format!("writing {}", destination.display()))?;
         let mut hasher = Sha256::new();

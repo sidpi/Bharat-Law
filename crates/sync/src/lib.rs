@@ -309,10 +309,16 @@ pub fn client(timeout: Duration) -> Result<reqwest::blocking::Client> {
     client_builder(timeout).build().context("building HTTP client")
 }
 
+/// ISRG Root YR (cross-signed by ISRG Root X1); eGazette omits it from its TLS chain.
+const ISRG_ROOT_YR_PEM: &[u8] = include_bytes!("isrg-root-yr.pem");
+
 /// India Code and eGazette drop negotiated HTTP/2 streams; pin HTTP/1.1.
 pub fn gov_client(timeout: Duration) -> Result<reqwest::blocking::Client> {
+    let root_yr = reqwest::Certificate::from_pem(ISRG_ROOT_YR_PEM)
+        .context("parsing ISRG Root YR certificate")?;
     client_builder(timeout)
         .http1_only()
+        .add_root_certificate(root_yr)
         .build()
         .context("building HTTP client")
 }
