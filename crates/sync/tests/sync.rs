@@ -129,3 +129,66 @@ fn one_timed_out_source_yields_partial_warnings_not_a_failure() {
     assert!(!ctx.paths.state.exists(), "dry run never writes persistent state");
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn indiacode_parses_dspace_json_items() {
+    let payload = r#"{
+        "_embedded": {
+            "items": [
+                { "handle": "123456789/619586", "name": "The Kerala (Alteration of Name) Act, 2026" },
+                { "handle": "123456789/619586", "name": "Duplicate should be skipped" },
+                {
+                    "handle": "123456789/619582",
+                    "name": "",
+                    "metadata": { "dc.title": [{ "value": "The Tribunals Reforms Act, 2026" }] }
+                }
+            ]
+        }
+    }"#;
+    let parsed = indiacode::parse_dspace_items(payload).unwrap();
+    assert_eq!(
+        parsed,
+        vec![
+            ("619586".to_string(), "The Kerala (Alteration of Name) Act, 2026".to_string()),
+            ("619582".to_string(), "The Tribunals Reforms Act, 2026".to_string()),
+        ]
+    );
+}
+
+#[test]
+fn egazette_parses_recent_uploads_table() {
+    let html = r#"<table id="gvGazetteList">
+        <tr>
+            <td><span id="gvGazetteList_lbl_Subject_0">The Sample Act, 2026</span></td>
+            <td><span id="gvGazetteList_lbl_PartSection_0">Part II-Section 1</span></td>
+            <td><span id="gvGazetteList_lbl_PublishDate_0">04-Dec-2026</span></td>
+            <td><span id="gvGazetteList_lbl_UGID_0">CG-DL-E-04122026-100001</span></td>
+        </tr>
+        <tr>
+            <td><span id="gvGazetteList_lbl_Subject_1">Notification appointing 01-01-2027 as the date on which the Act shall come into force</span></td>
+            <td><span id="gvGazetteList_lbl_PartSection_1">Part II-Section 3-Sub-Section (i)</span></td>
+            <td><span id="gvGazetteList_lbl_PublishDate_1">03-Dec-2026</span></td>
+            <td><span id="gvGazetteList_lbl_UGID_1">CG-DL-E-03122026-100002</span></td>
+        </tr>
+        <tr>
+            <td><span id="gvGazetteList_lbl_Subject_2">Income tax (Eleventh Amendment) Rules, 2026</span></td>
+            <td><span id="gvGazetteList_lbl_PartSection_2">Part II-Section 3-Sub-Section (i)</span></td>
+            <td><span id="gvGazetteList_lbl_PublishDate_2">04-Dec-2026</span></td>
+            <td><span id="gvGazetteList_lbl_UGID_2">CG-DL-E-04122026-278426</span></td>
+        </tr>
+        <tr>
+            <td><span id="gvGazetteList_lbl_Subject_3">Appointment of 05 Law Officers</span></td>
+            <td><span id="gvGazetteList_lbl_PartSection_3">Part IV</span></td>
+            <td><span id="gvGazetteList_lbl_PublishDate_3">04-Dec-2026</span></td>
+            <td><span id="gvGazetteList_lbl_UGID_3">CG-DL-E-04122026-278417</span></td>
+        </tr>
+    </table>"#;
+    let parsed = egazette::parse_recent_uploads(html);
+    assert_eq!(parsed.len(), 2);
+    assert_eq!(parsed[0].gazette_id, "CG-DL-E-04122026-100001");
+    assert_eq!(parsed[0].category, Category::PartIiSection1);
+    assert_eq!(parsed[0].publish_date, "2026-12-04");
+    assert_eq!(parsed[1].gazette_id, "CG-DL-E-03122026-100002");
+    assert_eq!(parsed[1].category, Category::Commencement);
+    assert_eq!(parsed[1].publish_date, "2026-12-03");
+}

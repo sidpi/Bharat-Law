@@ -9,8 +9,8 @@ use std::sync::OnceLock;
 
 use crate::{
     load_state, local_date, strip_tags, update_state, write_json,
-    Context as SyncContext, SyncReport, Warning, EGAZETTE_SECTION_1_URL, EGAZETTE_SECTION_3_URL,
-    EGAZETTE_SESSION_URL,
+    Context as SyncContext, SyncReport, Warning, EGAZETTE_RECENT_URL, EGAZETTE_SECTION_1_URL,
+    EGAZETTE_SECTION_3_URL, EGAZETTE_SESSION_URL,
 };
 
 const EGAZETTE_BASE: &str = "https://egazette.gov.in";
@@ -89,6 +89,10 @@ static ID: OnceLock<Regex> = OnceLock::new();
 static ANCHOR_TEXT: OnceLock<Regex> = OnceLock::new();
 static LINK: OnceLock<Regex> = OnceLock::new();
 static DATE: OnceLock<Regex> = OnceLock::new();
+static NAMED_DATE: OnceLock<Regex> = OnceLock::new();
+static SUBJECT_SPAN: OnceLock<Regex> = OnceLock::new();
+static PART_SECTION_SPAN: OnceLock<Regex> = OnceLock::new();
+static PUBLISH_DATE_SPAN: OnceLock<Regex> = OnceLock::new();
 static COMMENCEMENT: OnceLock<Regex> = OnceLock::new();
 static NON_ALNUM: OnceLock<Regex> = OnceLock::new();
 
@@ -108,6 +112,29 @@ fn link() -> &'static Regex {
 }
 fn date() -> &'static Regex {
     DATE.get_or_init(|| Regex::new(r"\b([0-9]{1,2})[-/]([0-9]{1,2})[-/]([0-9]{4})\b").expect("date regex"))
+}
+fn named_date() -> &'static Regex {
+    NAMED_DATE.get_or_init(|| {
+        Regex::new(r"(?i)\b([0-9]{1,2})[-/]([A-Za-z]{3})[-/]([0-9]{4})\b").expect("named date regex")
+    })
+}
+fn subject_span() -> &'static Regex {
+    SUBJECT_SPAN.get_or_init(|| {
+        Regex::new(r#"(?is)<span[^>]*id\s*=\s*["']gvGazetteList_lbl_Subject_\d+["'][^>]*>(.*?)</span>"#)
+            .expect("subject span regex")
+    })
+}
+fn part_section_span() -> &'static Regex {
+    PART_SECTION_SPAN.get_or_init(|| {
+        Regex::new(r#"(?is)<span[^>]*id\s*=\s*["']gvGazetteList_lbl_PartSection_\d+["'][^>]*>(.*?)</span>"#)
+            .expect("part section span regex")
+    })
+}
+fn publish_date_span() -> &'static Regex {
+    PUBLISH_DATE_SPAN.get_or_init(|| {
+        Regex::new(r#"(?is)<span[^>]*id\s*=\s*["']gvGazetteList_lbl_PublishDate_\d+["'][^>]*>(.*?)</span>"#)
+            .expect("publish date span regex")
+    })
 }
 fn commencement() -> &'static Regex {
     COMMENCEMENT.get_or_init(|| {
@@ -178,12 +205,82 @@ fn extract_title(markup: &str, plain: &str, gazette_id: &str) -> String {
 }
 
 fn iso_date(plain: &str) -> String {
+    if let Some(caps) = named_date().captures(plain) {
+        let day: u32 = caps[1].parse().unwrap_or(0);
+        let month = match caps[2].to_ascii_lowercase().as_str() {
+            "jan" => 1,
+            "feb" => 2,
+            "mar" => 3,
+            "apr" => 4,
+            "may" => 5,
+            "jun" => 6,
+            "jul" => 7,
+            "aug" => 8,
+            "sep" => 9,
+            "oct" => 10,
+            "nov" => 11,
+            "dec" => 12,
+            _ => 0,
+        };
+        if month > 0 && day > 0 {
+            return format!("{}-{month:02}-{day:02}", &caps[3]);
+        }
+    }
     let Some(caps) = date().captures(plain) else {
         return String::new();
     };
     let day: u32 = caps[1].parse().unwrap_or(0);
     let month: u32 = caps[2].parse().unwrap_or(0);
     format!("{}-{month:02}-{day:02}", &caps[3])
+}
+
+/// Parse the `gvGazetteList` table on `RecentUploads.aspx`.
+pub fn parse_recent_uploads(html: &str) -> Vec<GazetteEntry> {
+    let mut out = Vec::new();
+    for caps in row().captures_iter(html) {
+        let markup = &caps[1];
+        let plain = strip_tags(markup);
+        let Some(gazette_id) = id().find(&plain).map(|m| m.as_str().to_string()) else {
+            continue;
+        };
+        let part_section = part_section_span()
+            .captures(markup)
+            .map(|c| strip_tags(&c[1]).to_ascii_lowercase())
+            .unwrap_or_default();
+        let title = subject_span()
+            .captures(markup)
+            .map(|c| strip_tags(&c[1]))
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| extract_title(markup, &plain, &gazette_id));
+        if title.is_empty() {
+            continue;
+        }
+        let category = if part_section.contains("part ii") && part_section.contains("section 1") {
+            Category::PartIiSection1
+        } else if part_section.contains("part ii")
+            && part_section.contains("section 3")
+            && is_commencement(&title)
+        {
+            Category::Commencement
+        } else {
+            continue;
+        };
+        let publish_date = publish_date_span()
+            .captures(markup)
+            .map(|c| iso_date(&strip_tags(&c[1])))
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| iso_date(&plain));
+        out.push(GazetteEntry {
+            gazette_id,
+            title,
+            category,
+            publish_date,
+            pdf_url: pdf_url(markup),
+            matched_act_id: None,
+            source_page: EGAZETTE_RECENT_URL.to_string(),
+        });
+    }
+    out
 }
 
 fn pdf_url(markup: &str) -> String {
@@ -325,61 +422,114 @@ fn existing_ids(ctx: &SyncContext) -> BTreeSet<String> {
 
 pub fn check(ctx: &SyncContext, report: &mut SyncReport) -> Result<String> {
     let mut entries = Vec::new();
-    let sections = [Section::PartIiSection1, Section::PartIiSection3];
     let mut failures = 0;
     let mut statuses = Vec::new();
+    let mut listings_ok = 0usize;
 
-    // Bootstrap the cookie/session path before requesting any listing.
-    let bootstrap = crate::fetch_page(ctx, EGAZETTE_SESSION_URL, "egazette-default.html");
-    let (base, viewstate, session_status) = match bootstrap {
-        Ok(page) => {
-            statuses.push(format!("session {}", page.status));
-            let session = session_path(&page.final_url).unwrap_or_default();
-            (
-                format!("{EGAZETTE_BASE}{session}/"),
-                viewstate(&page.text),
-                page.status,
-            )
-        }
-        Err(error) => {
-            failures += 1;
-            report.warnings.push(Warning::new(
-                "egazette",
-                format!("session bootstrap failed: {error:#}"),
-                Some(EGAZETTE_SESSION_URL),
-            ));
-            (format!("{EGAZETTE_BASE}/"), None, 0)
-        }
-    };
-    let _ = session_status;
-
-    for section in sections {
-        let url = format!("{base}{}", section.path());
-        let fetched = match &viewstate {
-            Some(value) => crate::fetch_form(
-                ctx,
-                &url,
-                section.fixture(),
-                &[("__VIEWSTATE", value.as_str()), ("__EVENTTARGET", "")],
-            )
-            .or_else(|_| crate::fetch_page(ctx, &url, section.fixture())),
-            None => crate::fetch_page(ctx, &url, section.fixture()),
-        };
-        match fetched {
+    if ctx.fixture_dir.is_some() || ctx.egazette_html.is_some() {
+        let sections = [Section::PartIiSection1, Section::PartIiSection3];
+        // Bootstrap the cookie/session path before requesting any listing.
+        let bootstrap = crate::fetch_page(ctx, EGAZETTE_SESSION_URL, "egazette-default.html");
+        let (base, viewstate) = match bootstrap {
             Ok(page) => {
-                statuses.push(format!("{:?} {}", section, page.status));
-                let mut found = parse_listing(&page.text, section);
-                for entry in &mut found {
-                    entry.source_page = url.clone();
+                statuses.push(format!("session {}", page.status));
+                let session = session_path(&page.final_url).unwrap_or_default();
+                (format!("{EGAZETTE_BASE}{session}/"), viewstate(&page.text))
+            }
+            Err(error) => {
+                failures += 1;
+                report.warnings.push(Warning::new(
+                    "egazette",
+                    format!("session bootstrap failed: {error:#}"),
+                    Some(EGAZETTE_SESSION_URL),
+                ));
+                (format!("{EGAZETTE_BASE}/"), None)
+            }
+        };
+
+        for section in sections {
+            let url = format!("{base}{}", section.path());
+            let fetched = match &viewstate {
+                Some(value) => crate::fetch_form(
+                    ctx,
+                    &url,
+                    section.fixture(),
+                    &[("__VIEWSTATE", value.as_str()), ("__EVENTTARGET", "")],
+                )
+                .or_else(|_| crate::fetch_page(ctx, &url, section.fixture())),
+                None => crate::fetch_page(ctx, &url, section.fixture()),
+            };
+            match fetched {
+                Ok(page) => {
+                    listings_ok += 1;
+                    statuses.push(format!("{:?} {}", section, page.status));
+                    let mut found = parse_listing(&page.text, section);
+                    for entry in &mut found {
+                        entry.source_page = url.clone();
+                    }
+                    entries.extend(found);
                 }
-                entries.extend(found);
+                Err(error) => {
+                    failures += 1;
+                    report.warnings.push(Warning::new(
+                        "egazette",
+                        format!("listing failed: {error:#}"),
+                        Some(&url),
+                    ));
+                }
+            }
+        }
+    } else {
+        // Live eGazette: share one HTTP client so ASP.NET_SessionId persists and send Referer.
+        let http = crate::gov_client(ctx.timeout)?;
+        match crate::fetch_page_with(ctx, &http, EGAZETTE_SESSION_URL, "egazette-default.html", None) {
+            Ok(page) if !page.final_url.to_ascii_lowercase().contains("error.aspx") => {
+                statuses.push(format!("session {}", page.status));
+            }
+            Ok(page) => {
+                failures += 1;
+                report.warnings.push(Warning::new(
+                    "egazette",
+                    format!("session bootstrap redirected to {}", page.final_url),
+                    Some(EGAZETTE_SESSION_URL),
+                ));
+            }
+            Err(error) => {
+                failures += 1;
+                report.warnings.push(Warning::new(
+                    "egazette",
+                    format!("session bootstrap failed: {error:#}"),
+                    Some(EGAZETTE_SESSION_URL),
+                ));
+            }
+        }
+
+        match crate::fetch_page_with(
+            ctx,
+            &http,
+            EGAZETTE_RECENT_URL,
+            "egazette-recent.html",
+            Some(EGAZETTE_SESSION_URL),
+        ) {
+            Ok(page) if !page.final_url.to_ascii_lowercase().contains("error.aspx") => {
+                listings_ok += 1;
+                statuses.push(format!("recent {}", page.status));
+                entries.extend(parse_recent_uploads(&page.text));
+            }
+            Ok(page) => {
+                failures += 1;
+                report.warnings.push(Warning::new(
+                    "egazette",
+                    format!("listing redirected to {}", page.final_url),
+                    Some(EGAZETTE_RECENT_URL),
+                ));
             }
             Err(error) => {
                 failures += 1;
                 report.warnings.push(Warning::new(
                     "egazette",
                     format!("listing failed: {error:#}"),
-                    Some(&url),
+                    Some(EGAZETTE_RECENT_URL),
                 ));
             }
         }
@@ -407,7 +557,7 @@ pub fn check(ctx: &SyncContext, report: &mut SyncReport) -> Result<String> {
     Ok(format!(
         "{} new gazette item(s) from {} listing(s) [{}]",
         fresh.len(),
-        sections.len().saturating_sub(failures),
+        listings_ok,
         statuses.join(", ")
     ))
 }
