@@ -45,6 +45,57 @@ fn title_attr() -> &'static Regex {
     TITLE_ATTR.get_or_init(|| Regex::new(r#"(?is)title\s*=\s*"([^"]+)""#).expect("title regex"))
 }
 
+/// Pull `(handle, title)` pairs out of a DSpace 9.1 HAL+JSON browse response.
+pub fn parse_dspace_items(json: &str) -> Result<Vec<(String, String)>> {
+    let value: serde_json::Value = serde_json::from_str(json)?;
+    let mut out = Vec::new();
+    let mut seen = BTreeSet::new();
+    let Some(items) = value
+        .get("_embedded")
+        .and_then(|v| v.get("items"))
+        .and_then(|v| v.as_array())
+    else {
+        return Ok(out);
+    };
+    for item in items {
+        let Some(raw_handle) = item.get("handle").and_then(|v| v.as_str()) else {
+            continue;
+        };
+        let id = raw_handle
+            .rsplit('/')
+            .next()
+            .unwrap_or_default()
+            .trim()
+            .to_string();
+        if id.is_empty() {
+            continue;
+        }
+        let title = item
+            .get("name")
+            .and_then(|v| v.as_str())
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+            .or_else(|| {
+                item.get("metadata")
+                    .and_then(|m| m.get("dc.title"))
+                    .and_then(|arr| arr.as_array())
+                    .and_then(|arr| arr.first())
+                    .and_then(|entry| entry.get("value"))
+                    .and_then(|v| v.as_str())
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_string)
+            })
+            .unwrap_or_default();
+        if title.is_empty() || !seen.insert(id.clone()) {
+            continue;
+        }
+        out.push((id, title));
+    }
+    Ok(out)
+}
+
 /// Pull `(handle, title)` pairs out of a listing page. One handle wins per page.
 pub fn parse_handles(html: &str) -> Vec<(String, String)> {
     let mut out = Vec::new();
@@ -96,12 +147,18 @@ fn collect_for(
     registry: &BTreeMap<String, String>,
 ) -> Result<(Vec<IndiaCodeFinding>, u16)> {
     let page = crate::fetch_page(ctx, url, fixture)?;
-    let html = page.text;
+    let body = page.text;
     let status = page.status;
     let state = load_state(&ctx.paths.state)?;
     let mut out = Vec::new();
 
-    for (handle, title) in parse_handles(&html) {
+    let pairs = if body.trim_start().starts_with('{') {
+        parse_dspace_items(&body)?
+    } else {
+        parse_handles(&body)
+    };
+
+    for (handle, title) in pairs {
         let canonical = registry.get(&handle);
         let previous = state.indiacode_handles.get(&handle);
         let status = match previous {
@@ -123,7 +180,7 @@ fn collect_for(
             act_id,
             title,
             jurisdiction: jurisdiction.to_string(),
-            url: format!("https://www.indiacode.nic.in/handle/123456789/{handle}?view_type=browse"),
+            url: format!("https://indiacode.gov.in/handle/123456789/{handle}"),
             status: status.to_string(),
             id_source: id_source.to_string(),
             seen_at: now(),

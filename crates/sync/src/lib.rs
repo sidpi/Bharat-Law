@@ -16,10 +16,11 @@ pub const USER_AGENT: &str = "BharatLaw-Sync/0.1 (+https://github.com/bharatlaw/
 pub const HF_TREE_URL: &str =
     "https://huggingface.co/api/datasets/vaquill/open-india-law/tree/main?recursive=false";
 pub const INDIA_CODE_CENTRAL_URL: &str =
-    "https://www.indiacode.nic.in/handle/123456789/1362/browse?type=actyear&order=DESC&rpp=20";
+    "https://indiacode.gov.in/server/api/discover/browses/dateissued/items?scope=69a0c1fb-7b22-4481-b16a-1dc59b5d02e6&sort=dateissued,DESC&size=20";
 pub const INDIA_CODE_BIHAR_URL: &str =
-    "https://www.indiacode.nic.in/handle/123456789/1859/browse?type=actyear&order=DESC&rpp=20";
+    "https://indiacode.gov.in/server/api/discover/browses/dateissued/items?scope=393e3d1f-99f7-4561-b80e-5230aac18403&sort=dateissued,DESC&size=20";
 pub const EGAZETTE_SESSION_URL: &str = "https://egazette.gov.in/default.aspx";
+pub const EGAZETTE_RECENT_URL: &str = "https://egazette.gov.in/RecentUploads.aspx";
 pub const EGAZETTE_SECTION_1_URL: &str =
     "https://egazette.gov.in/WriteReadData/Recent_Gazette/rpt75r.aspx";
 pub const EGAZETTE_SECTION_3_URL: &str =
@@ -309,7 +310,7 @@ pub fn client(timeout: Duration) -> Result<reqwest::blocking::Client> {
 }
 
 /// India Code and eGazette drop negotiated HTTP/2 streams; pin HTTP/1.1.
-fn gov_client(timeout: Duration) -> Result<reqwest::blocking::Client> {
+pub fn gov_client(timeout: Duration) -> Result<reqwest::blocking::Client> {
     client_builder(timeout)
         .http1_only()
         .build()
@@ -343,6 +344,21 @@ fn local_html(ctx: &Context, fixture: &str) -> Option<PathBuf> {
 
 /// Fetch a listing page with retries. Local HTML snapshots bypass the network.
 pub fn fetch_page(ctx: &Context, url: &str, fixture: &str) -> Result<FetchPage> {
+    if local_html(ctx, fixture).is_some() {
+        return fetch_page_with(ctx, &gov_client(ctx.timeout)?, url, fixture, None);
+    }
+    let http = gov_client(ctx.timeout)?;
+    fetch_page_with(ctx, &http, url, fixture, None)
+}
+
+/// Fetch a listing page using an existing HTTP client (preserving session cookies).
+pub fn fetch_page_with(
+    ctx: &Context,
+    http: &reqwest::blocking::Client,
+    url: &str,
+    fixture: &str,
+    referer: Option<&str>,
+) -> Result<FetchPage> {
     if let Some(path) = local_html(ctx, fixture) {
         let text = fs::read_to_string(&path)
             .with_context(|| format!("local HTML '{}' unavailable for {url}", path.display()))?;
@@ -354,7 +370,11 @@ pub fn fetch_page(ctx: &Context, url: &str, fixture: &str) -> Result<FetchPage> 
     }
     let mut last = None;
     for attempt in 1..=ctx.retries {
-        match gov_client(ctx.timeout)?.get(url).send() {
+        let mut req = http.get(url);
+        if let Some(ref_url) = referer {
+            req = req.header(reqwest::header::REFERER, ref_url);
+        }
+        match req.send() {
             Ok(response) => {
                 let status = response.status().as_u16();
                 let final_url = response.url().to_string();
