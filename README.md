@@ -6,7 +6,8 @@ Open-source, reading-first tracker for Indian legislation. Every statute is stor
 history — one commit per enactment, amendment or repeal — and a read-only SQLite index serves
 the web UI, REST API and MCP server.
 
-**Repository:** <https://github.com/sidpi/Bharat-Law>
+**Repository:** <https://github.com/sidpi/Bharat-Law>  
+**Live Demo:** <https://law-ten-lilac.vercel.app>
 
 ## What you get
 

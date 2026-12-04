@@ -4,6 +4,16 @@ import path from "node:path";
 const nextConfig = {
   // npm workspaces hoist deps to the repo root, which is the correct tracing root.
   outputFileTracingRoot: path.join(process.cwd(), ".."),
+  serverExternalPackages: ["pg"],
+  webpack(config, { isServer }) {
+    if (!isServer) {
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        pg: false,
+      };
+    }
+    return config;
+  },
   // Legacy shortcut used by the smoke test and older bookmarks.
   async redirects() {
     return [

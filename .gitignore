@@ -19,3 +19,5 @@
 *.db-wal
 .DS_Store
 .env*.local
+.vercel
+.env*

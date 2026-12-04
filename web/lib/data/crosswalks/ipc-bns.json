@@ -1,0 +1,38 @@
+[
+  {
+    "ipc_section": "302",
+    "bns_section": "103",
+    "topic": "Murder",
+    "notes": "BNS 103 retains the punishment of death or imprisonment for life but separates culpable homicide not amounting to murder into section 105."
+  },
+  {
+    "ipc_section": "304",
+    "bns_section": "105",
+    "topic": "Culpable homicide not amounting to murder",
+    "notes": "Renumbered with the same two-part punishment structure as IPC 304."
+  },
+  {
+    "ipc_section": "318",
+    "bns_section": "318",
+    "topic": "Causing death by negligence",
+    "notes": "Number retained; the BNS adds a specific offence for rash and negligent driving causing death."
+  },
+  {
+    "ipc_section": "420",
+    "bns_section": "318",
+    "topic": "Cheating and dishonest delivery of property",
+    "notes": "Illustrative mapping only — verify the final renumbering against the Gazette before relying on it."
+  },
+  {
+    "ipc_section": "499",
+    "bns_section": "356",
+    "topic": "Defamation",
+    "notes": "The exceptions and punishment structure are carried forward with revised numbering."
+  },
+  {
+    "ipc_section": "506",
+    "bns_section": "351",
+    "topic": "Criminal intimidation",
+    "notes": "The five-year penalty and the special categories retained in IPC 506 are preserved."
+  }
+]

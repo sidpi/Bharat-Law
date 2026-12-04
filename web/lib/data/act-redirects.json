@@ -1,0 +1,54 @@
+{
+  "redirects": [
+    {
+      "from_id": "1860-45",
+      "to_id": "ind-rep-659-1860",
+      "reason": "alias_resolved"
+    },
+    {
+      "from_id": "2023-45",
+      "to_id": "ind-central-20062",
+      "reason": "alias_resolved"
+    },
+    {
+      "from_id": "bns",
+      "to_id": "ind-central-20062",
+      "reason": "alias_resolved"
+    },
+    {
+      "from_id": "constitution-of-india",
+      "to_id": "constitution-1950",
+      "reason": "alias_resolved"
+    },
+    {
+      "from_id": "ind-central-1865",
+      "to_id": "1985-2",
+      "reason": "canonical_act_number_resolved"
+    },
+    {
+      "from_id": "ind-central-19039",
+      "to_id": "1853-6",
+      "reason": "canonical_act_number_resolved"
+    },
+    {
+      "from_id": "ind-central-2015",
+      "to_id": "1950-43",
+      "reason": "canonical_act_number_resolved"
+    },
+    {
+      "from_id": "ind-central-2349",
+      "to_id": "1882-5",
+      "reason": "canonical_act_number_resolved"
+    },
+    {
+      "from_id": "ind-rep-292-1848",
+      "to_id": "1848-6",
+      "reason": "canonical_act_number_resolved"
+    },
+    {
+      "from_id": "ipc",
+      "to_id": "ind-rep-659-1860",
+      "reason": "alias_resolved"
+    }
+  ]
+}
