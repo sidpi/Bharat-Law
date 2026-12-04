@@ -1,7 +1,261 @@
 {
   "version": 1,
-  "hf_blobs": {},
-  "indiacode_handles": {},
+  "hf_blobs": {
+    "in_bihar_legislation.parquet": {
+      "oid": "c25e2d25f21d7cbd32425209a2131488725165d8",
+      "size": 3873617,
+      "sha256": "81928a97693123ddfe19ebadc117f9fd4a4917b20c6412758d2829c0802d91f9",
+      "observed_at": "2026-12-04T09:13:22Z"
+    },
+    "in_central_legislation.parquet": {
+      "oid": "a7f7c022c842004e4cd07cb2557e7deb613582b9",
+      "size": 26515484,
+      "sha256": "2a3aab1a2d7a8d3f2e87035870ff6f2f429d34d60b98dd6ab389502df0d4cb73",
+      "observed_at": "2026-12-04T09:13:21Z"
+    }
+  },
+  "indiacode_handles": {
+    "494629": {
+      "title": "The Bihar Special Courts (Amendment) Act, 2022",
+      "act_id": "ind-bihar-494629",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494631": {
+      "title": "In exercise of powers conferred under the prviso to Article-309 of the Constitution of india",
+      "act_id": "ind-bihar-494631",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494632": {
+      "title": "The Rights of Persons with Disabilities Act, 2016.",
+      "act_id": "ind-bihar-494632",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494677": {
+      "title": "The Bihar State Minorities Commission Amendment ACT 2024",
+      "act_id": "ind-bihar-494677",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494682": {
+      "title": "The Bihar Control of Crimes Act, 2024",
+      "act_id": "ind-bihar-494682",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494744": {
+      "title": "THE BIHAR PROHIBITION AND EXCISE (AMENDMENT) ACT, 2022",
+      "act_id": "ind-bihar-494744",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494771": {
+      "title": "THE BIHAR SETTLEMENT OF TAXATION DISPUTES ACT, 2021",
+      "act_id": "ind-bihar-494771",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494772": {
+      "title": "THE BIHAR GOODS AND SERVICES TAX (AMENDMENT) ACT, 2021",
+      "act_id": "ind-bihar-494772",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494776": {
+      "title": "THE BIHAR SETTLEMENT OF TAXATION DISPUTES ACT, 2024",
+      "act_id": "ind-bihar-494776",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494809": {
+      "title": "The Bihar Ferryghat Settlement and Management Act, 2023",
+      "act_id": "ind-bihar-494809",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494810": {
+      "title": "Bihar Land Mutation (Amendment) Act- 2021",
+      "act_id": "ind-bihar-494810",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494853": {
+      "title": "Leather & Textile Policy",
+      "act_id": "ind-bihar-494853",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494862": {
+      "title": "MMUY",
+      "act_id": "ind-bihar-494862",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494863": {
+      "title": "Export Promotion Policy, 2024",
+      "act_id": "ind-bihar-494863",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494864": {
+      "title": "bihar laghu udyami yojna",
+      "act_id": "ind-bihar-494864",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494866": {
+      "title": "Bihar Logistic Policy",
+      "act_id": "ind-bihar-494866",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494867": {
+      "title": "Bihar Biofuel policy",
+      "act_id": "ind-bihar-494867",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494868": {
+      "title": "Bihar Startup Policy 2022",
+      "act_id": "ind-bihar-494868",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494869": {
+      "title": "Bihar Ethonal Policy",
+      "act_id": "ind-bihar-494869",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "494917": {
+      "title": "THE BIHAR UNIVERSITY OF HEALTH SCIENCES ACT, 2021",
+      "act_id": "ind-bihar-494917",
+      "jurisdiction": "bihar",
+      "observed_at": "2026-12-04T09:13:33Z"
+    },
+    "495970": {
+      "title": "The Boilers Act, 2025",
+      "act_id": "ind-central-495970",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496076": {
+      "title": "The Carriage of Goods by Sea Act, 2025",
+      "act_id": "ind-central-496076",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496077": {
+      "title": "The Bills of Lading Act, 2025",
+      "act_id": "ind-central-496077",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496078": {
+      "title": "The Merchant Shipping Act, 2025",
+      "act_id": "ind-central-496078",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496079": {
+      "title": "The Coastal Shipping Act, 2025",
+      "act_id": "ind-central-496079",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496080": {
+      "title": "The Indian Ports Act 2025",
+      "act_id": "ind-central-496080",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496090": {
+      "title": "The \"Tribhuvan\" Sahkari University Act, 2025",
+      "act_id": "ind-central-496090",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496299": {
+      "title": "The Health Security Se National Security Cess Act, 2025",
+      "act_id": "ind-central-496299",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496361": {
+      "title": "The National Sports Governance Act, 2025",
+      "act_id": "ind-central-496361",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496364": {
+      "title": "The Protection of Interests in Aircraft Objects Act, 2025",
+      "act_id": "ind-central-496364",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496453": {
+      "title": "The Repealing and Amending Act, 2025",
+      "act_id": "ind-central-496453",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496506": {
+      "title": "The Mussalman Wakf (Repeal) Act, 2025",
+      "act_id": "ind-central-496506",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496509": {
+      "title": "The Promotion and Regulation of Online Gaming Act, 2025",
+      "act_id": "ind-central-496509",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "496587": {
+      "title": "The Immigration and Foreigners Act, 2025",
+      "act_id": "ind-central-496587",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "619290": {
+      "title": "The Viksit Bharat—Guarantee for Rozgar And Ajeevika Mission (Gramin): Vb—G Ram G (विकसित भारत—जी राम जी)Act, 2025",
+      "act_id": "ind-central-619290",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "619301": {
+      "title": "The Readjustment of Representation of Scheduled Tribes in Assembly Constituencies of the State of Goa Act, 2025",
+      "act_id": "ind-central-619301",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "619582": {
+      "title": "The Tribunals Reforms Act, 2026",
+      "act_id": "ind-central-619582",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "619586": {
+      "title": "The Kerala (Alteration of Name) Act, 2026",
+      "act_id": "ind-central-619586",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "620453": {
+      "title": "The Central Armed Police Forces (General Administration) Act, 2026",
+      "act_id": "ind-central-620453",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "620605": {
+      "title": "The Bankers’ Books Evidence Act, 2026",
+      "act_id": "ind-central-620605",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-04T09:13:31Z"
+    }
+  },
   "egazette_seen": [],
-  "last_run_at": "2026-11-30T15:20:01Z"
+  "last_run_at": "2026-12-04T09:13:39Z"
 }
