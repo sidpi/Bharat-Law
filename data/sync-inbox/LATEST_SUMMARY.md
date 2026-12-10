@@ -1,10 +1,9 @@
-# BharatLaw source sync — 2026-12-07
+# BharatLaw source sync — 2026-12-10
 
 ## eGazette
 
-No new gazette items.
+1 new item(s):
 
-## Warnings
+- **Commencement notification** — Publication of Notification regarding appointment of UAP Tribunal in the Matter of IRF. — [PDF]() — `CG-DL-E-10122026-278600` — published 2026-12-10 — act: unresolved
 
-- `egazette`: session bootstrap failed: GET https://egazette.gov.in/default.aspx failed after 3 attempts: error sending request for url (https://egazette.gov.in/default.aspx): operation timed out
-- `egazette`: listing failed: GET https://egazette.gov.in/RecentUploads.aspx failed after 3 attempts: error sending request for url (https://egazette.gov.in/RecentUploads.aspx): operation timed out
+No source warnings.
