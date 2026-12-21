@@ -254,8 +254,14 @@
       "act_id": "ind-central-620605",
       "jurisdiction": "central",
       "observed_at": "2026-12-04T09:13:31Z"
+    },
+    "620967": {
+      "title": "The Delimitation Act, 2026",
+      "act_id": "ind-central-620967",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-21T09:25:28Z"
     }
   },
   "egazette_seen": [],
-  "last_run_at": "2026-12-07T11:56:42Z"
+  "last_run_at": "2026-12-21T09:25:37Z"
 }
