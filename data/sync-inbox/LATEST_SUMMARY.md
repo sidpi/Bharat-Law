@@ -1,4 +1,4 @@
-# BharatLaw source sync — 2026-12-21
+# BharatLaw source sync — 2026-12-24
 
 ## eGazette
 
