@@ -268,6 +268,9 @@
       "observed_at": "2026-12-24T09:09:18Z"
     }
   },
-  "egazette_seen": [],
-  "last_run_at": "2026-12-24T09:09:23Z"
+  "egazette_seen": [
+    "CG-DL-E-26122026-279102",
+    "CG-DL-E-26122026-279103"
+  ],
+  "last_run_at": "2026-12-28T10:09:11Z"
 }
