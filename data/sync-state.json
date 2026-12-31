@@ -266,11 +266,17 @@
       "act_id": "ind-bihar-622035",
       "jurisdiction": "bihar",
       "observed_at": "2026-12-24T09:09:18Z"
+    },
+    "622116": {
+      "title": "The Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India Act, 2025.",
+      "act_id": "ind-central-622116",
+      "jurisdiction": "central",
+      "observed_at": "2026-12-31T09:43:48Z"
     }
   },
   "egazette_seen": [
     "CG-DL-E-26122026-279102",
     "CG-DL-E-26122026-279103"
   ],
-  "last_run_at": "2026-12-28T10:09:11Z"
+  "last_run_at": "2026-12-31T09:43:53Z"
 }
