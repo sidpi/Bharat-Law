@@ -190,6 +190,13 @@ fn collect_for(
 }
 
 pub fn check(ctx: &SyncContext, report: &mut SyncReport) -> Result<String> {
+    check_with_findings(ctx, report).map(|(detail, _)| detail)
+}
+
+pub(crate) fn check_with_findings(
+    ctx: &SyncContext,
+    report: &mut SyncReport,
+) -> Result<(String, Vec<IndiaCodeFinding>)> {
     let registry = registry_acts(&ctx.paths.registry)?;
     let listings = [
         ("central", INDIA_CODE_CENTRAL_URL, "indiacode-central.html", "central"),
@@ -229,10 +236,10 @@ pub fn check(ctx: &SyncContext, report: &mut SyncReport) -> Result<String> {
         listings.len().saturating_sub(failures),
         statuses.join(", "),
         written
-            .map(|p| format!("; wrote {}", p.display()))
+            .map(|p| format!("; wrote {}", p.strip_prefix(&ctx.paths.root).unwrap_or(&p).display()))
             .unwrap_or_default()
     );
-    Ok(detail)
+    Ok((detail, findings))
 }
 
 /// Merge into the dated file instead of clobbering an earlier run's findings.

@@ -3,6 +3,7 @@
 pub mod egazette;
 pub mod hf;
 pub mod indiacode;
+mod summary;
 
 use anyhow::{anyhow, Context as _, Result};
 use chrono::{SecondsFormat, Utc};
@@ -505,14 +506,18 @@ pub fn run(ctx: &Context, sources: Sources) -> SyncReport {
     if sources.hf {
         record(&mut report, ctx, "hf", hf::check(ctx));
     }
-    if sources.indiacode {
-        let result = indiacode::check(ctx, &mut report);
-        record(&mut report, ctx, "indiacode", result);
-    }
-    if sources.egazette {
-        let result = egazette::check(ctx, &mut report);
-        record(&mut report, ctx, "egazette", result);
-    }
+    let india_findings = if sources.indiacode {
+        let result = indiacode::check_with_findings(ctx, &mut report);
+        record_findings(&mut report, ctx, "indiacode", result)
+    } else {
+        Vec::new()
+    };
+    let gazette_findings = if sources.egazette {
+        let result = egazette::check_with_findings(ctx, &mut report);
+        record_findings(&mut report, ctx, "egazette", result)
+    } else {
+        Vec::new()
+    };
 
     // Non-dry runs persist state even when every source failed.
     if !ctx.dry_run {
@@ -521,10 +526,38 @@ pub fn run(ctx: &Context, sources: Sources) -> SyncReport {
         }
     }
 
+    // The PR summary reflects this run, after all selected sources finish.
+    // Dry runs continue to leave the persistent inbox untouched.
+    if !ctx.dry_run {
+        if let Err(error) = summary::write(ctx, &report, &india_findings, &gazette_findings) {
+            report.partial = true;
+            report.warnings.push(Warning::new("summary", format!("{error:#}"), None));
+            eprintln!("sync: could not write summary: {error:#}");
+        }
+    }
+
     if let Err(error) = write_json(&ctx.paths.report, &report) {
         eprintln!("sync: could not write report: {error:#}");
     }
     report
+}
+
+fn record_findings<T>(
+    report: &mut SyncReport,
+    ctx: &Context,
+    name: &str,
+    result: Result<(String, Vec<T>)>,
+) -> Vec<T> {
+    match result {
+        Ok((detail, findings)) => {
+            record(report, ctx, name, Ok(detail));
+            findings
+        }
+        Err(error) => {
+            record(report, ctx, name, Err(error));
+            Vec::new()
+        }
+    }
 }
 
 fn record(report: &mut SyncReport, ctx: &Context, name: &str, result: Result<String>) {
