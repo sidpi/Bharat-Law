@@ -192,3 +192,75 @@ fn egazette_parses_recent_uploads_table() {
     assert_eq!(parsed[1].category, Category::Commencement);
     assert_eq!(parsed[1].publish_date, "2026-12-03");
 }
+
+fn summary_fixture_root(tag: &str) -> (PathBuf, Context) {
+    let root = temp_root(tag);
+    let paths = Paths::from_root(&root);
+    fs::write(&paths.registry, REGISTRY).unwrap();
+    let fixtures = root.join("fixtures");
+    fs::create_dir_all(&fixtures).unwrap();
+    fs::write(fixtures.join("indiacode-central.html"), CENTRAL).unwrap();
+    fs::write(fixtures.join("indiacode-bihar.html"), "<html></html>").unwrap();
+    fs::write(fixtures.join("egazette-default.html"), EGAZETTE_DEFAULT).unwrap();
+    fs::write(fixtures.join("egazette-section-1.html"), "<html></html>").unwrap();
+    fs::write(fixtures.join("egazette-section-3.html"), "<html></html>").unwrap();
+    (root, Context::new(paths, Some(fixtures), false))
+}
+
+#[test]
+fn sync_summary_includes_india_code_when_gazette_is_empty() {
+    let (root, ctx) = summary_fixture_root("summary");
+    let sources = sync::Sources { hf: false, indiacode: true, egazette: true };
+    let report = sync::run(&ctx, sources);
+    assert!(!report.partial);
+    let path = ctx.paths.inbox.join("LATEST_SUMMARY.md");
+    let summary = fs::read_to_string(&path).unwrap();
+    assert!(summary.contains("## eGazette\n\n0 new gazette item(s) from 2 listing(s)"));
+    assert!(summary.contains("## India Code\n\n1 new/modified handle(s) across 2 listing(s)"));
+    assert!(summary.contains("The Sample Central Act, 2026"));
+    assert!(summary.contains("handle `11111`"));
+    assert!(summary.contains("`ind-central-11111` (provisional)"));
+    assert!(summary.contains("## Hugging Face\n\nNot checked."));
+    assert!(summary.contains("No source warnings."));
+    assert_eq!(fs::read_to_string(&ctx.paths.registry).unwrap(), REGISTRY);
+
+    // A rerun should not copy previous findings out of the dated inbox.
+    let report = sync::run(&ctx, sources);
+    assert!(!report.partial);
+    let summary = fs::read_to_string(path).unwrap();
+    assert!(summary.contains("0 new/modified handle(s)"));
+    assert!(!summary.contains("handle `11111`"));
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn sync_summary_keeps_india_code_when_gazette_is_unavailable() {
+    let (root, ctx) = summary_fixture_root("summary-partial");
+    for file in ["egazette-default.html", "egazette-section-1.html", "egazette-section-3.html"] {
+        fs::remove_file(ctx.fixture_dir.as_ref().unwrap().join(file)).unwrap();
+    }
+    let report = sync::run(&ctx, sync::Sources { hf: false, indiacode: true, egazette: true });
+    assert!(report.partial);
+    let summary = fs::read_to_string(ctx.paths.inbox.join("LATEST_SUMMARY.md")).unwrap();
+    assert!(summary.contains("## eGazette\n\n**Partial check**"));
+    assert!(summary.contains("0 new gazette item(s) from 0 listing(s)"));
+    assert!(summary.contains("handle `11111`"));
+    assert!(summary.contains("## Warnings"));
+    assert!(summary.contains("listing failed"));
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn dry_run_does_not_replace_summary_or_persist_findings() {
+    let (root, mut ctx) = summary_fixture_root("summary-dry");
+    ctx.dry_run = true;
+    fs::create_dir_all(&ctx.paths.inbox).unwrap();
+    let path = ctx.paths.inbox.join("LATEST_SUMMARY.md");
+    fs::write(&path, "previous summary").unwrap();
+    let report = sync::run(&ctx, sync::Sources { hf: false, indiacode: true, egazette: true });
+    assert!(!report.partial);
+    assert_eq!(fs::read_to_string(&path).unwrap(), "previous summary");
+    assert!(!ctx.paths.state.exists());
+    assert_eq!(fs::read_dir(&ctx.paths.inbox).unwrap().count(), 1);
+    let _ = fs::remove_dir_all(&root);
+}

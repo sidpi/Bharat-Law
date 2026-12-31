@@ -421,6 +421,13 @@ fn existing_ids(ctx: &SyncContext) -> BTreeSet<String> {
 }
 
 pub fn check(ctx: &SyncContext, report: &mut SyncReport) -> Result<String> {
+    check_with_findings(ctx, report).map(|(detail, _)| detail)
+}
+
+pub(crate) fn check_with_findings(
+    ctx: &SyncContext,
+    report: &mut SyncReport,
+) -> Result<(String, Vec<GazetteEntry>)> {
     let mut entries = Vec::new();
     let mut failures = 0;
     let mut statuses = Vec::new();
@@ -551,15 +558,12 @@ pub fn check(ctx: &SyncContext, report: &mut SyncReport) -> Result<String> {
             state.egazette_seen.dedup();
         })?;
     }
-    if !ctx.dry_run {
-        write_summary(ctx, &fresh, report, &date)?;
-    }
-    Ok(format!(
+    Ok((format!(
         "{} new gazette item(s) from {} listing(s) [{}]",
         fresh.len(),
         listings_ok,
         statuses.join(", ")
-    ))
+    ), fresh))
 }
 
 fn write_entries(ctx: &SyncContext, fresh: &[GazetteEntry], date: &str) -> Result<()> {
@@ -577,43 +581,4 @@ fn write_entries(ctx: &SyncContext, fresh: &[GazetteEntry], date: &str) -> Resul
     }
     let rows: Vec<GazetteEntry> = merged.into_values().collect();
     write_json(&path, &rows)
-}
-
-fn write_summary(ctx: &SyncContext, fresh: &[GazetteEntry], report: &SyncReport, date: &str) -> Result<()> {
-    let mut md = format!("# BharatLaw source sync — {date}\n\n## eGazette\n\n");
-    if fresh.is_empty() {
-        md.push_str("No new gazette items.\n");
-    } else {
-        md.push_str(&format!("{} new item(s):\n\n", fresh.len()));
-        for entry in fresh {
-            let category = match entry.category {
-                Category::PartIiSection1 => "Act/Ordinance/Regulation",
-                Category::Commencement => "Commencement notification",
-            };
-            let act = entry
-                .matched_act_id
-                .as_deref()
-                .map(|id| format!("`{id}`"))
-                .unwrap_or_else(|| "unresolved".to_string());
-            md.push_str(&format!(
-                "- **{category}** — {} — [PDF]({}) — `{}` — published {} — act: {act}\n",
-                entry.title, entry.pdf_url, entry.gazette_id,
-                if entry.publish_date.is_empty() { "n/a" } else { &entry.publish_date }
-            ));
-        }
-    }
-    if report.warnings.is_empty() {
-        md.push_str("\nNo source warnings.\n");
-    } else {
-        md.push_str("\n## Warnings\n\n");
-        for warning in &report.warnings {
-            md.push_str(&format!("- `{}`: {}\n", warning.source, warning.message));
-        }
-    }
-    let path = ctx.paths.inbox.join("LATEST_SUMMARY.md");
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
-    }
-    fs::write(path, md)?;
-    Ok(())
 }
